@@ -139,9 +139,9 @@ label.f span{display:block;font:700 13px/1 var(--d);letter-spacing:.5px;text-tra
 .note i{width:12px;height:12px;border-radius:4px;background:var(--lime)}
 
 /* cartas estilo ultimate team */
-.deck{display:flex;gap:12px;overflow-x:auto;padding:6px 2px 14px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));justify-items:center;gap:14px 10px;padding:6px 0 14px}
 .deck::-webkit-scrollbar{display:none}
-.fut{--c1:#5B6B92;--c2:#2B3556;--c3:#C9D3F0;position:relative;flex:none;width:150px;aspect-ratio:3/4.3;scroll-snap-align:start;padding:12px 10px 10px;color:#111;
+.fut{--c1:#5B6B92;--c2:#2B3556;--c3:#C9D3F0;position:relative;width:100%;max-width:170px;aspect-ratio:3/4.3;scroll-snap-align:start;padding:12px 10px 10px;color:#111;
   clip-path:polygon(50% 0,100% 7%,100% 88%,50% 100%,0 88%,0 7%);background:linear-gradient(155deg,var(--c3),var(--c1) 45%,var(--c2));display:flex;flex-direction:column;align-items:center;animation:cardIn .6s var(--ease) both}
 .fut::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 60%);transform:translateX(-120%);animation:shine 4s ease-in-out infinite}
 .fut.gold{--c1:#F5C342;--c2:#9C6A00;--c3:#FFF1B8}
@@ -380,7 +380,6 @@ body.tvmode main{max-width:none;padding:0}
   .kpi{grid-template-columns:repeat(4,1fr)}.k.hero{grid-column:span 2}.k.wide{grid-column:span 2}
   .cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px;align-items:start}
   .h1{font-size:44px}
-  .deck{flex-wrap:wrap;overflow:visible}
   #toast{bottom:32px}
 }
 @media(max-width:420px){.logo{font-size:19px;gap:6px}.logo .mk{width:24px;height:24px}.hdr-r{gap:6px}.sw a{padding:6px 7px;font-size:12.5px}.mute{width:32px;height:32px}header{padding-left:10px;padding-right:10px;gap:6px}}
@@ -808,9 +807,9 @@ body.manmode main{padding-top:0}
 .manhero{padding:8px 2px 16px}
 .manhero b{display:block;font:800 40px/1.02 var(--d)}
 .manhero p{color:var(--mut);margin-top:6px;font-size:16px}
-.mantabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none;position:sticky;top:76px;z-index:39;background:linear-gradient(180deg,#090D16 80%,rgba(9,13,22,0))}
+.mantabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:2px 0 14px}
 .mantabs::-webkit-scrollbar{display:none}
-.mantabs button{flex:none;display:flex;align-items:center;gap:8px;min-height:46px;padding:0 14px;border-radius:14px;background:linear-gradient(180deg,#1C2436,#151B2A);border:1.5px solid var(--ln);font:700 14.5px/1 var(--b);color:var(--mut);box-shadow:0 3px 0 #0A0E17}
+.mantabs button{display:flex;align-items:center;gap:8px;min-height:52px;padding:8px 12px;text-align:left;line-height:1.2;border-radius:14px;background:linear-gradient(180deg,#1C2436,#151B2A);border:1.5px solid var(--ln);font:700 14.5px/1 var(--b);color:var(--mut);box-shadow:0 3px 0 #0A0E17}
 .mantabs button svg{width:20px;height:20px;color:var(--mc)}
 .mantabs button.on{color:var(--tx);border-color:var(--mc);background:linear-gradient(180deg,color-mix(in srgb,var(--mc) 22%,#1C2436),#151B2A)}
 .manintro{display:flex;gap:14px;align-items:center;padding:16px;border-radius:20px;margin:4px 0 18px;background:linear-gradient(170deg,color-mix(in srgb,var(--mc) 16%,#1B2337),#121827);border:1px solid color-mix(in srgb,var(--mc) 35%,transparent);box-shadow:var(--sh1)}
@@ -841,8 +840,12 @@ figure.noimg img{visibility:hidden}
   .mstep.wide{grid-template-columns:1fr}
   .mstep.wide .tvf{max-width:760px}
   .manhero b{font-size:52px}
-  .mantabs{top:80px}
+  .mantabs{grid-template-columns:repeat(5,1fr)}
 }
+.mantabs button:last-child:nth-child(odd){grid-column:1/-1}
+@media(min-width:760px){.mantabs button:last-child:nth-child(odd){grid-column:auto}}
+.mantabs button svg{flex:none}
+.phone.alta img{aspect-ratio:auto}
 </style>
 </head>
 <body>
@@ -1659,7 +1662,7 @@ const MAN=[
    {t:'Diga quem você é',img:'gal-02',txt:'Na aba <b>Pelada</b>, toque no seu nome. É assim que o app sabe o que é seu.'},
    {t:'Veja quanto você deve',img:'gal-03',txt:'No topo aparece se você tem algo para pagar (quadra, churrasco) e o <b>Pix do organizador</b>. Abaixo ficam o jogo rolando, o tempo e os times com os nomes.'},
    {t:'Acompanhe o campeonato',img:'gal-04',txt:'Na aba <b>Campeonato</b> estão os jogos ao vivo, os próximos e os resultados.'},
-   {t:'Confira a tabela',img:'gal-05',txt:'Na aba <b>Tabela</b> ficam as <b>cartas dos times</b> com a nota (OVR), a classificação e o mata-mata.',dica:'Arraste as cartas para o lado para ver todos os times.'},
+   {t:'Confira a tabela',img:'gal-05',txt:'Na aba <b>Tabela</b> ficam as <b>cartas de todos os times</b>, com a nota (OVR), os pontos, as vitórias e os gols. Logo abaixo vêm a classificação e o mata-mata.',dica:'Carta dourada é time em grande fase. Prata e bronze vêm logo atrás, e o campeão ganha uma carta especial.',alta:1},
    {t:'Dê seus palpites',img:'gal-06',txt:'Na aba <b>Palpites</b>, digite seu apelido e ganhe <b>200 fichas</b>. Toque no resultado que você acha, escolha quantas fichas e toque em <b>Apostar</b>.',dica:'As fichas não valem dinheiro. Quem termina em 1º ganha o prêmio do bar.'},
    {t:'Suba no ranking',img:'gal-07',txt:'Na aba <b>Ranking</b> aparece o pódio com quem mais acertou. Você fica destacado na lista.'}]},
  {k:'camp',nome:'Organizador de campeonato',cor:'#C9CED8',ic:'torneio',
@@ -1691,7 +1694,7 @@ function viewManual(){const sec=MAN.find(m=>m.k===ui.mk)||MAN[0];
   <div class="mantabs" role="tablist">${MAN.map(m=>`<button role="tab" aria-selected="${m.k===sec.k}" class="${m.k===sec.k?'on':''}" style="--mc:${m.cor}" data-act="manAba" data-k="${m.k}">${ic(m.ic)}<span>${m.nome}</span></button>`).join('')}</div>
   <div class="mansec" style="--mc:${sec.cor}"><div class="manintro"><span class="mi">${ic(sec.ic,2.2)}</span><div><b>${sec.nome}</b><p>${sec.intro}</p></div></div>
   ${sec.passos.map((p,i)=>`<article class="mstep ${p.wide?'wide':''}"><div class="mtxt"><span class="mnum">${i+1}</span><h3>${p.t}</h3><p>${p.txt}</p>${p.dica?`<div class="mdica"><b>Dica</b>${p.dica}</div>`:''}</div>
-    <figure class="${p.wide?'tvf':'phone'}"><img src="manual/${p.img}.jpg" alt="Tela: ${p.t}" loading="lazy" onerror="this.closest('figure').classList.add('noimg')"></figure></article>`).join('')}
+    <figure class="${p.wide?'tvf':'phone'}${p.alta?' alta':''}"><img src="manual/${p.img}.jpg" alt="Tela: ${p.t}" loading="lazy" onerror="this.closest('figure').classList.add('noimg')"></figure></article>`).join('')}
   <button class="btn go full manfim" data-act="manSair">${ic('voltar',2.4)}Voltar ao app</button></div></div>`}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act;
   if(a==='manual'){ui.mvolta=location.hash||'';ui.mk=ui.role&&MAN.some(m=>m.k===ui.role)?ui.role:'org';AN.ev('abriu_manual',{perfil:ui.role||'nenhum'});location.hash='manual'}
