@@ -846,6 +846,10 @@ figure.noimg img{visibility:hidden}
 @media(min-width:760px){.mantabs button:last-child:nth-child(odd){grid-column:auto}}
 .mantabs button svg{flex:none}
 .phone.alta img{aspect-ratio:auto}
+.ib.cf{background:rgba(224,90,95,.28);color:#FFB3B6;box-shadow:0 0 0 2px rgba(224,90,95,.6);animation:blink 1s infinite}
+.apagarconta{display:block;margin:8px auto 0;font:600 12.5px/1.3 var(--b);color:#C98A8D;text-decoration:underline;padding:6px}
+.ib[data-cf="1"]{background:rgba(224,90,95,.28);color:#FFB3B6;box-shadow:0 0 0 2px rgba(224,90,95,.6);animation:blink 1s infinite}
+.grid>*{min-width:0}.mb .row{flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -1143,7 +1147,7 @@ function donoTimes(){const c=s.camp;const pagos=c.times.filter(t=>t.pago).length
   <div class="addt" style="margin-bottom:14px"><input type="text" id="novoTime" placeholder="Nome do novo time" maxlength="24" aria-label="Nome do novo time"><button class="btn go" data-act="addTime">Adicionar</button></div>
   <div class="squad">${c.times.map((t,i)=>`<div class="tc" style="--tc:${esc(t.cor)};animation-delay:${i*40}ms"><button class="up-c" data-act="esc" data-id="${t.id}" aria-label="Trocar escudo do ${esc(t.nome)}">${crest(t.id)}<em>${ic('cam')}</em></button>
     <input type="text" value="${esc(t.nome)}" data-chg="nomeTime" data-id="${t.id}" maxlength="24" aria-label="Nome do time">
-    <div class="bt"><button class="paid ${t.pago?'ok':'no'}" data-act="pago" data-id="${t.id}">${t.pago?'Pago':'Não pagou'}</button>${t.logo?`<button class="ib" data-act="rmEsc" data-id="${t.id}" aria-label="Voltar ao escudo padrão">${ic('x')}</button>`:''}<button class="ib" data-act="rmTime" data-id="${t.id}" aria-label="Remover ${esc(t.nome)}">${ic('trash')}</button></div></div>`).join('')}</div>
+    <div class="bt"><button class="paid ${t.pago?'ok':'no'}" data-act="pago" data-id="${t.id}">${t.pago?'Pago':'Não pagou'}</button>${t.logo?`<button class="ib" data-act="rmEsc" data-id="${t.id}" aria-label="Voltar ao escudo padrão">${ic('x')}</button>`:''}<button class="ib" data-act="rmTime" data-cf="${ui.confirm==='rmTime'+t.id?1:''}" data-id="${t.id}" aria-label="Excluir ${esc(t.nome)}">${ui.confirm==='rmTime'+t.id?ic('trash'):ic('trash')}</button></div></div>`).join('')}</div>
   ${c.times.length?'':'<div class="empty">Nenhum time ainda. Adicione o primeiro acima.</div>'}
   ${c.gerado?'<p class="mut" style="margin-top:12px">Mudou os times? Gere a tabela de novo na aba Torneio.</p>':''}`}
 function donoCamp(){const c=s.camp,a=s.arena;const n=c.times.length;
@@ -1152,6 +1156,7 @@ function donoCamp(){const c=s.camp,a=s.arena;const n=c.times.length;
   <label class="f"><span>Nome do campeonato</span><input type="text" value="${esc(c.nome)}" data-chg="cNome" maxlength="40"></label>
   ${fm.map(([k,t,d,i])=>`<button class="fmt ${c.formato===k?'on':''}" data-act="fmt" data-k="${k}" aria-pressed="${c.formato===k}"><span class="ic">${ic(i)}</span><span><b>${t}</b><span class="mut">${d} ${numJogos(n,k)} jogos com ${n} times.</span></span></button>`).join('')}
   <button class="btn go full" style="margin-top:4px" data-act="gerar">${ui.confirm==='gerar'?'Toque de novo para apagar os resultados':c.gerado?'Gerar tabela de novo':'Gerar tabela'}</button>
+  <button class="btn stop full" style="margin-top:10px" data-act="exCamp">${ui.confirm==='exCamp'?'Toque de novo: apaga times, jogos e palpites':'Excluir este campeonato'}</button>
   ${c.gerado?`<button class="btn full" style="margin-top:10px" data-act="sim">${ic('zap')}Simular próximos jogos</button><p class="mut" style="margin-top:8px">A simulação lança placares aleatórios, só para ver o app funcionando.</p>`:''}</div>
   <div><div class="h2" style="margin-top:0">Arena</div><div class="panel"><label class="f"><span>Nome da arena ou do bar</span><input type="text" value="${esc(a.nome)}" data-chg="aNome" maxlength="40"></label>
   <label class="f"><span>Chave Pix das inscrições</span><input type="text" value="${esc(a.pix)}" data-chg="aPix" maxlength="60"></label>
@@ -1226,7 +1231,7 @@ function galApostas(){
   const mine=myBets.slice().reverse();
   h+=`<div class="h2" style="margin-top:0">Seus palpites</div>`+(mine.length?`<div class="panel">`+mine.map(b=>{const j=s.camp.jogos.find(x=>x.id===b.jogo);if(!j)return'';const r=resultado(b);
     const nome=b.op==='x'?'Empate':T(b.op==='a'?j.a:j.b).nome;
-    return`<div class="bet">${b.op==='x'?'<span class="eq">=</span>':crest(b.op==='a'?j.a:j.b)}<div class="x"><b>${esc(nome)}</b><div class="mut">${esc(T(j.a).nome)} x ${esc(T(j.b).nome)}<br>${b.v} fichas a ${b.odd.toFixed(2)}</div></div>${r===null?`<span class="chip ${j.st==='live'?'live':''}">${j.st==='live'?'Rolando':'Aguardando'}</span>`:`<span class="res ${r?'up':'dn'}">${r?'+'+Math.floor(b.v*b.odd):'−'+b.v}</span>`}</div>`}).join('')+`</div>`:'<div class="empty" style="padding:20px">Escolha um resultado num jogo aberto para fazer seu primeiro palpite.</div>');
+    return`<div class="bet">${b.op==='x'?'<span class="eq">=</span>':crest(b.op==='a'?j.a:j.b)}<div class="x"><b>${esc(nome)}</b><div class="mut">${esc(T(j.a).nome)} x ${esc(T(j.b).nome)}<br>${b.v} fichas a ${b.odd.toFixed(2)}</div></div>${r===null?(j.st==='ag'?`<button class="btn sm" data-act="betX" data-id="${b.id}">${ui.confirm==='bx'+b.id?'Confirmar':'Cancelar'}</button>`:`<span class="chip live">Rolando</span>`):`<span class="res ${r?'up':'dn'}">${r?'+'+Math.floor(b.v*b.odd):'−'+b.v}</span>`}</div>`}).join('')+`</div>`:'<div class="empty" style="padding:20px">Escolha um resultado num jogo aberto para fazer seu primeiro palpite.</div>');
   return h+`</div></div>`}
 function galRanking(){const rk=ranking();const top=rk.slice(0,3);const av=p=>`<span class="av">${esc(String(p.nome||'?')[0].toUpperCase())}</span>`;
   const pod=[top[1],top[0],top[2]].map((p,i)=>p?`<div class="pd p${[2,1,3][i]}" style="animation-delay:${[1,0,2][i]*120}ms">${av(p)}<div class="nm">${esc(p.nome)}</div><div class="pts">${Math.floor(p.saldo)}</div><div class="base">${[2,1,3][i]}</div></div>`:'<div></div>').join('');
@@ -1330,7 +1335,7 @@ function orgPelada(){const o=O(),p=o.pel;let h=`<div class="h1">${esc(o.grupo.no
       ${p.fila.length?`<div class="h2">Esperando</div>${p.fila.map((id,i)=>timeCardP(PT(id),i===0?'Próximo a entrar':`${i+1}º da fila`)).join('')}`:''}</div>
       <div><div class="h2">Times de hoje</div>${p.times.map(t=>timeCardP(t)).join('')}
       <div class="g2" style="margin-top:6px"><button class="btn" data-act="sortear">${ic('zap')}Sortear de novo</button><button class="btn stop" data-act="pnovo">${ui.confirm==='pnovo'?'Toque de novo':'Novo dia'}</button></div>
-      ${p.hist.length?`<div class="h2">Placar do dia</div><div class="panel">${p.hist.slice().reverse().map((x,i)=>`<div class="line"><span>Jogo ${p.hist.length-i}: ${esc(PT(x.a).nome)} x ${esc(PT(x.b).nome)}</span><b>${x.ga} : ${x.gb}</b></div>`).join('')}</div>`:''}</div></div>`;
+      ${p.hist.length?`<div class="h2">Placar do dia</div><div class="panel">${p.hist.slice().reverse().map((x,i)=>{const ix=p.hist.length-1-i;return`<div class="line" style="align-items:center"><span>Jogo ${ix+1}: ${esc(PT(x.a).nome)} x ${esc(PT(x.b).nome)}</span><span class="row" style="gap:6px"><b>${x.ga} : ${x.gb}</b><button class="ib ${ui.confirm==='h'+ix?'cf':''}" data-act="hDel" data-i="${ix}" aria-label="Apagar este jogo">${ui.confirm==='h'+ix?ic('trash'):ic('trash')}</button></span></div>`}).join('')}</div>`:''}</div></div>`;
     return h}
   if(!o.membros.length)return h+`<div class="empty">Primeiro cadastre quem joga na sua pelada.<br><button class="btn go" data-act="to" data-k="membros">Cadastrar a galera</button></div>`;
   const pres=o.membros.filter(m=>p.pres.includes(m.id));
@@ -1354,7 +1359,7 @@ function orgMembros(){const o=O();const mens=o.membros.filter(m=>m.tipo==='mensa
   <div class="grid">${o.membros.map(m=>`<div class="mb"><span class="av">${esc(m.nome[0]||'?').toUpperCase()}</span><div class="x"><input type="text" value="${esc(m.nome)}" data-chg="mNome" data-id="${m.id}" maxlength="20" aria-label="Nome">
     <div class="row" style="gap:6px;margin-top:6px"><span class="stars">${[1,2,3,4,5].map(n=>`<button data-act="mNiv" data-id="${m.id}" data-v="${n}" class="${n<=m.nivel?'on':''}" aria-label="Nível ${n}">★</button>`).join('')}</span>
     <button class="mini ${m.gol?'on':''}" data-act="mGol" data-id="${m.id}">🧤 Goleiro</button><button class="mini ${m.tipo==='mensal'?'on':''}" data-act="mTipo" data-id="${m.id}">${m.tipo==='mensal'?'Mensalista':'Avulso'}</button></div></div>
-    <button class="ib" data-act="rmM" data-id="${m.id}" aria-label="Remover ${esc(m.nome)}">${ic('trash')}</button></div>`).join('')}</div>${o.membros.length?'':'<div class="empty">Ninguém cadastrado ainda. Digite o nome do primeiro jogador acima.</div>'}
+    <button class="ib ${ui.confirm==='rmM'+m.id?'cf':''}" data-act="rmM" data-id="${m.id}" aria-label="Excluir ${esc(m.nome)}">${ui.confirm==='rmM'+m.id?ic('trash'):ic('trash')}</button></div>`).join('')}</div>${o.membros.length?'':'<div class="empty">Ninguém cadastrado ainda. Digite o nome do primeiro jogador acima.</div>'}
   <div class="h2">Sua pelada</div><div class="panel"><label class="f"><span>Nome da pelada</span><input type="text" value="${esc(o.grupo.nome)}" data-chg="gNome" maxlength="40"></label>
   <label class="f"><span>Dia e horário</span><input type="text" value="${esc(o.grupo.quando)}" data-chg="gQuando" maxlength="40" placeholder="Ex.: Quinta, 20h"></label>
   <label class="f" style="margin-bottom:0"><span>Sua chave Pix (para a galera pagar)</span><input type="text" value="${esc(o.grupo.pix)}" data-chg="gPix" maxlength="60"></label></div>${zonaReset()}`}
@@ -1394,12 +1399,13 @@ function orgChurras(){const o=O();const n=o.churras.length;const tot=o.compras.r
     (its.map(i=>`<div class="it ${i.ok?'ok':''}"><button class="ck" data-act="itOk" data-id="${i.id}" aria-label="Comprado" aria-pressed="${i.ok}">${i.ok?'✓':''}</button>
       <div class="x"><input type="text" value="${esc(i.nome)}" data-chg="itNome" data-id="${i.id}" aria-label="Item" maxlength="40"><div class="row" style="gap:6px;margin-top:6px">
       <input type="number" value="${i.qtd}" data-chg="itQtd" data-id="${i.id}" class="nn" inputmode="decimal" aria-label="Quantidade"><span class="mut">${esc(i.un)} a</span><input type="number" value="${i.preco}" data-chg="itPreco" data-id="${i.id}" class="nn" inputmode="decimal" aria-label="Preço"><input type="text" value="${esc(i.quem)}" data-chg="itQuem" data-id="${i.id}" class="nq" placeholder="Quem compra" maxlength="16" aria-label="Quem compra"></div></div>
-      <button class="ib" data-act="itDel" data-id="${i.id}" aria-label="Remover">${ic('x')}</button></div>`).join('')||'<p class="mut" style="padding:6px 0 10px">Nada nessa categoria.</p>')});
+      <button class="ib ${ui.confirm==='it'+i.id?'cf':''}" data-act="itDel" data-id="${i.id}" aria-label="Excluir item">${ui.confirm==='it'+i.id?ic('trash'):ic('trash')}</button></div>`).join('')||'<p class="mut" style="padding:6px 0 10px">Nada nessa categoria.</p>')});
   h+=`<div class="addt" style="margin-top:10px"><input type="text" id="novoItem" placeholder="Adicionar item" maxlength="40"><button class="btn go" data-act="itAdd">+</button></div>
   <button class="btn full" style="margin-top:10px" data-act="itSug">${ic('zap')}${ui.confirm==='sug'?'Toque de novo: troca a lista atual':'Sugerir lista para '+n+' pessoas'}</button></div>
   <div><div class="h2" style="margin-top:6px">Quem vai? <span class="cnt">${n}</span></div><div class="tog">${o.membros.map(m=>`<button class="${o.churras.includes(m.id)?'on':''}" data-act="chP" data-id="${m.id}">${esc(m.nome)}</button>`).join('')}</div>
   <button class="btn gold full" style="margin-top:14px" data-act="chRateio" ${n&&tot?'':'disabled'}>Criar rateio de ${brl(tot)} entre ${n}</button>
-  <p class="mut" style="margin-top:8px">O rateio aparece na aba Contas, com quem pagou e a cobrança pronta.</p></div></div>`+adHTML('Churrasco');return h}
+  <p class="mut" style="margin-top:8px">O rateio aparece na aba Contas, com quem pagou e a cobrança pronta.</p>
+  <button class="btn stop full" style="margin-top:14px" data-act="chLimpar">${ui.confirm==='chLimpar'?'Toque de novo: apaga a lista e quem vai':'Excluir este churrasco'}</button></div></div>`+adHTML('Churrasco');return h}
 function avisoTimes(){const o=O(),p=o.pel;if(!p.times.length)return'';return`⚽ *${o.grupo.nome}* — times de hoje\n\n`+p.times.map(t=>`*${t.nome}*\n${t.jog.map(id=>(M(id).gol?'🧤 ':'• ')+M(id).nome).join('\n')}`).join('\n\n')+`\n\n⏱ ${p.min} min, ${p.regra==='fica'?'quem ganha fica':'rodízio por tempo'}\n📺 Placar ao vivo: ${linkApp()}`}
 function avisoCompras(){const o=O();const f=o.compras.filter(i=>!i.ok);if(!f.length)return'';return`🛒 *Churrasco: falta comprar*\n`+f.map(i=>`• ${i.qtd} ${i.un} de ${i.nome}${i.quem?' ('+i.quem+')':''}`).join('\n')}
 function orgAvisos(){const o=O();const msgs=[['Times de hoje',avisoTimes()],...o.cobr.filter(c=>c.part.some(id=>!c.pagos.includes(id))).map(c=>['Cobrança: '+c.nome,cobrMsg(c)]),['Lista do churrasco',avisoCompras()]].filter(x=>x[1]);
@@ -1439,7 +1445,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
   case'ppause':{const j=p.jogo;if(!j)break;j.rest=restante(j);j.run=false;commit();break}
   case'pfim':{const j=p.jogo;if(j&&j.run){j.rest=restante(j);j.run=false}encerrarP();break}
   case'addM':{const i=$('#novoMembro'),n=i.value.trim();if(!n)return;o.membros.push({id:uid(),nome:n.slice(0,20),nivel:3,gol:false,tipo:'mensal'});commit();setTimeout(()=>$('#novoMembro')?.focus(),0);break}
-  case'rmM':o.membros=o.membros.filter(m=>m.id!==id);p.pres=p.pres.filter(x=>x!==id);o.churras=o.churras.filter(x=>x!==id);commit();break;
+  case'rmM':confirmar('rmM'+id,()=>{const nm=M(id).nome;o.membros=o.membros.filter(m=>m.id!==id);p.pres=p.pres.filter(x=>x!==id);o.churras=o.churras.filter(x=>x!==id);p.times.forEach(t=>t.jog=t.jog.filter(x=>x!==id));o.cobr.forEach(c=>{c.part=c.part.filter(x=>x!==id);c.pagos=c.pagos.filter(x=>x!==id)});commit();toast(nm+' excluído')});break;
   case'mNiv':{const m=o.membros.find(m=>m.id===id);m.nivel=+el.dataset.v;commit();break}
   case'mGol':{const m=o.membros.find(m=>m.id===id);m.gol=!m.gol;commit();break}
   case'mTipo':{const m=o.membros.find(m=>m.id===id);m.tipo=m.tipo==='mensal'?'avulso':'mensal';commit();break}
@@ -1456,11 +1462,13 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
   case'cbPago':{const c=cb(),m=el.dataset.m,i=c.pagos.indexOf(m);if(i>=0)c.pagos.splice(i,1);else{c.pagos.push(m);SFX.play('coin')}commit();if(c.part.every(x=>c.pagos.includes(x))){burst(innerWidth/2,innerHeight*.4,40,true);toast('Todo mundo pagou!')}break}
   case'cbCopy':copiar(cobrMsg(cb()));break;
   case'cbForn':{const c=cb();c.fornPago=!c.fornPago;commit();break}
-  case'cbDel':confirmar('cb'+id,()=>{o.cobr=o.cobr.filter(c=>c.id!==id);commit()});break;
+  case'cbDel':confirmar('cb'+id,()=>{o.cobr=o.cobr.filter(c=>c.id!==id);commit();toast('Rateio excluído')});break;
+  case'hDel':confirmar('h'+el.dataset.i,()=>{p.hist.splice(+el.dataset.i,1);commit();toast('Jogo apagado do placar do dia')});break;
   case'itOk':{const i=it();i.ok=!i.ok;if(i.ok)SFX.play('coin');commit();break}
-  case'itDel':o.compras=o.compras.filter(i=>i.id!==id);commit();break;
+  case'itDel':confirmar('it'+id,()=>{o.compras=o.compras.filter(i=>i.id!==id);commit()});break;
   case'itAdd':{const inp=$('#novoItem'),n=inp.value.trim();if(!n)return;o.compras.push({id:uid(),nome:n.slice(0,40),cat:/cerve|refri|água|agua|suco|vodka|whisk|gelo de coco|energ/i.test(n)?'bebida':/carne|picanha|frango|lingui|costela|alcatra|fraldinha|cupim|maminha|coração|asa/i.test(n)?'carne':'outros',qtd:1,un:'un',preco:0,ok:false,quem:''});commit();setTimeout(()=>$('#novoItem')?.focus(),0);break}
   case'itSug':confirmar('sug',()=>{o.compras=sugerirLista(Math.max(1,o.churras.length));commit();toast('Lista sugerida')});break;
+  case'chLimpar':confirmar('chLimpar',()=>{o.compras=[];o.churras=[];commit();toast('Churrasco excluído')});break;
   case'chP':{const i=o.churras.indexOf(id);i>=0?o.churras.splice(i,1):o.churras.push(id);commit();break}
   case'chRateio':{const tot=o.compras.reduce((s,i)=>s+i.qtd*i.preco,0);o.cobr.unshift({id:uid(),nome:'Churrasco '+new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}),tipo:'churras',total:Math.round(tot*100)/100,part:[...o.churras],pagos:[],forn:'Mercado e açougue',fornPago:false,aberta:true});commit();SFX.play('ok');ui.to='contas';render();window.scrollTo(0,0);toast('Rateio do churrasco criado');break}
   case'avCopy':copiar($('#av'+el.dataset.i).value);break;
@@ -1560,6 +1568,11 @@ const CLOUD={sb:null,user:null,arena:null,ch:null,saveT:null,
     remoteBets=(r.data||[]).filter(x=>x.user_id!==me.id).flatMap(x=>Array.isArray(x.dados)?x.dados:[]);render()},
   async salvarPalpites(){if(!this.sb||!this.arena)return;if(!this.user){toast('Entre com Google para seu palpite valer no ranking');return}
     const r=await this.sb.from('qfc_palpites').upsert({arena_id:this.arena,user_id:this.user.id,nome:me.nome,dados:myBets},{onConflict:'arena_id,user_id'});if(r.error)toast('Palpite salvo só neste aparelho')},
+  async apagarTudo(){if(!this.sb||!this.user)return;try{
+      await this.sb.from('qfc_palpites').delete().eq('user_id',this.user.id);
+      const r=await this.sb.from('qfc_arenas').delete().eq('owner',this.user.id);if(r.error)throw r.error;
+      AN.ev('apagou_dados',{});this.arena=null;remoteBets=[];myBets=[];LS.set('rfc_mybets',[]);LS.set('rfc_eu',null);vazio();LS.set('rfc_state',s);
+      await this.sb.auth.signOut();toast('Seus dados foram apagados');location.hash='inicio';render()}catch(e){toast('Não deu para apagar agora. Tente de novo.')}},
   link(){return this.arena?(CONFIG.APP_URL||location.origin+location.pathname)+'?arena='+this.arena:''}};
 
 /* ================= INSTALAÇÃO (PWA) ================= */
@@ -1590,12 +1603,13 @@ function guiaHTML(){if(!ui.guia)return'';const pl=PWA.plat();
   ${ord.map((k,i)=>{const [t,st]=G[k];return`<details class="gd" ${i===0?'open':''}><summary>${t}${i===0?' <span class="chip">Seu aparelho</span>':''}</summary><ol>${st.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol></details>`}).join('')}
   <button class="btn full" style="margin-top:6px" data-act="instOk">Pronto, já instalei</button></div></div>`}
 function contaHTML(){const u=CLOUD.user;
-  if(u){const f=CLOUD.foto();return`<div class="acc">${f?`<img src="${esc(f)}" alt="" referrerpolicy="no-referrer">`:`<span class="av">${esc((CLOUD.nome()[0]||'?').toUpperCase())}</span>`}<div style="flex:1;min-width:0"><b>${esc(CLOUD.nome())}</b><span class="mut">Conectado com Google, tudo salvo na nuvem</span></div><button class="btn sm" data-act="logout">Sair</button></div>`}
+  if(u){const f=CLOUD.foto();return`<div class="acc">${f?`<img src="${esc(f)}" alt="" referrerpolicy="no-referrer">`:`<span class="av">${esc((CLOUD.nome()[0]||'?').toUpperCase())}</span>`}<div style="flex:1;min-width:0"><b>${esc(CLOUD.nome())}</b><span class="mut">Conectado com Google, tudo salvo na nuvem</span></div><button class="btn sm" data-act="logout">Sair</button></div><button class="apagarconta" data-act="apagarConta">${ui.confirm==='apagarConta'?'Toque de novo: apaga sua arena e seus palpites da nuvem':'Excluir meus dados da nuvem'}</button>`}
   return`<button class="gbtn" data-act="login"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Entrar com Google</button>
   <p class="mut" style="text-align:center;margin-top:8px">Com a conta, seus times, rateios e palpites ficam salvos e aparecem na TV e no celular da galera.</p>`}
 function instalarHTML(){if(!PWA.mostrarCartao())return'';return`<div class="inst"><span class="ii">${ic('download')}</span><div style="flex:1;min-width:0"><b>Instale o app</b><span class="mut">Abre em tela cheia, direto da tela inicial</span></div><div class="instb"><button class="btn sm go" data-act="instalar">Instalar</button><button class="instok" data-act="instOk">Já instalei</button></div></div>`}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act;
   if(a==='instOk'){LS.set('rfc_inst_ok',true);ui.guia=false;AN.ev('ja_instalei',{});toast('Pronto, não mostramos mais');render()}
+  if(a==='apagarConta')confirmar('apagarConta',()=>CLOUD.apagarTudo());
   if(a==='login')CLOUD.entrar();if(a==='logout')CLOUD.sair();if(a==='instalar')PWA.instalar();if(a==='guiaX'){ui.guia=false;render()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.guia){ui.guia=false;render()}});
 
@@ -1632,7 +1646,7 @@ function patroHTML(){const a=s.arena,pt=a.patro||{};const on=PRO.ativo();
   return`<div class="h2">Patrocinador na TV ${on?'':'<span class="prochip">PRO</span>'}</div><div class="panel">
   ${on?`<div class="row" style="gap:12px;margin-bottom:12px"><button class="up-c pat" data-act="escPatro" aria-label="Enviar logo do patrocinador">${pt.logo&&/^data:image\/(png|webp|jpeg);base64,/.test(pt.logo)?`<img src="${pt.logo}" alt="">`:ic('cam')}</button><span class="mut">Toque para enviar a logo. O fundo é recortado sozinho.</span></div>
   <label class="f"><span>Nome do patrocinador</span><input type="text" value="${esc(pt.nome||'')}" data-chg="ptNome" maxlength="40" placeholder="Ex.: Açougue do Zé"></label>
-  <label class="f" style="margin-bottom:0"><span>Frase</span><input type="text" value="${esc(pt.frase||'')}" data-chg="ptFrase" maxlength="70" placeholder="Ex.: Picanha com 10% para quem joga aqui"></label>`
+  <label class="f" style="margin-bottom:0"><span>Frase</span><input type="text" value="${esc(pt.frase||'')}" data-chg="ptFrase" maxlength="70" placeholder="Ex.: Picanha com 10% para quem joga aqui"></label>${pt.nome||pt.logo?`<button class="btn stop sm full" style="margin-top:12px" data-act="ptDel">${ui.confirm==='ptDel'?'Toque de novo para remover':'Remover patrocinador'}</button>`:''}`
   :`<p class="mut" style="margin-bottom:12px">Mostre a marca de quem apoia o bar ou a pelada entre os slides da TV. Dá para vender esse espaço para o comércio do bairro.</p><button class="btn gold full" data-act="pro" data-k="patrocinador">Liberar com o Pro</button>`}</div>`}
 function tvExtra(k){const pt=s.arena.patro||{};
   if(k==='patro')return`<div class="tvpat">${pt.logo&&/^data:image\/(png|webp|jpeg);base64,/.test(pt.logo)?`<img src="${pt.logo}" alt="">`:''}<small>Oferecimento</small><b>${esc(pt.nome||'')}</b>${pt.frase?`<p>${esc(pt.frase)}</p>`:''}</div>`;
@@ -1645,6 +1659,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
   if(a==='pwX'){ui.paywall=null;render()}
   if(a==='semCheckout'){e.preventDefault();toast('Link de pagamento ainda não configurado')}
   if(a==='proTeste'){LS.set('rfc_pro',!PRO.ativo());ui.paywall=null;toast(PRO.ativo()?'Modo Pro de teste ligado':'Plano grátis de teste');render()}
+  if(a==='ptDel'){confirmar('ptDel',()=>{s.arena.patro=null;commit();toast('Patrocinador removido')})}
   if(a==='escPatro'){escAlvo='__patro';$('#fileEsc').value='';$('#fileEsc').click()}
   const pl=e.target.closest('a.pwo[data-plano]');if(pl&&!pl.dataset.act)AN.ev('clicou_assinar',{plano:pl.dataset.plano,origem:ui.paywall})});
 document.addEventListener('change',e=>{const el=e.target,k=el.dataset.chg;if(!s||(k!=='ptNome'&&k!=='ptFrase'))return;s.arena.patro=s.arena.patro||{};
@@ -1759,7 +1774,7 @@ $('#fileEsc').addEventListener('change',async e=>{const f=e.target.files&&e.targ
 
 /* ---------- ações ---------- */
 const J=id=>s.camp.jogos.find(j=>j.id===id);
-function confirmar(k,fn){if(ui.confirm===k){ui.confirm=null;fn()}else{ui.confirm=k;render();setTimeout(()=>{if(ui.confirm===k){ui.confirm=null;render()}},3500)}}
+function confirmar(k,fn){if(ui.confirm===k){ui.confirm=null;fn()}else{ui.confirm=k;render();toast('Toque de novo para confirmar');setTimeout(()=>{if(ui.confirm===k){ui.confirm=null;render()}},3500)}}
 async function copiar(txt){try{await navigator.clipboard.writeText(txt);toast('Mensagem copiada')}catch(e){const t=$('#msg');if(t){t.select();toast('Selecionado — copie manualmente')}else toast('Não deu pra copiar aqui')}}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act,id=el.dataset.id;const c=s.camp;
   switch(a){
@@ -1774,7 +1789,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
     case'reab':{const j=J(id);const dep=c.jogos.some(x=>x.ko&&j.ko&&x.kr>j.kr);if(dep){toast('A próxima fase já começou — não dá pra corrigir');break}j.st='live';commit();break}
     case'addTime':{const i=$('#novoTime');const n=i.value.trim();if(!n)return;if(c.times.length>=32)return toast('Máximo de 32 times');
       c.times.push({id:uid(),nome:n,cor:CORES[c.times.length%CORES.length],pago:false});commit();setTimeout(()=>$('#novoTime')?.focus(),0);break}
-    case'rmTime':c.times=c.times.filter(t=>t.id!==id);commit();break;
+    case'rmTime':confirmar('rmTime'+id,()=>{const nm=T(id).nome;c.times=c.times.filter(t=>t.id!==id);commit();toast(nm+' excluído')});break;
     case'pago':{const t=c.times.find(t=>t.id===id);t.pago=!t.pago;commit();break}
     case'fmt':c.formato=el.dataset.k;commit();break;
     case'gerar':if(c.times.length<2)return toast('Cadastre pelo menos 2 times');
@@ -1782,6 +1797,8 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
     case'sim':{const p=c.jogos.filter(j=>j.st!=='fim'&&j.a&&j.b).slice(0,4);if(!p.length)return toast('Nada para simular');
       p.forEach(j=>{j.ga=rnd(0,4);j.gb=rnd(0,4);if(j.ko&&j.ga===j.gb)j.pen=Math.random()<.5?'a':'b';j.st='fim'});avancar(c);commit();toast('Jogos simulados');break}
     case'reset':confirmar('reset',()=>{seed();s.org=orgSeed();myBets=[];LS.set('rfc_mybets',[]);commit();toast('Dados de exemplo carregados')});break;
+    case'exCamp':confirmar('exCamp',()=>{s.camp={nome:'Meu campeonato',formato:s.camp.formato,times:[],jogos:[],grupos:[],gerado:false};s.demoBets=[];myBets=[];LS.set('rfc_mybets',[]);commit();toast('Campeonato excluído');window.scrollTo(0,0)});break;
+    case'betX':{const b=myBets.find(x=>x.id===id);const j=b&&s.camp.jogos.find(x=>x.id===b.jogo);if(!j||j.st!=='ag')return toast('O jogo já começou, não dá para cancelar');confirmar('bx'+id,()=>{myBets=myBets.filter(x=>x.id!==id);salvarApostas();toast('Palpite cancelado, fichas devolvidas')});break}
     case'zerar':confirmar('zerar',()=>{const ar=s.arena;vazio();if(ar){s.arena.nome=ar.nome&&ar.nome!=='Arena da Resenha'?ar.nome:s.arena.nome;s.arena.pix=ar.pix&&ar.pix!=='arena@pix.com.br'?ar.pix:'';s.arena.proAte=ar.proAte}myBets=[];LS.set('rfc_mybets',[]);LS.set('rfc_eu',null);commit();CLOUD.salvarPalpites&&CLOUD.user&&CLOUD.salvarPalpites();toast('Tudo apagado. Pode começar do zero');window.scrollTo(0,0)});break;
     case'copiar':copiar(mensagem());break;
     case'cobrar':{const t=c.times.find(t=>t.id===id);copiar(`Fala, ${t.nome}! ⚽\nInscrição da *${c.nome}*: ${brl(s.fin.inscricao)}\nPix: ${s.arena.pix}\nManda o comprovante aqui pra confirmar a vaga 👊`);break}
