@@ -840,7 +840,7 @@ figure.noimg img{visibility:hidden}
   .mstep.wide{grid-template-columns:1fr}
   .mstep.wide .tvf{max-width:760px}
   .manhero b{font-size:52px}
-  .mantabs{grid-template-columns:repeat(5,1fr)}
+  .mantabs{grid-template-columns:repeat(6,1fr)}
 }
 .mantabs button:last-child:nth-child(odd){grid-column:1/-1}
 @media(min-width:760px){.mantabs button:last-child:nth-child(odd){grid-column:auto}}
@@ -850,6 +850,25 @@ figure.noimg img{visibility:hidden}
 .apagarconta{display:block;margin:8px auto 0;font:600 12.5px/1.3 var(--b);color:#C98A8D;text-decoration:underline;padding:6px}
 .ib[data-cf="1"]{background:rgba(224,90,95,.28);color:#FFB3B6;box-shadow:0 0 0 2px rgba(224,90,95,.6);animation:blink 1s infinite}
 .grid>*{min-width:0}.mb .row{flex-wrap:wrap}
+
+.mstep:has(.mfig){grid-template-columns:1fr}
+.mfig{display:grid}
+.tvflow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:8px}
+.tvflow>div,.tvways>div{padding:14px 10px;border-radius:16px;text-align:center;background:linear-gradient(180deg,#1E2638,#141A28);border:1px solid var(--ln);box-shadow:0 3px 0 #0A0E17}
+.tvflow span,.tvways span{display:block;font-size:30px;line-height:1.1}
+.tvflow b,.tvways b{display:block;font:800 18px/1.1 var(--d);margin-top:6px}
+.tvflow small,.tvways small{display:block;color:var(--mut);font-size:12.5px;margin-top:4px;line-height:1.35}
+.tvflow i{font-style:normal;font:800 26px/1 var(--d);color:var(--gold)}
+.tvways{display:grid;gap:10px}
+@media(min-width:560px){.tvways{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:420px){.tvflow{grid-template-columns:1fr;gap:4px}.tvflow i{transform:rotate(90deg);text-align:center}}
+.tvtrouble{display:grid;gap:10px}
+.tvtrouble>div{padding:12px 14px;border-radius:14px;background:rgba(224,90,95,.06);border:1px solid rgba(224,90,95,.25)}
+.tvtrouble>div>b{display:block;font:700 15px/1.3 var(--b);color:var(--tx);margin-bottom:4px}.tvtrouble span b{color:var(--tx)}
+.tvtrouble span{color:#C9D0DD;font-size:14.5px;line-height:1.5}
+.mtxt code,.tvtrouble code{background:rgba(255,255,255,.08);padding:1px 6px;border-radius:6px;font-size:.92em}
+.tvaviso{position:relative;z-index:3;margin:0 3vw;padding:1.6vh 2vw;border-radius:2vh;background:rgba(224,90,95,.14);border:.2vh solid rgba(224,90,95,.45);font:600 2.4vh/1.4 var(--b);display:flex;align-items:center;gap:2vw}.tvaviso .btn{flex:none;background:#fff;color:#0E1320}
+.gooal .crest{width:22vh!important;height:22vh!important}
 </style>
 </head>
 <body>
@@ -1269,7 +1288,7 @@ function viewTV(){const c=s.camp;const sl=slidesTV();if(ui.slide>=sl.length)ui.s
   const hr=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
   return`<div class="tv"><div class="tvexit"><button class="btn sm" data-act="fs">Tela cheia</button><a class="btn sm" href="#${ui.role==='org'&&isOwner?'org':ui.role&&ui.role!=='galera'&&isOwner?'dono':'galera'}">Sair da TV</a></div>
   <div class="tvtop">${logoHTML('tvlg')}<div class="nm">${ui.role==='org'||ui.role==='galera'&&O().pel.times.length?esc(O().grupo.nome)+', '+esc(O().grupo.quando):esc(c.nome)+', '+esc(s.arena.nome)}</div><div class="clk">${hr}</div></div>
-  <div class="tvbody"><div class="tvslide" data-k="${k}">${b}</div></div>
+  ${CLOUD.ativo()&&!CLOUD.arena?`<div class="tvaviso">Esta TV está mostrando só os dados deste aparelho. Para acompanhar ao vivo o que o organizador lança no celular, abra aqui o <b>link da arena</b>.<button class="btn sm" data-act="manual" data-k="tv">Como passar na TV</button></div>`:''}<div class="tvbody"><div class="tvslide" data-k="${k}">${b}</div></div>
   <div class="tvbot"><div class="dots">${sl.map((_,i)=>`<i class="${i===ui.slide?'on':''}"></i>`).join('')}</div><div class="tick"><span>${tick}</span></div>${SFX.ctx&&SFX.ctx.state==='running'?'':'<button class="btn sm" data-act="tvsom">'+ic('som')+'Ligar som</button>'}</div>
   <div class="gooal" id="gooal" aria-live="assertive"><span id="goolC"></span><b>GOL!</b><span id="goolT"></span></div></div>`}
 let lastPel=null;
@@ -1409,7 +1428,7 @@ function orgChurras(){const o=O();const n=o.churras.length;const tot=o.compras.r
 function avisoTimes(){const o=O(),p=o.pel;if(!p.times.length)return'';return`⚽ *${o.grupo.nome}* — times de hoje\n\n`+p.times.map(t=>`*${t.nome}*\n${t.jog.map(id=>(M(id).gol?'🧤 ':'• ')+M(id).nome).join('\n')}`).join('\n\n')+`\n\n⏱ ${p.min} min, ${p.regra==='fica'?'quem ganha fica':'rodízio por tempo'}\n📺 Placar ao vivo: ${linkApp()}`}
 function avisoCompras(){const o=O();const f=o.compras.filter(i=>!i.ok);if(!f.length)return'';return`🛒 *Churrasco: falta comprar*\n`+f.map(i=>`• ${i.qtd} ${i.un} de ${i.nome}${i.quem?' ('+i.quem+')':''}`).join('\n')}
 function orgAvisos(){const o=O();const msgs=[['Times de hoje',avisoTimes()],...o.cobr.filter(c=>c.part.some(id=>!c.pagos.includes(id))).map(c=>['Cobrança: '+c.nome,cobrMsg(c)]),['Lista do churrasco',avisoCompras()]].filter(x=>x[1]);
-  const lk=linkApp();const nuvem=!!CLOUD.arena;return`<div class="h1">Avisar</div><p class="lead">Mensagens prontas para o grupo do WhatsApp.</p><div class="panel"><div class="h2" style="margin-top:0">Link da TV e da galera</div><p class="mut" style="margin-bottom:10px">${nuvem?'Abra este link na TV ou mande para a galera. Tudo atualiza ao vivo.':'Entre com Google na tela inicial para a TV e a galera acompanharem ao vivo em outros aparelhos.'}</p><input type="text" readonly value="${esc(lk)}" id="lkArena" aria-label="Link da arena"><div class="g2" style="margin-top:10px"><button class="btn go sm" data-act="lkCopy">${ic('copy')}Copiar link</button><a class="btn sm" href="${esc(lk.replace(/#.*$/,'')+'#tv')}" target="_blank" rel="noopener">${ic('tv')}Abrir TV</a></div></div><div class="grid">${msgs.map(([t,m],i)=>`<div class="panel"><div class="h2" style="margin-top:0">${esc(t)}</div><textarea readonly style="min-height:180px" id="av${i}">${esc(m)}</textarea>
+  const lk=linkApp();const nuvem=!!CLOUD.arena;return`<div class="h1">Avisar</div><p class="lead">Mensagens prontas para o grupo do WhatsApp.</p><div class="panel"><div class="h2" style="margin-top:0">Link da TV e da galera</div><p class="mut" style="margin-bottom:10px">${nuvem?'Abra este link na TV ou mande para a galera. Tudo atualiza ao vivo.':'Entre com Google na tela inicial para a TV e a galera acompanharem ao vivo em outros aparelhos.'}</p><input type="text" readonly value="${esc(lk)}" id="lkArena" aria-label="Link da arena"><div class="g2" style="margin-top:10px"><button class="btn go sm" data-act="lkCopy">${ic('copy')}Copiar link</button><a class="btn sm" href="${esc(lk.replace(/#.*$/,'')+'#tv')}" target="_blank" rel="noopener">${ic('tv')}Abrir TV</a></div><button class="apagarconta" style="color:var(--gold)" data-act="manual" data-k="tv">Como passar na TV, passo a passo</button></div><div class="grid">${msgs.map(([t,m],i)=>`<div class="panel"><div class="h2" style="margin-top:0">${esc(t)}</div><textarea readonly style="min-height:180px" id="av${i}">${esc(m)}</textarea>
   <div class="g2" style="margin-top:10px"><button class="btn go sm" data-act="avCopy" data-i="${i}">${ic('copy')}Copiar</button><a class="btn sm" href="https://wa.me/?text=${encodeURIComponent(m)}" target="_blank" rel="noopener">${ic('wa')}WhatsApp</a></div></div>`).join('')||'<div class="empty">Nada para avisar agora.</div>'}</div>`+patroHTML()}
 
 /* ---------- galera: pelada e minhas contas ---------- */
@@ -1684,6 +1703,18 @@ const MAN=[
    {t:'Transforme em rateio',img:'org-10',txt:'Marque <b>quem vai</b> no churrasco e toque em <b>Criar rateio</b>. O total vira uma cobrança na aba Contas.'},
    {t:'Avise o grupo',img:'org-11',txt:'Na aba <b>Avisar</b> estão prontas as mensagens com os times do dia, as cobranças e o que falta comprar. Toque em <b>Copiar</b> ou <b>WhatsApp</b>.'},
    {t:'Coloque na TV',img:'org-12',wide:1,txt:'Toque no ícone de <b>TV</b> no topo e abra na TV, no notebook ou no Chromecast. Aparecem o placar, o cronômetro, os nomes dos jogadores, quem entra depois e o placar do dia.',dica:'Na TV, toque uma vez em Ligar som para ouvir o apito e a torcida a cada gol.'}]},
+ {k:'tv',nome:'Passar na TV',cor:'#7FD8A8',ic:'tv',
+  intro:'Como colocar o jogo na TV para todo mundo ver, com o celular comandando. Leia antes do primeiro jogo.',
+  passos:[
+   {t:'Como a TV funciona',html:'<div class="tvflow"><div><span>📱</span><b>Celular</b><small>o organizador lança o gol</small></div><i>→</i><div><span>☁️</span><b>Nuvem</b><small>salva na hora, na conta Google</small></div><i>→</i><div><span>📺</span><b>TV</b><small>atualiza sozinha em 1 a 2 segundos</small></div></div>',txt:'O celular do organizador é o <b>controle</b> e a TV é a <b>tela</b>. Os dois ficam ligados pela internet, através da sua conta Google. Por isso a TV pode estar em qualquer aparelho: na Smart TV do bar, num notebook ou no Chromecast.',dica:'O celular e a TV não precisam estar no mesmo Wi-Fi. Basta os dois terem internet.'},
+   {t:'Entre com Google no celular',img:'app-01',txt:'Na tela inicial, toque em <b>Entrar com Google</b>. <b>Sem esse passo, a TV não recebe nada</b>: os dados ficam só no celular e a TV não tem como ver.'},
+   {t:'Copie o link da sua arena',img:'tv-02',txt:'Na aba <b>Avisar</b> (pelada) ou <b>Divulgar</b> (campeonato), toque em <b>Copiar link</b>. É um endereço que termina em <code>?arena=</code> seguido de um código. Ele é o endereço da <b>sua</b> TV.',dica:'Use sempre esse link na TV. Se abrir só quadrafc.com.br, a TV não sabe qual é a sua arena.'},
+   {t:'Abra o link na TV',html:'<div class="tvways"><div><span>📺</span><b>Smart TV</b><small>Abra o navegador da TV e digite o link da arena</small></div><div><span>💻</span><b>Notebook no HDMI</b><small>Ligue o notebook na TV pelo cabo e abra o link em tela cheia</small></div><div><span>📡</span><b>Chromecast ou espelhar</b><small>Transmita a aba do navegador ou a tela do celular para a TV</small></div></div>',txt:'Escolha o jeito que você tem no local. Na Smart TV, digite o link no navegador. No notebook, abra o link e clique em <b>Tela cheia</b>. No Chromecast, transmita a aba do navegador.',dica:'Mande o link para o seu próprio WhatsApp e abra pelo notebook ou pela TV, assim você não precisa digitar.'},
+   {t:'Ligue o som',img:'tv-05',wide:1,txt:'Na primeira vez, toque em <b>Ligar som</b>, no rodapé da TV. A partir daí, cada gol toca apito e torcida.'},
+   {t:'Comande pelo celular',img:'org-05',txt:'No celular, toque em <b>Começar</b> e use <b>+ Gol</b>. A TV mostra o placar, o cronômetro e os nomes dos jogadores, e muda sozinha em 1 ou 2 segundos.'},
+   {t:'O GOL aparece na TV',img:'tv-04',wide:1,txt:'A cada gol, a TV mostra <b>GOL!</b> com a cor do time. Depois volta ao placar.'},
+   {t:'O que a TV mostra sozinha',img:'org-12',wide:1,txt:'A TV troca de tela a cada 10 segundos. Na <b>pelada</b>: jogo, quem entra depois e placar do dia. No <b>campeonato</b>: jogo ao vivo, tabela, chave, ranking de palpites e premiação.'},
+   {t:'Se algo não funcionar',html:'<div class="tvtrouble"><div><b>A TV não muda quando eu lanço o gol</b><span>Confira se você entrou com Google no celular e se a TV abriu pelo link da arena (o que termina em <code>?arena=</code>). Sem o link, a TV mostra só o que está naquele aparelho.</span></div><div><b>A TV mostra outro jogo ou dados de exemplo</b><span>A TV foi aberta pelo endereço simples. Copie de novo o link em <b>Avisar</b> e abra na TV.</span></div><div><b>Não sai som do gol</b><span>Os navegadores só deixam tocar som depois de um toque. Toque uma vez em <b>Ligar som</b>, no rodapé da TV.</span></div><div><b>A TV apaga a tela ou entra em descanso</b><span>Desligue o descanso de tela ou o modo econômico nas configurações da TV ou do notebook.</span></div><div><b>Caiu a internet</b><span>A TV continua mostrando o último placar. Quando a internet voltar, ela se atualiza sozinha. Se não atualizar, recarregue a página.</span></div></div>',txt:'Quase sempre é o link ou o login. Confira esta lista antes de achar que o app travou.'}]},
  {k:'galera',nome:'Galera',cor:'#8FB4E3',ic:'palpites',
   intro:'Para quem joga ou torce: ver o jogo, os times, quanto deve e dar palpites.',
   passos:[
@@ -1723,10 +1754,10 @@ function viewManual(){const sec=MAN.find(m=>m.k===ui.mk)||MAN[0];
   <div class="mantabs" role="tablist">${MAN.map(m=>`<button role="tab" aria-selected="${m.k===sec.k}" class="${m.k===sec.k?'on':''}" style="--mc:${m.cor}" data-act="manAba" data-k="${m.k}">${ic(m.ic)}<span>${m.nome}</span></button>`).join('')}</div>
   <div class="mansec" style="--mc:${sec.cor}"><div class="manintro"><span class="mi">${ic(sec.ic,2.2)}</span><div><b>${sec.nome}</b><p>${sec.intro}</p></div></div>
   ${sec.passos.map((p,i)=>`<article class="mstep ${p.wide?'wide':''}"><div class="mtxt"><span class="mnum">${i+1}</span><h3>${p.t}</h3><p>${p.txt}</p>${p.dica?`<div class="mdica"><b>Dica</b>${p.dica}</div>`:''}</div>
-    <figure class="${p.wide?'tvf':'phone'}${p.alta?' alta':''}"><img src="manual/${p.img}.jpg" alt="Tela: ${p.t}" loading="lazy" onerror="this.closest('figure').classList.add('noimg')"></figure></article>`).join('')}
+    ${p.html?`<div class="mfig">${p.html}</div>`:`<figure class="${p.wide?'tvf':'phone'}${p.alta?' alta':''}"><img src="manual/${p.img}.jpg" alt="Tela: ${p.t}" loading="lazy" onerror="this.closest('figure').classList.add('noimg')"></figure>`}</article>`).join('')}
   <button class="btn go full manfim" data-act="manSair">${ic('voltar',2.4)}Voltar ao app</button></div></div>`}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act;
-  if(a==='manual'){ui.mvolta=location.hash||'';ui.mk=ui.role&&MAN.some(m=>m.k===ui.role)?ui.role:'org';AN.ev('abriu_manual',{perfil:ui.role||'nenhum'});location.hash='manual'}
+  if(a==='manual'){ui.mvolta=location.hash||'';ui.mk=el.dataset.k&&MAN.some(m=>m.k===el.dataset.k)?el.dataset.k:ui.role&&MAN.some(m=>m.k===ui.role)?ui.role:'org';AN.ev('abriu_manual',{perfil:ui.role||'nenhum'});location.hash='manual'}
   if(a==='manSair'){location.hash=ui.mvolta&&ui.mvolta!=='#manual'?ui.mvolta.slice(1):(ui.role?(ui.role==='org'?'org':ui.role==='galera'?'galera':'dono'):'inicio')}
   if(a==='manAba'){ui.mk=el.dataset.k;AN.ev('manual_secao',{secao:ui.mk});render();window.scrollTo({top:0,behavior:'smooth'})}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.view==='manual')$('[data-act=manSair]')?.click()});
