@@ -1,5 +1,6 @@
 -- QuadraFC — banco de dados no Supabase
--- Cole tudo em: Supabase > SQL Editor > New query > Run
+-- JÁ APLICADO no projeto "Babá Pet App" em 01/12/2026 (migração quadrafc_tabelas).
+-- Para recriar em outro projeto: Supabase > SQL Editor > New query > Run
 -- Todas as tabelas começam com "qfc_", então este script pode rodar num projeto
 -- que já é usado por outro app (ex.: Babá do Pet) sem mexer nas tabelas dele.
 
