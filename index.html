@@ -796,6 +796,53 @@ label.f span{font:600 13px/1 var(--b);text-transform:none;letter-spacing:0}
 .tvpat b{display:block;font:800 10vh/1.05 var(--d);margin-top:1.4vh;background:linear-gradient(180deg,#fff 40%,#D2B06A);-webkit-background-clip:text;background-clip:text;color:transparent}
 .tvpat p{font:600 3.6vh/1.3 var(--b);color:var(--tx);margin-top:2vh}
 .instb{display:flex;flex-direction:column;align-items:stretch;gap:6px}.instok{font:600 12px/1 var(--b);color:var(--mut);padding:4px}
+
+/* ===== manual ===== */
+body.manmode header,body.manmode .nav{display:none}
+body.manmode main{padding-top:0}
+.man{max-width:980px;margin:0 auto}
+.manbar{position:sticky;top:0;z-index:40;padding:calc(10px + env(safe-area-inset-top)) 0 10px;background:linear-gradient(180deg,rgba(9,13,22,.98) 70%,rgba(9,13,22,0))}
+.manback{display:inline-flex;align-items:center;gap:12px;min-height:58px;padding:0 22px 0 8px;border-radius:999px;background:#F3F5F9;color:#0E1320;font:800 18px/1 var(--b);box-shadow:0 1px 0 #fff inset,0 4px 0 #8E95A5,0 14px 28px -10px rgba(0,0,0,.8)}
+.manback svg{width:42px;height:42px;padding:8px;border-radius:50%;background:var(--goldg);color:#1E1608;box-shadow:0 2px 0 #6E5326}
+.manback:active{transform:translateY(3px);box-shadow:0 1px 0 #8E95A5}
+.manhero{padding:8px 2px 16px}
+.manhero b{display:block;font:800 40px/1.02 var(--d)}
+.manhero p{color:var(--mut);margin-top:6px;font-size:16px}
+.mantabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none;position:sticky;top:76px;z-index:39;background:linear-gradient(180deg,#090D16 80%,rgba(9,13,22,0))}
+.mantabs::-webkit-scrollbar{display:none}
+.mantabs button{flex:none;display:flex;align-items:center;gap:8px;min-height:46px;padding:0 14px;border-radius:14px;background:linear-gradient(180deg,#1C2436,#151B2A);border:1.5px solid var(--ln);font:700 14.5px/1 var(--b);color:var(--mut);box-shadow:0 3px 0 #0A0E17}
+.mantabs button svg{width:20px;height:20px;color:var(--mc)}
+.mantabs button.on{color:var(--tx);border-color:var(--mc);background:linear-gradient(180deg,color-mix(in srgb,var(--mc) 22%,#1C2436),#151B2A)}
+.manintro{display:flex;gap:14px;align-items:center;padding:16px;border-radius:20px;margin:4px 0 18px;background:linear-gradient(170deg,color-mix(in srgb,var(--mc) 16%,#1B2337),#121827);border:1px solid color-mix(in srgb,var(--mc) 35%,transparent);box-shadow:var(--sh1)}
+.manintro .mi{width:54px;height:54px;flex:none;border-radius:16px;display:grid;place-items:center;background:var(--mc);color:#0E1320;box-shadow:0 4px 0 color-mix(in srgb,var(--mc) 40%,#000)}
+.manintro .mi svg{width:28px;height:28px}
+.manintro b{display:block;font:800 26px/1.05 var(--d)}
+.manintro p{color:var(--mut);margin-top:4px}
+.mstep{display:grid;gap:14px;padding:18px 16px;margin-bottom:14px;border-radius:22px;background:linear-gradient(175deg,#1A2235,#111725);border:1px solid var(--ln);box-shadow:var(--sh1)}
+.mtxt h3{font:800 24px/1.1 var(--d);margin:10px 0 6px}
+.mtxt p{font-size:16px;line-height:1.55;color:#D5DAE4}
+.mtxt p b{color:var(--tx)}
+.mnum{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--mc);color:#0E1320;font:800 22px/1 var(--d);box-shadow:0 3px 0 color-mix(in srgb,var(--mc) 40%,#000)}
+.mdica{margin-top:12px;padding:12px 14px;border-radius:14px;background:rgba(210,176,106,.08);border:1px solid rgba(210,176,106,.3);font-size:14.5px;line-height:1.5;color:#E6DCC4}
+.mdica b{display:block;font:800 13px/1 var(--b);color:var(--gold);margin-bottom:5px;letter-spacing:.3px}
+.phone{justify-self:center;width:min(300px,82vw);margin:0;padding:10px;border-radius:38px;background:linear-gradient(180deg,#2A3346,#141A28);box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 24px 40px -18px rgba(0,0,0,.9)}
+.phone img{display:block;width:100%;border-radius:28px;aspect-ratio:390/844;object-fit:cover;object-position:top;background:#0E1421}
+.tvf{margin:0;padding:8px 8px 18px;border-radius:14px;background:linear-gradient(180deg,#2A3346,#141A28);box-shadow:0 24px 40px -18px rgba(0,0,0,.9);position:relative}
+.tvf::after{content:"";position:absolute;left:38%;right:38%;bottom:6px;height:5px;border-radius:9px;background:#3A4560}
+.tvf img{display:block;width:100%;border-radius:8px;aspect-ratio:16/9;object-fit:cover;background:#0E1421}
+figure.noimg img{visibility:hidden}
+.manfim{margin:8px 0 30px;min-height:58px;font-size:18px}
+.manfim svg{width:24px;height:24px}
+@media(min-width:760px){
+  .man{padding-left:0}
+  body.manmode main{padding-left:28px}
+  .mstep{grid-template-columns:1fr 300px;align-items:start;gap:28px;padding:22px 24px}
+  .mstep .mtxt{position:sticky;top:150px}
+  .mstep.wide{grid-template-columns:1fr}
+  .mstep.wide .tvf{max-width:760px}
+  .manhero b{font-size:52px}
+  .mantabs{top:80px}
+}
 </style>
 </head>
 <body>
@@ -803,6 +850,7 @@ label.f span{font:600 13px/1 var(--b);text-transform:none;letter-spacing:0}
   <div class="logo"><svg class="mk" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1D894"/><stop offset="1" stop-color="#A47F3D"/></linearGradient></defs><path d="M20 2 36 8v12c0 9-7 15.5-16 18C11 35.5 4 29 4 20V8z" fill="url(#lg)"/><circle cx="20" cy="19" r="8" fill="#0A0E17"/><path d="M20 13l4 3-1.5 5h-5L16 16z" fill="#D2B06A"/></svg>Quadra<em>FC</em></div>
   <div class="hdr-r">
     <button class="mute" id="mute" data-act="mute" aria-label="Som"></button>
+    <button class="mute" data-act="manual" aria-label="Manual de uso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6v.6M12 17h.01"/></svg></button>
     <a class="tvbtn" href="#tv" aria-label="Modo TV"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/></svg></a>
     <button class="role" id="roleBtn" data-act="trocaPerfil"></button>
   </div>
@@ -977,7 +1025,7 @@ const IC={
  chave:'<path d="M3 5h5v5H3M3 14h5v5H3M8 7.5h3v9H8M11 12h4M15 9.5h6v5h-6z"/>',
  som:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',
  mudo:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="m17 9 5 6M22 9l-5 6"/>',
- x:'<path d="M6 6l12 12M18 6 6 18"/>',download:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',churras:'<path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M8 19l-2 3M16 19l2 3M9 7c0-1.5 1.5-1.5 1.5-3M13.5 7c0-1.5 1.5-1.5 1.5-3"/>',troca:'<path d="M4 8h13l-3-3M20 16H7l3 3"/>'};
+ x:'<path d="M6 6l12 12M18 6 6 18"/>',voltar:'<path d="M15 5l-7 7 7 7"/><path d="M8 12h12"/>',download:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',churras:'<path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M8 19l-2 3M16 19l2 3M9 7c0-1.5 1.5-1.5 1.5-3M13.5 7c0-1.5 1.5-1.5 1.5-3"/>',troca:'<path d="M4 8h13l-3-3M20 16H7l3 3"/>'};
 const ic=(k,sw=2)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
 
 /* ---------- escudos ---------- */
@@ -1358,7 +1406,7 @@ function galPelada(){const o=O(),p=o.pel;let h=`<div class="h1">${esc(o.grupo.no
 const PERFIS=[['org','Organizo a pelada','Times, rateio da quadra, churrasco e lista de compras','times','#D2B06A'],['galera','Sou da galera','Jogos, times, palpites e quanto eu devo','palpites','#8FB4E3'],['camp','Organizo campeonato','Tabela, mata-mata, inscrições e premiação','torneio','#C9CED8'],['bar','Tenho bar ou quadra','Campeonato na TV do bar, palpites valendo prêmio e caixa','tv','#D98C6A']];
 function viewPick(){return`<div class="pick"><div class="pk-hero">${logoHTML('pklg')}<h1>Bora pro jogo!</h1><p>Como você vai usar o app?</p></div><div class="pk-acc">${contaHTML()}${instalarHTML()}${PRO.ativo()?'':`<button class="pkpro" data-act="pro" data-k="inicio"><span class="prochip">PRO</span>Use sem nenhuma propaganda</button>`}</div>
   <div class="pk-grid">${PERFIS.map(([k,t,d,i,c],n)=>`<button class="pk" data-act="perfil" data-k="${k}" style="--pc:${c};animation-delay:${n*80}ms"><span class="pi">${ic(i,2.2)}</span><span class="pt2"><b>${t}</b><span>${d}</span></span><span class="go">›</span></button>`).join('')}</div>
-  <p class="mut" style="text-align:center;margin-top:16px">Dá para trocar depois, no botão do topo.</p></div>`}
+  <p class="mut" style="text-align:center;margin-top:16px">Dá para trocar depois, no botão do topo.</p><button class="btn full" style="margin-top:14px" data-act="manual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6v.6M12 17h.01"/></svg>Como usar o app</button></div>`}
 
 /* ---------- ações do organizador ---------- */
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el||!s)return;const a=el.dataset.act,id=el.dataset.id;const o=O(),p=o.pel;
@@ -1443,7 +1491,7 @@ const AN={on:false,
   ev(n,p={}){try{if(this.on)gtag('event',n,p);if(CONFIG.DEBUG)console.log('[GA]',n,p)}catch(e){}},
   tela(t){this.ev('page_view',{page_title:t,page_location:location.origin+location.pathname+'#/'+t})},
   perfil(r){try{if(this.on)gtag('set','user_properties',{perfil:r||'nenhum'})}catch(e){}}};
-function telaAtual(){const v=ui.view;return v==='inicio'||v==='tv'?v:v+'/'+(v==='dono'?ui.td:v==='org'?ui.to:ui.tg)}
+function telaAtual(){const v=ui.view;if(v==='manual')return'manual/'+(ui.mk||'org');return v==='inicio'||v==='tv'?v:v+'/'+(v==='dono'?ui.td:v==='org'?ui.to:ui.tg)}
 const EVMAP={
   perfil:el=>['escolheu_perfil',{perfil:el.dataset.k}],
   sortear:()=>['sorteou_times',{presentes:O().pel.pres.length,por_time:O().pel.porTime,regra:O().pel.regra}],
@@ -1499,7 +1547,7 @@ const CLOUD={sb:null,user:null,arena:null,ch:null,saveT:null,
 
 /* ================= INSTALAÇÃO (PWA) ================= */
 const PWA={dp:null,
-  init(){if(this.standalone())LS.set('rfc_instalado',true);window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();this.dp=e;LS.set('rfc_instalado',false);render()});
+  init(){if(this.standalone())LS.set('rfc_instalado',true);this.checarInstalado();window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();this.dp=e;LS.set('rfc_instalado',false);render()});
     window.addEventListener('appinstalled',()=>{LS.set('rfc_instalado',true);AN.ev('app_instalado',{});this.dp=null;ui.guia=false;toast('App instalado');render()});
     if(IN_CLAUDE)return;
     const add=(rel,href,extra={})=>{const l=document.createElement('link');l.rel=rel;l.href=href;Object.assign(l,extra);document.head.appendChild(l)};
@@ -1507,6 +1555,12 @@ const PWA={dp:null,
     if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})},
   standalone(){return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true},
   instalado(){return this.standalone()||LS.get('rfc_instalado',false)===true},
+  suportaPrompt(){return'onbeforeinstallprompt'in window},
+  /* Chrome/Edge: o navegador só oferece instalar quando o app NÃO está instalado,
+     então o cartão aparece só quando essa oferta existe. iPhone/Safari: não há oferta;
+     esconde se estiver aberto como app ou se a pessoa marcou "Já instalei". */
+  mostrarCartao(){if(this.standalone()||this.relacionado)return false;if(this.suportaPrompt()&&this.plat()!=='ios')return!!this.dp;return!(this.instalado()||LS.get('rfc_inst_ok',false)===true)},
+  async checarInstalado(){try{if(navigator.getInstalledRelatedApps){const l=await navigator.getInstalledRelatedApps();if(l&&l.length){this.relacionado=true;LS.set('rfc_instalado',true);render()}}}catch(e){}},
   plat(){const u=navigator.userAgent;if(/iphone|ipad|ipod/i.test(u)||(/macintosh/i.test(u)&&navigator.maxTouchPoints>1))return'ios';if(/android/i.test(u))return'android';return'pc'},
   async instalar(){if(this.dp){this.dp.prompt();try{const r=await this.dp.userChoice;AN.ev('resposta_instalar',{resultado:r.outcome})}catch(e){}this.dp=null;render()}else{ui.guia=true;render()}}};
 function guiaHTML(){if(!ui.guia)return'';const pl=PWA.plat();
@@ -1522,7 +1576,7 @@ function contaHTML(){const u=CLOUD.user;
   if(u){const f=CLOUD.foto();return`<div class="acc">${f?`<img src="${esc(f)}" alt="" referrerpolicy="no-referrer">`:`<span class="av">${esc((CLOUD.nome()[0]||'?').toUpperCase())}</span>`}<div style="flex:1;min-width:0"><b>${esc(CLOUD.nome())}</b><span class="mut">Conectado com Google, tudo salvo na nuvem</span></div><button class="btn sm" data-act="logout">Sair</button></div>`}
   return`<button class="gbtn" data-act="login"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Entrar com Google</button>
   <p class="mut" style="text-align:center;margin-top:8px">Com a conta, seus times, rateios e palpites ficam salvos e aparecem na TV e no celular da galera.</p>`}
-function instalarHTML(){if(PWA.instalado()||LS.get('rfc_inst_ok',false)===true)return'';return`<div class="inst"><span class="ii">${ic('download')}</span><div style="flex:1;min-width:0"><b>Instale o app</b><span class="mut">Abre em tela cheia, direto da tela inicial</span></div><div class="instb"><button class="btn sm go" data-act="instalar">Instalar</button><button class="instok" data-act="instOk">Já instalei</button></div></div>`}
+function instalarHTML(){if(!PWA.mostrarCartao())return'';return`<div class="inst"><span class="ii">${ic('download')}</span><div style="flex:1;min-width:0"><b>Instale o app</b><span class="mut">Abre em tela cheia, direto da tela inicial</span></div><div class="instb"><button class="btn sm go" data-act="instalar">Instalar</button><button class="instok" data-act="instOk">Já instalei</button></div></div>`}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act;
   if(a==='instOk'){LS.set('rfc_inst_ok',true);ui.guia=false;AN.ev('ja_instalei',{});toast('Pronto, não mostramos mais');render()}
   if(a==='login')CLOUD.entrar();if(a==='logout')CLOUD.sair();if(a==='instalar')PWA.instalar();if(a==='guiaX'){ui.guia=false;render()}});
@@ -1580,10 +1634,75 @@ document.addEventListener('change',e=>{const el=e.target,k=el.dataset.chg;if(!s|
   if(k==='ptNome')s.arena.patro.nome=el.value.trim().slice(0,40);if(k==='ptFrase')s.arena.patro.frase=el.value.trim().slice(0,70);commit();AN.ev('cadastrou_patrocinador',{})});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.paywall){ui.paywall=null;render()}});
 
+
+/* ================= MANUAL ================= */
+const MAN=[
+ {k:'org',nome:'Organizador da pelada',cor:'#D2B06A',ic:'times',
+  intro:'Para quem junta a galera, aluga a quadra, recolhe o dinheiro e organiza o churrasco.',
+  passos:[
+   {t:'Escolha o seu perfil',img:'org-01',txt:'Na primeira tela, toque em <b>Organizo a pelada</b>. Dá para trocar depois pelo botão do topo, ao lado do seu perfil.'},
+   {t:'Cadastre a galera',img:'org-02',txt:'Na aba <b>Galera</b>, digite o nome ou apelido e toque em <b>Adicionar</b>. Em cada jogador você marca as <b>estrelas</b> (nível), se é <b>goleiro</b> e se é <b>mensalista</b> ou <b>avulso</b>.',dica:'O nível em estrelas serve para o sorteio deixar os times equilibrados.'},
+   {t:'Marque quem veio hoje',img:'org-03',txt:'Na aba <b>Pelada</b>, toque no nome de quem está na quadra. Os nomes marcados ficam dourados e o contador mostra quantos vieram.'},
+   {t:'Escolha as regras e sorteie',img:'org-04',txt:'Defina <b>jogadores por time</b>, o <b>tempo de cada jogo</b> e a regra: <b>Quem ganha fica</b> ou <b>Rodízio por tempo</b>. Depois toque em <b>Sortear times</b>.',dica:'Goleiros são espalhados um por time e os craques são divididos entre os times.'},
+   {t:'Comande o jogo',img:'org-05',txt:'Toque em <b>Começar</b> para o cronômetro andar. Use <b>+ Gol</b> embaixo de cada time e <b>−</b> para corrigir. Quando o tempo acaba, o celular apita e vibra. Toque em <b>Fim de jogo</b>.',dica:'O app troca os times sozinho: quem perde vai para o fim da fila e o próximo entra.'},
+   {t:'Veja quem está esperando',img:'org-06',txt:'Logo abaixo aparecem os times da <b>fila</b>, com os nomes de cada jogador e quem entra no próximo jogo.'},
+   {t:'Controle o dinheiro',img:'org-07',txt:'Na aba <b>Contas</b> ficam os rateios da quadra e do churrasco. Toque num rateio para abrir e toque no nome de <b>quem já pagou</b>. O botão <b>Cobrar</b> copia a mensagem com o Pix para o grupo, e <b>Paguei</b> marca que você já pagou o dono da quadra.'},
+   {t:'Crie um rateio',img:'org-08',txt:'Toque em <b>+ Novo rateio</b>, escolha o tipo (quadra do mês, do ano, churrasco ou outro), digite o <b>valor total</b> e marque quem entra. O app divide sozinho e mostra quanto dá por pessoa.'},
+   {t:'Monte o churrasco',img:'org-09',txt:'Na aba <b>Churrasco</b> fica a lista de compras separada em carnes, bebidas e outros, com quantidade, preço e quem compra. Marque o quadradinho quando o item for comprado.',dica:'Sem tempo para pensar na lista? Toque em Sugerir lista e o app calcula pela quantidade de pessoas.'},
+   {t:'Transforme em rateio',img:'org-10',txt:'Marque <b>quem vai</b> no churrasco e toque em <b>Criar rateio</b>. O total vira uma cobrança na aba Contas.'},
+   {t:'Avise o grupo',img:'org-11',txt:'Na aba <b>Avisar</b> estão prontas as mensagens com os times do dia, as cobranças e o que falta comprar. Toque em <b>Copiar</b> ou <b>WhatsApp</b>.'},
+   {t:'Coloque na TV',img:'org-12',wide:1,txt:'Toque no ícone de <b>TV</b> no topo e abra na TV, no notebook ou no Chromecast. Aparecem o placar, o cronômetro, os nomes dos jogadores, quem entra depois e o placar do dia.',dica:'Na TV, toque uma vez em Ligar som para ouvir o apito e a torcida a cada gol.'}]},
+ {k:'galera',nome:'Galera',cor:'#8FB4E3',ic:'palpites',
+  intro:'Para quem joga ou torce: ver o jogo, os times, quanto deve e dar palpites.',
+  passos:[
+   {t:'Escolha Sou da galera',img:'gal-01',txt:'Abra o link que o organizador mandou no grupo e toque em <b>Sou da galera</b>.'},
+   {t:'Diga quem você é',img:'gal-02',txt:'Na aba <b>Pelada</b>, toque no seu nome. É assim que o app sabe o que é seu.'},
+   {t:'Veja quanto você deve',img:'gal-03',txt:'No topo aparece se você tem algo para pagar (quadra, churrasco) e o <b>Pix do organizador</b>. Abaixo ficam o jogo rolando, o tempo e os times com os nomes.'},
+   {t:'Acompanhe o campeonato',img:'gal-04',txt:'Na aba <b>Campeonato</b> estão os jogos ao vivo, os próximos e os resultados.'},
+   {t:'Confira a tabela',img:'gal-05',txt:'Na aba <b>Tabela</b> ficam as <b>cartas dos times</b> com a nota (OVR), a classificação e o mata-mata.',dica:'Arraste as cartas para o lado para ver todos os times.'},
+   {t:'Dê seus palpites',img:'gal-06',txt:'Na aba <b>Palpites</b>, digite seu apelido e ganhe <b>200 fichas</b>. Toque no resultado que você acha, escolha quantas fichas e toque em <b>Apostar</b>.',dica:'As fichas não valem dinheiro. Quem termina em 1º ganha o prêmio do bar.'},
+   {t:'Suba no ranking',img:'gal-07',txt:'Na aba <b>Ranking</b> aparece o pódio com quem mais acertou. Você fica destacado na lista.'}]},
+ {k:'camp',nome:'Organizador de campeonato',cor:'#C9CED8',ic:'torneio',
+  intro:'Para quem monta campeonatos com inscrição, tabela, mata-mata e premiação.',
+  passos:[
+   {t:'Escolha Organizo campeonato',img:'camp-01',txt:'Na primeira tela, toque em <b>Organizo campeonato</b>.'},
+   {t:'Cadastre os times',img:'camp-02',txt:'Na aba <b>Times</b>, digite o nome e toque em <b>Adicionar</b>. Toque em <b>Pago</b> ou <b>Não pagou</b> para controlar a inscrição.',dica:'Toque no escudo para trocar por uma foto ou print do brasão. O app recorta o fundo sozinho.'},
+   {t:'Escolha o formato',img:'camp-03',txt:'Na aba <b>Torneio</b>, escolha <b>Pontos corridos</b>, <b>Mata-mata</b> ou <b>Copa</b> (grupos e depois mata-mata) e toque em <b>Gerar tabela</b>.'},
+   {t:'Lance os jogos',img:'camp-04',txt:'Na aba <b>Jogos</b>, toque em <b>Começar jogo</b>, use <b>+ Gol</b> e depois <b>Encerrar jogo</b>. Quando uma fase acaba, a próxima é montada sozinha.',dica:'Empate no mata-mata? O app pergunta quem venceu nos pênaltis.'},
+   {t:'Acompanhe o caixa',img:'camp-05',txt:'Na aba <b>Caixa</b> estão o lucro previsto, quanto já recebeu, quem falta pagar e o <b>mínimo de times</b> para não ter prejuízo. Mude os valores e tudo recalcula.'},
+   {t:'Divulgue nos grupos',img:'camp-06',txt:'Na aba <b>Divulgar</b> a mensagem já vem pronta com resultados, tabela, próximos jogos e ranking. Toque em <b>Copiar</b> ou <b>WhatsApp</b>.'},
+   {t:'Mostre na TV',img:'camp-07',wide:1,txt:'Toque em <b>Abrir na TV do bar</b>. A TV alterna sozinha entre jogo ao vivo, tabela, chave, ranking e premiação.'}]},
+ {k:'bar',nome:'Bar ou quadra',cor:'#D98C6A',ic:'tv',
+  intro:'Para o dono do espaço: campeonato na TV, palpites valendo prêmio e patrocinador.',
+  passos:[
+   {t:'Escolha Tenho bar ou quadra',img:'bar-01',txt:'Na primeira tela, toque em <b>Tenho bar ou quadra</b>. Você tem tudo do organizador de campeonato.'},
+   {t:'Configure a arena e o prêmio',img:'bar-02',txt:'Na aba <b>Torneio</b>, coloque o nome do bar, a chave Pix e o <b>prêmio de quem lidera os palpites</b> (um balde, uma porção). Com o <b>Pro</b>, você também coloca a logo e a frase de um <b>patrocinador</b>.',dica:'O espaço do patrocinador na TV pode ser vendido para o comércio do bairro.'},
+   {t:'A TV chama a galera',img:'bar-03',wide:1,txt:'Entre os jogos, a TV mostra o <b>ranking de palpites</b> com o prêmio do bar. Isso segura a galera no bar até o fim.'},
+   {t:'Plano Pro',img:'bar-04',txt:'O <b>Pro</b> tira todas as propagandas, para você e para a galera da sua arena, deixa a TV limpa e libera o patrocinador. Toque em qualquer <b>Tirar anúncios</b> ou no selo <b>PRO</b>.'}]},
+ {k:'app',nome:'Instalar e conta',cor:'#B8C2D6',ic:'download',
+  intro:'Deixe o QuadraFC na tela inicial e salve tudo na sua conta.',
+  passos:[
+   {t:'Entre com Google',img:'app-01',txt:'Na primeira tela, toque em <b>Entrar com Google</b>. Com a conta, seus times, rateios e palpites ficam salvos e aparecem na TV e no celular da galera.'},
+   {t:'Instale o app',img:'app-02',txt:'Toque em <b>Instalar</b>. No Android e no computador, o navegador pergunta se quer instalar. No iPhone, abre o passo a passo: <b>Compartilhar</b>, depois <b>Adicionar à Tela de Início</b>.',dica:'Depois de instalado, o cartão de instalação some. No iPhone, toque em Já instalei.'},
+   {t:'Botões do topo',img:'app-03',txt:'No topo ficam o <b>som</b>, o <b>manual</b> (este aqui), a <b>TV</b> e o seu <b>perfil</b>, que serve para trocar entre organizador, galera, campeonato e bar.'}]}];
+function viewManual(){const sec=MAN.find(m=>m.k===ui.mk)||MAN[0];
+  return`<div class="man"><div class="manbar"><button class="manback" data-act="manSair" aria-label="Voltar ao app">${ic('voltar',2.6)}<span>Voltar ao app</span></button></div>
+  <div class="manhero"><b>Como usar o QuadraFC</b><p>Escolha o seu jeito de usar e siga os passos.</p></div>
+  <div class="mantabs" role="tablist">${MAN.map(m=>`<button role="tab" aria-selected="${m.k===sec.k}" class="${m.k===sec.k?'on':''}" style="--mc:${m.cor}" data-act="manAba" data-k="${m.k}">${ic(m.ic)}<span>${m.nome}</span></button>`).join('')}</div>
+  <div class="mansec" style="--mc:${sec.cor}"><div class="manintro"><span class="mi">${ic(sec.ic,2.2)}</span><div><b>${sec.nome}</b><p>${sec.intro}</p></div></div>
+  ${sec.passos.map((p,i)=>`<article class="mstep ${p.wide?'wide':''}"><div class="mtxt"><span class="mnum">${i+1}</span><h3>${p.t}</h3><p>${p.txt}</p>${p.dica?`<div class="mdica"><b>Dica</b>${p.dica}</div>`:''}</div>
+    <figure class="${p.wide?'tvf':'phone'}"><img src="manual/${p.img}.jpg" alt="Tela: ${p.t}" loading="lazy" onerror="this.closest('figure').classList.add('noimg')"></figure></article>`).join('')}
+  <button class="btn go full manfim" data-act="manSair">${ic('voltar',2.4)}Voltar ao app</button></div></div>`}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act;
+  if(a==='manual'){ui.mvolta=location.hash||'';ui.mk=ui.role&&MAN.some(m=>m.k===ui.role)?ui.role:'org';AN.ev('abriu_manual',{perfil:ui.role||'nenhum'});location.hash='manual'}
+  if(a==='manSair'){location.hash=ui.mvolta&&ui.mvolta!=='#manual'?ui.mvolta.slice(1):(ui.role?(ui.role==='org'?'org':ui.role==='galera'?'galera':'dono'):'inicio')}
+  if(a==='manAba'){ui.mk=el.dataset.k;AN.ev('manual_secao',{secao:ui.mk});render();window.scrollTo({top:0,behavior:'smooth'})}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.view==='manual')$('[data-act=manSair]')?.click()});
+
 /* ---------- render ---------- */
 let prevBoard={};
 function render(){if(!s)return;
-  const v=ui.view;document.body.classList.toggle('tvmode',v==='tv');document.body.classList.toggle('pickmode',v==='inicio');
+  const v=ui.view;document.body.classList.toggle('tvmode',v==='tv');document.body.classList.toggle('pickmode',v==='inicio');document.body.classList.toggle('manmode',v==='manual');
   const rb=$('#roleBtn');if(rb){const P={org:'Organizador',galera:'Galera',camp:'Campeonato',bar:'Bar ou quadra'};rb.innerHTML=ic('troca')+(P[ui.role]||'Perfil')+proChip()}
   document.querySelectorAll('#sw a').forEach(a=>{a.classList.toggle('on',a.dataset.v===v);if(a.dataset.v==='dono')a.style.display=isOwner?'':'none'});
   $('#mute').innerHTML=ic(SFX.on?'som':'mudo');$('#mute').setAttribute('aria-label',SFX.on?'Desligar som':'Ligar som');
@@ -1594,15 +1713,15 @@ function render(){if(!s)return;
     if(g){const gt=typeof g==='object'?{id:g.id,nome:g.nome.replace('Time ',''),cor:g.cor}:T(g);$('#goolT').textContent=typeof g==='object'?g.nome:gt.nome;$('#goolC').outerHTML=crest(gt);$('#gooal').classList.add('on');SFX.play('gol');burst(innerWidth/2,innerHeight/2,60);clearTimeout(golT);golT=setTimeout(()=>$('#gooal')?.classList.remove('on'),4500)}
     return}
   checarGol();
-  $('#nav').innerHTML=v==='inicio'?'':v==='org'?navHTML(NAV_ORG,ui.to,'to'):v==='dono'&&isOwner?navHTML(NAV_DONO,ui.td,'td'):navHTML(NAV_GAL,ui.tg,'tg');
+  $('#nav').innerHTML=v==='inicio'||v==='manual'?'':v==='org'?navHTML(NAV_ORG,ui.to,'to'):v==='dono'&&isOwner?navHTML(NAV_DONO,ui.td,'td'):navHTML(NAV_GAL,ui.tg,'tg');
   const scr=v+(v==='dono'?ui.td:v==='org'?ui.to:ui.tg);const novo=scr!==ui.lastScr;ui.lastScr=scr;
   const foc=document.activeElement;const fid=foc&&foc.dataset&&foc.dataset.chg?foc.dataset.chg+(foc.dataset.id||foc.dataset.k||''):null;
-  app.innerHTML=`<div class="${novo?'scr':''}">${v==='inicio'?viewPick():v==='org'?viewOrg():v==='dono'?viewDono():viewGalera()}</div>`+guiaHTML()+paywallHTML();if(novo)AN.tela(telaAtual());setTimeout(adsCarregar,0);
+  app.innerHTML=`<div class="${novo?'scr':''}">${v==='manual'?viewManual():v==='inicio'?viewPick():v==='org'?viewOrg():v==='dono'?viewDono():viewGalera()}</div>`+guiaHTML()+paywallHTML();if(novo)AN.tela(telaAtual());setTimeout(adsCarregar,0);
   if(!novo)app.querySelectorAll('.lg-row,.rkr,.fut,.tc,.pd,.pk').forEach(e=>e.style.animation='none');
   app.querySelectorAll('[data-g]').forEach(e=>{const k=e.dataset.g;if(prevBoard[k]!==undefined&&+e.textContent>prevBoard[k]){e.classList.add('bump')}prevBoard[k]=+e.textContent});
   const val=app.querySelector('.val[data-to]');if(val){const to=+val.dataset.to,from=ui.lastSaldo??to;ui.lastSaldo=to;if(from!==to){const t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/700);val.textContent=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}else val.textContent=to}
   if(fid){const el=[...app.querySelectorAll('[data-chg]')].find(e=>e.dataset.chg+(e.dataset.id||e.dataset.k||'')===fid);if(el){el.focus();try{const l=el.value.length;el.setSelectionRange(l,l)}catch(e){}}}}
-function route(){const h=location.hash.replace('#','');ui.role=LS.get('rfc_role',null);let v=['dono','galera','tv','org','inicio'].includes(h)?h:(ui.role?(ui.role==='org'?'org':ui.role==='galera'?'galera':'dono'):'inicio');if((v==='dono'||v==='org')&&!isOwner)v='galera';ui.view=v;
+function route(){const h=location.hash.replace('#','');ui.role=LS.get('rfc_role',null);let v=['dono','galera','tv','org','inicio','manual'].includes(h)?h:(ui.role?(ui.role==='org'?'org':ui.role==='galera'?'galera':'dono'):'inicio');if((v==='dono'||v==='org')&&!isOwner)v='galera';ui.view=v;
   clearInterval(tvTimer);if(ui.view==='tv'){AN.tela('tv');ui.slide=0;tvTimer=setInterval(()=>{ui.slide++;render()},10000)}render();window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
 
