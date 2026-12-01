@@ -1528,24 +1528,24 @@ const CLOUD={sb:null,user:null,arena:null,ch:null,saveT:null,
   nome(){const m=(this.user&&this.user.user_metadata)||{};return m.full_name||m.name||(this.user&&this.user.email)||''},
   foto(){const u=this.user&&this.user.user_metadata&&this.user.user_metadata.avatar_url;return typeof u==='string'&&u.startsWith('https://')?u:''},
   async abrir(){if(!this.sb)return;const q=new URLSearchParams(location.search).get('arena');let row=null;
-    if(q&&/^[0-9a-f-]{36}$/i.test(q)){const r=await this.sb.from('arenas').select('*').eq('id',q).maybeSingle();row=r.data}
-    else if(this.user){const r=await this.sb.from('arenas').select('*').eq('owner',this.user.id).order('created_at').limit(1).maybeSingle();row=r.data;
-      if(!row){const n=await this.sb.from('arenas').insert({owner:this.user.id,nome:s.arena.nome,dados:s}).select().single();if(!n.error)row=n.data}}
+    if(q&&/^[0-9a-f-]{36}$/i.test(q)){const r=await this.sb.from('qfc_arenas').select('*').eq('id',q).maybeSingle();row=r.data}
+    else if(this.user){const r=await this.sb.from('qfc_arenas').select('*').eq('owner',this.user.id).order('created_at').limit(1).maybeSingle();row=r.data;
+      if(!row){const n=await this.sb.from('qfc_arenas').insert({owner:this.user.id,nome:s.arena.nome,dados:s}).select().single();if(!n.error)row=n.data}}
     if(!row)return;this.arena=row.id;isOwner=!!this.user&&row.owner===this.user.id;
     if(row.dados&&row.dados.camp&&(!isOwner||!s.ver||row.dados.ver>=s.ver)){s=row.dados;LS.set('rfc_state',s)}
     if(this.user){me.id=this.user.id;if(!me.nome){me.nome=this.nome().split(' ')[0].slice(0,20);LS.set('rfc_nome',me.nome)}}
     this.ouvir();this.palpites();route();PRO.checar()},
   ouvir(){if(this.ch)this.sb.removeChannel(this.ch);
-    this.ch=this.sb.channel('arena-'+this.arena)
-      .on('postgres_changes',{event:'UPDATE',schema:'public',table:'arenas',filter:'id=eq.'+this.arena},p=>{const d=p.new&&p.new.dados;if(d&&d.camp&&d.ver>(s.ver||0)){s=d;LS.set('rfc_state',s);render()}})
-      .on('postgres_changes',{event:'*',schema:'public',table:'palpites',filter:'arena_id=eq.'+this.arena},()=>this.palpites())
+    this.ch=this.sb.channel('qfc-arena-'+this.arena)
+      .on('postgres_changes',{event:'UPDATE',schema:'public',table:'qfc_arenas',filter:'id=eq.'+this.arena},p=>{const d=p.new&&p.new.dados;if(d&&d.camp&&d.ver>(s.ver||0)){s=d;LS.set('rfc_state',s);render()}})
+      .on('postgres_changes',{event:'*',schema:'public',table:'qfc_palpites',filter:'arena_id=eq.'+this.arena},()=>this.palpites())
       .subscribe()},
   salvar(){if(!this.sb||!this.arena||!isOwner)return;clearTimeout(this.saveT);
-    this.saveT=setTimeout(async()=>{const r=await this.sb.from('arenas').update({dados:s,nome:s.arena.nome,updated_at:new Date().toISOString()}).eq('id',this.arena);if(r.error)toast('Não salvou na nuvem, ficou neste aparelho')},600)},
-  async palpites(){if(!this.sb||!this.arena)return;const r=await this.sb.from('palpites').select('user_id,dados').eq('arena_id',this.arena);
+    this.saveT=setTimeout(async()=>{const r=await this.sb.from('qfc_arenas').update({dados:s,nome:s.arena.nome,updated_at:new Date().toISOString()}).eq('id',this.arena);if(r.error)toast('Não salvou na nuvem, ficou neste aparelho')},600)},
+  async palpites(){if(!this.sb||!this.arena)return;const r=await this.sb.from('qfc_palpites').select('user_id,dados').eq('arena_id',this.arena);
     remoteBets=(r.data||[]).filter(x=>x.user_id!==me.id).flatMap(x=>Array.isArray(x.dados)?x.dados:[]);render()},
   async salvarPalpites(){if(!this.sb||!this.arena)return;if(!this.user){toast('Entre com Google para seu palpite valer no ranking');return}
-    const r=await this.sb.from('palpites').upsert({arena_id:this.arena,user_id:this.user.id,nome:me.nome,dados:myBets},{onConflict:'arena_id,user_id'});if(r.error)toast('Palpite salvo só neste aparelho')},
+    const r=await this.sb.from('qfc_palpites').upsert({arena_id:this.arena,user_id:this.user.id,nome:me.nome,dados:myBets},{onConflict:'arena_id,user_id'});if(r.error)toast('Palpite salvo só neste aparelho')},
   link(){return this.arena?(CONFIG.APP_URL||location.origin+location.pathname)+'?arena='+this.arena:''}};
 
 /* ================= INSTALAÇÃO (PWA) ================= */
@@ -1590,7 +1590,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.guia){ui.guia=fa
 const PREVIEW=IN_CLAUDE||CONFIG.DEBUG||location.protocol==='file:';
 const PRO={cloud:false,
   ativo(){return this.cloud||LS.get('rfc_pro',false)===true||!!(s&&s.arena&&s.arena.proAte&&new Date(s.arena.proAte)>new Date())},
-  async checar(){if(!CLOUD.sb||!CLOUD.user)return;try{const r=await CLOUD.sb.from('assinaturas').select('plano,valido_ate').eq('user_id',CLOUD.user.id).maybeSingle();
+  async checar(){if(!CLOUD.sb||!CLOUD.user)return;try{const r=await CLOUD.sb.from('qfc_assinaturas').select('plano,valido_ate').eq('user_id',CLOUD.user.id).maybeSingle();
     this.cloud=!!(r.data&&new Date(r.data.valido_ate)>new Date());if(this.cloud&&isOwner&&s.arena.proAte!==r.data.valido_ate){s.arena.proAte=r.data.valido_ate;commit()}AN.ev('status_pro',{pro:this.cloud?'sim':'nao'});render()}catch(e){}},
   abrir(origem){ui.paywall=origem||'geral';AN.ev('viu_paywall',{origem:ui.paywall});render()},
   precisa(origem){if(this.ativo())return true;this.abrir(origem);return false}};
