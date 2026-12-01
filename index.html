@@ -936,6 +936,11 @@ LS.set('rfc_uid',me.id);
 const ui={view:'dono',td:'jogos',tg:'pelada',to:'pelada',sel:null,val:25,confirm:null,slide:0};
 const DEMO=['Zé do Chopp','Marquinhos','Tia Neide','Bigode','Juninho','Paulão'];
 
+function vazio(){s={arena:{nome:'Minha arena',pix:'',link:'',premio:'Balde de chopp 🍺'},
+    camp:{nome:'Meu campeonato',formato:'copa',times:[],jogos:[],grupos:[],gerado:false},
+    fin:{inscricao:200,arbitragem:60,aluguel:0,trofeus:300,bolas:100,outros:0,premCamp:500,premVice:200,premArt:100},
+    demoBets:[],ver:Date.now(),
+    org:{grupo:{nome:'Minha pelada',quando:'Toda semana',pix:''},membros:[],cobr:[],compras:[],churras:[],pel:{min:10,porTime:5,regra:'fica',pres:[],times:[],fila:[],jogo:null,hist:[]}}};return s}
 function seed(){
   const nomes=['Tigres do Ipê','Galácticos','Real Matismo','Inter de Limão','Barsemlona','Pinguça FC','Atlético Brasa','Sem Fôlego EC'];
   s={arena:{nome:'Arena da Resenha',pix:'arena@pix.com.br',link:'',premio:'Balde de chopp 🍺'},
@@ -951,7 +956,7 @@ function demoApostar(){if(!s)return;s.camp.jogos.filter(j=>j.st==='ag'&&j.a&&j.b
     s.demoBets.push({id:uid(),uid:'demo'+i,nome:n,jogo:j.id,op,v,odd:+oddsDe(j)[op].toFixed(2),t:Date.now()})}})})}
 
 /* ---------- apostas ---------- */
-function todasApostas(){const m=new Map();(s?.demoBets||[]).forEach(b=>m.set(b.id,b));remoteBets.forEach(b=>m.set(b.id,b));myBets.forEach(b=>m.set(b.id,b));return[...m.values()]}
+function todasApostas(){const m=new Map();(s?.demoBets||[]).forEach(b=>m.set(b.id,b));remoteBets.forEach(b=>m.set(b.id,b));myBets.forEach(b=>m.set(b.id,b));const ids=new Set((s?.camp?.jogos||[]).map(j=>j.id));return[...m.values()].filter(b=>ids.has(b.jogo))}
 function oddsDe(j){const all=todasApostas().filter(b=>b.jogo===j.id);const p={a:30,x:20,b:30};all.forEach(b=>p[b.op]+=b.v);const tot=p.a+p.x+p.b;
   const o={};for(const k in p)o[k]=Math.max(1.15,Math.min(9,tot*.92/p[k]));return o}
 function resultado(b){const j=s.camp.jogos.find(x=>x.id===b.jogo);if(!j||j.st!=='fim')return null;const r=j.ga>j.gb?'a':j.gb>j.ga?'b':'x';return r===b.op}
@@ -1152,7 +1157,7 @@ function donoCamp(){const c=s.camp,a=s.arena;const n=c.times.length;
   <label class="f"><span>Chave Pix das inscrições</span><input type="text" value="${esc(a.pix)}" data-chg="aPix" maxlength="60"></label>
   <label class="f"><span>Prêmio do 1º nos palpites</span><input type="text" value="${esc(a.premio)}" data-chg="aPremio" maxlength="40"></label>
   <label class="f" style="margin-bottom:0"><span>Link do app para divulgar</span><input type="text" value="${esc(a.link)}" data-chg="aLink" placeholder="https://"></label></div>
-  ${patroHTML()}<button class="btn stop full" style="margin-top:12px" data-act="reset">${ui.confirm==='reset'?'Toque de novo para apagar tudo':'Voltar aos dados de exemplo'}</button></div></div>`}
+  ${patroHTML()}${zonaReset()}</div></div>`}
 function finCalc(n){const f=s.fin,c=s.camp;const jg=numJogos(n,c.formato);const custos=jg*(+f.arbitragem+ +f.aluguel)+ +f.trofeus+ +f.bolas+ +f.outros;const prem=+f.premCamp+ +f.premVice+ +f.premArt;
   return{jg,custos,prem,receita:n*f.inscricao,lucro:n*f.inscricao-custos-prem}}
 function donoFin(){const f=s.fin,c=s.camp,n=c.times.length;const pagos=c.times.filter(t=>t.pago).length;const r=finCalc(n);
@@ -1327,6 +1332,7 @@ function orgPelada(){const o=O(),p=o.pel;let h=`<div class="h1">${esc(o.grupo.no
       <div class="g2" style="margin-top:6px"><button class="btn" data-act="sortear">${ic('zap')}Sortear de novo</button><button class="btn stop" data-act="pnovo">${ui.confirm==='pnovo'?'Toque de novo':'Novo dia'}</button></div>
       ${p.hist.length?`<div class="h2">Placar do dia</div><div class="panel">${p.hist.slice().reverse().map((x,i)=>`<div class="line"><span>Jogo ${p.hist.length-i}: ${esc(PT(x.a).nome)} x ${esc(PT(x.b).nome)}</span><b>${x.ga} : ${x.gb}</b></div>`).join('')}</div>`:''}</div></div>`;
     return h}
+  if(!o.membros.length)return h+`<div class="empty">Primeiro cadastre quem joga na sua pelada.<br><button class="btn go" data-act="to" data-k="membros">Cadastrar a galera</button></div>`;
   const pres=o.membros.filter(m=>p.pres.includes(m.id));
   h+=`<div class="cols"><div><div class="h2" style="margin-top:6px">Quem veio hoje? <span class="cnt">${pres.length}</span></div>
   <div class="tog">${o.membros.map(m=>`<button class="${p.pres.includes(m.id)?'on':''}" data-act="pres" data-id="${m.id}" aria-pressed="${p.pres.includes(m.id)}">${m.gol?'🧤 ':''}${esc(m.nome)}</button>`).join('')}</div>
@@ -1339,15 +1345,21 @@ function orgPelada(){const o=O(),p=o.pel;let h=`<div class="h1">${esc(o.grupo.no
   <button class="fmt ${p.regra==='rodizio'?'on':''}" data-act="pset" data-k="regra" data-v="rodizio"><span class="ic">${ic('jogos')}</span><span><b>Rodízio por tempo</b><span class="mut">Acabou o tempo, saem os dois e entram os próximos.</span></span></button>
   <p class="mut">${pres.length} presentes dão ${Math.max(2,Math.round(pres.length/p.porTime))} times de cerca de ${p.porTime}.</p></div>
   <button class="btn go full" data-act="sortear">${ic('zap')}Sortear times</button></div></div>`;return h}
+function zonaReset(){return`<div class="h2">Começar de novo</div><div class="panel"><p class="mut" style="margin-bottom:12px">Apaga times, jogadores, jogos, rateios, churrasco e palpites. Use para tirar os dados de exemplo ou recomeçar a temporada.</p>
+  <button class="btn stop full" data-act="zerar">${ui.confirm==='zerar'?'Toque de novo para apagar TUDO':'Apagar tudo e começar do zero'}</button>
+  <button class="btn sm full" style="margin-top:8px" data-act="reset">${ui.confirm==='reset'?'Toque de novo: troca tudo pelo exemplo':'Carregar dados de exemplo'}</button></div>`}
 function orgMembros(){const o=O();const mens=o.membros.filter(m=>m.tipo==='mensal').length;
   return`<div class="h1">Galera</div><p class="lead">${o.membros.length} jogadores, ${mens} mensalistas. O nível ajuda a equilibrar o sorteio.</p>
   <div class="addt" style="margin-bottom:14px"><input type="text" id="novoMembro" placeholder="Nome ou apelido" maxlength="20" aria-label="Nome do jogador"><button class="btn go" data-act="addM">Adicionar</button></div>
   <div class="grid">${o.membros.map(m=>`<div class="mb"><span class="av">${esc(m.nome[0]||'?').toUpperCase()}</span><div class="x"><input type="text" value="${esc(m.nome)}" data-chg="mNome" data-id="${m.id}" maxlength="20" aria-label="Nome">
     <div class="row" style="gap:6px;margin-top:6px"><span class="stars">${[1,2,3,4,5].map(n=>`<button data-act="mNiv" data-id="${m.id}" data-v="${n}" class="${n<=m.nivel?'on':''}" aria-label="Nível ${n}">★</button>`).join('')}</span>
     <button class="mini ${m.gol?'on':''}" data-act="mGol" data-id="${m.id}">🧤 Goleiro</button><button class="mini ${m.tipo==='mensal'?'on':''}" data-act="mTipo" data-id="${m.id}">${m.tipo==='mensal'?'Mensalista':'Avulso'}</button></div></div>
-    <button class="ib" data-act="rmM" data-id="${m.id}" aria-label="Remover ${esc(m.nome)}">${ic('trash')}</button></div>`).join('')}</div>`}
+    <button class="ib" data-act="rmM" data-id="${m.id}" aria-label="Remover ${esc(m.nome)}">${ic('trash')}</button></div>`).join('')}</div>${o.membros.length?'':'<div class="empty">Ninguém cadastrado ainda. Digite o nome do primeiro jogador acima.</div>'}
+  <div class="h2">Sua pelada</div><div class="panel"><label class="f"><span>Nome da pelada</span><input type="text" value="${esc(o.grupo.nome)}" data-chg="gNome" maxlength="40"></label>
+  <label class="f"><span>Dia e horário</span><input type="text" value="${esc(o.grupo.quando)}" data-chg="gQuando" maxlength="40" placeholder="Ex.: Quinta, 20h"></label>
+  <label class="f" style="margin-bottom:0"><span>Sua chave Pix (para a galera pagar)</span><input type="text" value="${esc(o.grupo.pix)}" data-chg="gPix" maxlength="60"></label></div>${zonaReset()}`}
 function cobrMsg(c){const o=O();const pp=c.part.length?c.total/c.part.length:0;const pend=c.part.filter(id=>!c.pagos.includes(id));
-  return`💰 *${c.nome}*\nValor por pessoa: ${brl2(pp)}\n\nFaltam pagar:\n${pend.map(id=>'• '+M(id).nome).join('\n')||'Ninguém! 🙌'}\n\nPix: ${o.grupo.pix}\nManda o comprovante aqui 👊`}
+  return`💰 *${c.nome}*\nValor por pessoa: ${brl2(pp)}\n\nFaltam pagar:\n${pend.map(id=>'• '+M(id).nome).join('\n')||'Ninguém! 🙌'}${o.grupo.pix?`\n\nPix: ${o.grupo.pix}`:''}\nManda o comprovante aqui 👊`}
 function orgContas(){const o=O();let rec=0,falta=0,forn=0;o.cobr.forEach(c=>{const pp=c.part.length?c.total/c.part.length:0;rec+=c.pagos.filter(id=>c.part.includes(id)).length*pp;falta+=c.part.filter(id=>!c.pagos.includes(id)).length*pp;if(!c.fornPago)forn+=c.total});
   const nc=ui.novaCobr;
   let h=`<div class="h1">Contas</div><p class="lead">Rateio da quadra, do churrasco e de tudo mais.</p>
@@ -1388,16 +1400,16 @@ function orgChurras(){const o=O();const n=o.churras.length;const tot=o.compras.r
   <div><div class="h2" style="margin-top:6px">Quem vai? <span class="cnt">${n}</span></div><div class="tog">${o.membros.map(m=>`<button class="${o.churras.includes(m.id)?'on':''}" data-act="chP" data-id="${m.id}">${esc(m.nome)}</button>`).join('')}</div>
   <button class="btn gold full" style="margin-top:14px" data-act="chRateio" ${n&&tot?'':'disabled'}>Criar rateio de ${brl(tot)} entre ${n}</button>
   <p class="mut" style="margin-top:8px">O rateio aparece na aba Contas, com quem pagou e a cobrança pronta.</p></div></div>`+adHTML('Churrasco');return h}
-function avisoTimes(){const o=O(),p=o.pel;if(!p.times.length)return'';return`⚽ *${o.grupo.nome}* — times de hoje\n\n`+p.times.map(t=>`*${t.nome}*\n${t.jog.map(id=>(M(id).gol?'🧤 ':'• ')+M(id).nome).join('\n')}`).join('\n\n')+`\n\n⏱ ${p.min} min, ${p.regra==='fica'?'quem ganha fica':'rodízio por tempo'}`}
+function avisoTimes(){const o=O(),p=o.pel;if(!p.times.length)return'';return`⚽ *${o.grupo.nome}* — times de hoje\n\n`+p.times.map(t=>`*${t.nome}*\n${t.jog.map(id=>(M(id).gol?'🧤 ':'• ')+M(id).nome).join('\n')}`).join('\n\n')+`\n\n⏱ ${p.min} min, ${p.regra==='fica'?'quem ganha fica':'rodízio por tempo'}\n📺 Placar ao vivo: ${linkApp()}`}
 function avisoCompras(){const o=O();const f=o.compras.filter(i=>!i.ok);if(!f.length)return'';return`🛒 *Churrasco: falta comprar*\n`+f.map(i=>`• ${i.qtd} ${i.un} de ${i.nome}${i.quem?' ('+i.quem+')':''}`).join('\n')}
 function orgAvisos(){const o=O();const msgs=[['Times de hoje',avisoTimes()],...o.cobr.filter(c=>c.part.some(id=>!c.pagos.includes(id))).map(c=>['Cobrança: '+c.nome,cobrMsg(c)]),['Lista do churrasco',avisoCompras()]].filter(x=>x[1]);
-  return`<div class="h1">Avisar</div><p class="lead">Mensagens prontas para o grupo do WhatsApp.</p><div class="grid">${msgs.map(([t,m],i)=>`<div class="panel"><div class="h2" style="margin-top:0">${esc(t)}</div><textarea readonly style="min-height:180px" id="av${i}">${esc(m)}</textarea>
+  const lk=linkApp();const nuvem=!!CLOUD.arena;return`<div class="h1">Avisar</div><p class="lead">Mensagens prontas para o grupo do WhatsApp.</p><div class="panel"><div class="h2" style="margin-top:0">Link da TV e da galera</div><p class="mut" style="margin-bottom:10px">${nuvem?'Abra este link na TV ou mande para a galera. Tudo atualiza ao vivo.':'Entre com Google na tela inicial para a TV e a galera acompanharem ao vivo em outros aparelhos.'}</p><input type="text" readonly value="${esc(lk)}" id="lkArena" aria-label="Link da arena"><div class="g2" style="margin-top:10px"><button class="btn go sm" data-act="lkCopy">${ic('copy')}Copiar link</button><a class="btn sm" href="${esc(lk.replace(/#.*$/,'')+'#tv')}" target="_blank" rel="noopener">${ic('tv')}Abrir TV</a></div></div><div class="grid">${msgs.map(([t,m],i)=>`<div class="panel"><div class="h2" style="margin-top:0">${esc(t)}</div><textarea readonly style="min-height:180px" id="av${i}">${esc(m)}</textarea>
   <div class="g2" style="margin-top:10px"><button class="btn go sm" data-act="avCopy" data-i="${i}">${ic('copy')}Copiar</button><a class="btn sm" href="https://wa.me/?text=${encodeURIComponent(m)}" target="_blank" rel="noopener">${ic('wa')}WhatsApp</a></div></div>`).join('')||'<div class="empty">Nada para avisar agora.</div>'}</div>`+patroHTML()}
 
 /* ---------- galera: pelada e minhas contas ---------- */
 function galPelada(){const o=O(),p=o.pel;let h=`<div class="h1">${esc(o.grupo.nome)}</div><p class="lead">${esc(o.grupo.quando)}</p>`+instalarHTML();
   const euId=LS.get('rfc_eu',null);const eu=o.membros.find(m=>m.id===euId);
-  if(!eu)h+=`<div class="panel"><b style="font:800 18px/1.1 var(--d);text-transform:uppercase">Quem é você?</b><p class="mut" style="margin:4px 0 10px">Escolha seu nome para ver o que você deve.</p><div class="tog">${o.membros.map(m=>`<button data-act="souEu" data-id="${m.id}">${esc(m.nome)}</button>`).join('')}</div></div>`;
+  if(!eu)h+=!o.membros.length?'':`<div class="panel"><b style="font:800 18px/1.1 var(--d);text-transform:uppercase">Quem é você?</b><p class="mut" style="margin:4px 0 10px">Escolha seu nome para ver o que você deve.</p><div class="tog">${o.membros.map(m=>`<button data-act="souEu" data-id="${m.id}">${esc(m.nome)}</button>`).join('')}</div></div>`;
   else{const deve=o.cobr.filter(c=>c.part.includes(eu.id)&&!c.pagos.includes(eu.id));const tot=deve.reduce((s,c)=>s+c.total/c.part.length,0);
     h+=`<div class="wallet" style="${deve.length?'':'background:linear-gradient(160deg,#16351E,#121A33);border-color:rgba(184,255,60,.4)'}"><div class="row"><span class="av" style="width:56px;height:56px;font-size:26px">${esc(eu.nome[0]).toUpperCase()}</span><div style="flex:1"><small style="${deve.length?'':'color:var(--lime)'}">${esc(eu.nome)}, você deve</small><div class="val" style="font-size:34px;white-space:nowrap">${deve.length?brl2(tot):'Nada 🙌'}</div></div><button class="btn sm" data-act="souEu" data-id="">Trocar</button></div>
     ${deve.length?`<div style="margin-top:10px">${deve.map(c=>`<div class="line"><span>${esc(c.nome)}</span><b>${brl2(c.total/c.part.length)}</b></div>`).join('')}<p class="mut" style="margin-top:6px">Pix do organizador: <b style="color:var(--tx)">${esc(o.grupo.pix)}</b></p></div>`:''}</div>`}
@@ -1452,13 +1464,15 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
   case'chP':{const i=o.churras.indexOf(id);i>=0?o.churras.splice(i,1):o.churras.push(id);commit();break}
   case'chRateio':{const tot=o.compras.reduce((s,i)=>s+i.qtd*i.preco,0);o.cobr.unshift({id:uid(),nome:'Churrasco '+new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}),tipo:'churras',total:Math.round(tot*100)/100,part:[...o.churras],pagos:[],forn:'Mercado e açougue',fornPago:false,aberta:true});commit();SFX.play('ok');ui.to='contas';render();window.scrollTo(0,0);toast('Rateio do churrasco criado');break}
   case'avCopy':copiar($('#av'+el.dataset.i).value);break;
+  case'lkCopy':copiar($('#lkArena').value);AN.ev('copiou_link_arena',{});break;
   case'souEu':LS.set('rfc_eu',id||null);render();break;
   }});
 document.addEventListener('change',e=>{const el=e.target;const k=el.dataset.chg;if(!k||!s||!s.org)return;const o=s.org;const id=el.dataset.id;const v=el.value;
   if(k==='mNome'){const m=o.membros.find(m=>m.id===id);if(m&&v.trim())m.nome=v.trim().slice(0,20)}
+  if(k==='gNome'&&v.trim())o.grupo.nome=v.trim().slice(0,40);if(k==='gQuando')o.grupo.quando=v.trim().slice(0,40);if(k==='gPix')o.grupo.pix=v.trim().slice(0,60);
   const i=o.compras.find(x=>x.id===id);
   if(i&&k==='itNome'&&v.trim())i.nome=v.trim();if(i&&k==='itQtd')i.qtd=Math.max(0,+v||0);if(i&&k==='itPreco')i.preco=Math.max(0,+v||0);if(i&&k==='itQuem')i.quem=v.trim().slice(0,16);
-  if(['mNome','itNome','itQtd','itPreco','itQuem'].includes(k))commit()});
+  if(['mNome','itNome','itQtd','itPreco','itQuem','gNome','gQuando','gPix'].includes(k))commit()});
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='novoMembro')$('[data-act=addM]').click();if(e.target.id==='novoItem')$('[data-act=itAdd]').click()});
 /* cronômetro */
 setInterval(()=>{if(!s||!s.org)return;const j=s.org.pel.jogo;if(!j)return;const r=restante(j);
@@ -1767,7 +1781,8 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
       if(c.gerado)confirmar('gerar',()=>{gerar(s);s.demoBets=[];demoApostar();commit();toast('Tabela gerada!')});else{gerar(s);demoApostar();commit();toast('Tabela gerada!')}break;
     case'sim':{const p=c.jogos.filter(j=>j.st!=='fim'&&j.a&&j.b).slice(0,4);if(!p.length)return toast('Nada para simular');
       p.forEach(j=>{j.ga=rnd(0,4);j.gb=rnd(0,4);if(j.ko&&j.ga===j.gb)j.pen=Math.random()<.5?'a':'b';j.st='fim'});avancar(c);commit();toast('Jogos simulados');break}
-    case'reset':confirmar('reset',()=>{seed();myBets=[];LS.set('rfc_mybets',[]);commit();toast('Dados de exemplo carregados')});break;
+    case'reset':confirmar('reset',()=>{seed();s.org=orgSeed();myBets=[];LS.set('rfc_mybets',[]);commit();toast('Dados de exemplo carregados')});break;
+    case'zerar':confirmar('zerar',()=>{const ar=s.arena;vazio();if(ar){s.arena.nome=ar.nome&&ar.nome!=='Arena da Resenha'?ar.nome:s.arena.nome;s.arena.pix=ar.pix&&ar.pix!=='arena@pix.com.br'?ar.pix:'';s.arena.proAte=ar.proAte}myBets=[];LS.set('rfc_mybets',[]);LS.set('rfc_eu',null);commit();CLOUD.salvarPalpites&&CLOUD.user&&CLOUD.salvarPalpites();toast('Tudo apagado. Pode começar do zero');window.scrollTo(0,0)});break;
     case'copiar':copiar(mensagem());break;
     case'cobrar':{const t=c.times.find(t=>t.id===id);copiar(`Fala, ${t.nome}! ⚽\nInscrição da *${c.nome}*: ${brl(s.fin.inscricao)}\nPix: ${s.arena.pix}\nManda o comprovante aqui pra confirmar a vaga 👊`);break}
     case'entrar':{const n=$('#apelido').value.trim();if(!n)return toast('Digite um apelido');me.nome=n.slice(0,20);LS.set('rfc_nome',me.nome);render();break}
@@ -1790,7 +1805,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='novoT
 setInterval(()=>{if(ui.view==='tv'){const c=document.querySelector('.clk');if(c)c.textContent=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}},20000);
 
 /* ---------- start ---------- */
-s=LS.get('rfc_state',null);if(!s||!s.camp)seed();
+s=LS.get('rfc_state',null);if(!s||!s.camp)vazio();
 route();
 conectar();
 PWA.init();AN.init();CLOUD.init();
