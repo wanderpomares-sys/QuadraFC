@@ -795,6 +795,7 @@ label.f span{font:600 13px/1 var(--b);text-transform:none;letter-spacing:0}
 .tvpat small{display:block;font:600 2.8vh/1 var(--b);color:var(--mut);letter-spacing:.4vh;margin-top:3vh}
 .tvpat b{display:block;font:800 10vh/1.05 var(--d);margin-top:1.4vh;background:linear-gradient(180deg,#fff 40%,#D2B06A);-webkit-background-clip:text;background-clip:text;color:transparent}
 .tvpat p{font:600 3.6vh/1.3 var(--b);color:var(--tx);margin-top:2vh}
+.instb{display:flex;flex-direction:column;align-items:stretch;gap:6px}.instok{font:600 12px/1 var(--b);color:var(--mut);padding:4px}
 </style>
 </head>
 <body>
@@ -1498,13 +1499,14 @@ const CLOUD={sb:null,user:null,arena:null,ch:null,saveT:null,
 
 /* ================= INSTALAÇÃO (PWA) ================= */
 const PWA={dp:null,
-  init(){window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();this.dp=e;render()});
-    window.addEventListener('appinstalled',()=>{AN.ev('app_instalado',{});this.dp=null;ui.guia=false;toast('App instalado');render()});
+  init(){if(this.standalone())LS.set('rfc_instalado',true);window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();this.dp=e;LS.set('rfc_instalado',false);render()});
+    window.addEventListener('appinstalled',()=>{LS.set('rfc_instalado',true);AN.ev('app_instalado',{});this.dp=null;ui.guia=false;toast('App instalado');render()});
     if(IN_CLAUDE)return;
     const add=(rel,href,extra={})=>{const l=document.createElement('link');l.rel=rel;l.href=href;Object.assign(l,extra);document.head.appendChild(l)};
     add('manifest','manifest.webmanifest');add('apple-touch-icon','icons/apple-touch-icon.png');
     if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})},
-  instalado(){return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true},
+  standalone(){return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true},
+  instalado(){return this.standalone()||LS.get('rfc_instalado',false)===true},
   plat(){const u=navigator.userAgent;if(/iphone|ipad|ipod/i.test(u)||(/macintosh/i.test(u)&&navigator.maxTouchPoints>1))return'ios';if(/android/i.test(u))return'android';return'pc'},
   async instalar(){if(this.dp){this.dp.prompt();try{const r=await this.dp.userChoice;AN.ev('resposta_instalar',{resultado:r.outcome})}catch(e){}this.dp=null;render()}else{ui.guia=true;render()}}};
 function guiaHTML(){if(!ui.guia)return'';const pl=PWA.plat();
@@ -1515,13 +1517,14 @@ function guiaHTML(){if(!ui.guia)return'';const pl=PWA.plat();
   return`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="gTit"><div class="mbox"><div class="row" style="justify-content:space-between;margin-bottom:6px"><b id="gTit" class="h2" style="margin:0">Instalar o app</b><button class="ib" data-act="guiaX" aria-label="Fechar">${ic('x')}</button></div>
   <p class="mut" style="margin-bottom:14px">Leva menos de um minuto e o app abre em tela cheia, como um aplicativo da loja.</p>
   ${ord.map((k,i)=>{const [t,st]=G[k];return`<details class="gd" ${i===0?'open':''}><summary>${t}${i===0?' <span class="chip">Seu aparelho</span>':''}</summary><ol>${st.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol></details>`}).join('')}
-  </div></div>`}
+  <button class="btn full" style="margin-top:6px" data-act="instOk">Pronto, já instalei</button></div></div>`}
 function contaHTML(){const u=CLOUD.user;
   if(u){const f=CLOUD.foto();return`<div class="acc">${f?`<img src="${esc(f)}" alt="" referrerpolicy="no-referrer">`:`<span class="av">${esc((CLOUD.nome()[0]||'?').toUpperCase())}</span>`}<div style="flex:1;min-width:0"><b>${esc(CLOUD.nome())}</b><span class="mut">Conectado com Google, tudo salvo na nuvem</span></div><button class="btn sm" data-act="logout">Sair</button></div>`}
   return`<button class="gbtn" data-act="login"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Entrar com Google</button>
   <p class="mut" style="text-align:center;margin-top:8px">Com a conta, seus times, rateios e palpites ficam salvos e aparecem na TV e no celular da galera.</p>`}
-function instalarHTML(){if(PWA.instalado())return'';return`<div class="inst"><span class="ii">${ic('download')}</span><div style="flex:1;min-width:0"><b>Instale o app</b><span class="mut">Abre em tela cheia, direto da tela inicial</span></div><button class="btn sm go" data-act="instalar">Instalar</button></div>`}
+function instalarHTML(){if(PWA.instalado()||LS.get('rfc_inst_ok',false)===true)return'';return`<div class="inst"><span class="ii">${ic('download')}</span><div style="flex:1;min-width:0"><b>Instale o app</b><span class="mut">Abre em tela cheia, direto da tela inicial</span></div><div class="instb"><button class="btn sm go" data-act="instalar">Instalar</button><button class="instok" data-act="instOk">Já instalei</button></div></div>`}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act;
+  if(a==='instOk'){LS.set('rfc_inst_ok',true);ui.guia=false;AN.ev('ja_instalei',{});toast('Pronto, não mostramos mais');render()}
   if(a==='login')CLOUD.entrar();if(a==='logout')CLOUD.sair();if(a==='instalar')PWA.instalar();if(a==='guiaX'){ui.guia=false;render()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.guia){ui.guia=false;render()}});
 
