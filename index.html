@@ -1168,7 +1168,7 @@ function classificacaoHTML(c){
   if(c.formato==='copa')h+=`<div class="grid">${c.grupos.map(g=>`<div><div class="h2">${esc(g.nome)}</div>${ligaRows(c,g.ids,2)}</div>`).join('')}</div>`+(c.grupos.length?`<p class="note"><i></i>Os 2 primeiros de cada grupo vão para o mata-mata</p>`:'');
   if(c.jogos.some(j=>j.ko))h+=`<div class="h2">Mata-mata</div>${chaveHTML(c)}`;
   return h}
-function linkApp(){return(s.arena.link||'').trim()||CLOUD.link()||location.href.split('#')[0]+'#galera'}
+function linkApp(){return(s.arena.link||'').trim()||CLOUD.link()||(/^https?:/.test(location.protocol)?location.href.split('#')[0]:CONFIG.APP_URL)+'#galera'}
 function navHTML(items,cur,act){return`<div>${items.map(([k,n,i])=>`<button data-act="${act}" data-k="${k}" class="${cur===k?'on':''}" aria-current="${cur===k?'page':'false'}">${ic(i)}<span>${n}</span></button>`).join('')}</div>`}
 function burst(x,y,n,coins){const fx=$('#fx');if(!fx||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const cols=['#D9B970','#F3F5F9','#8FB4E3','#E8CB87','#B8C2D6'];
   for(let i=0;i<n;i++){const e=document.createElement('i');if(coins&&i%2===0)e.className='cn';else e.style.background=cols[i%cols.length];const a=Math.random()*Math.PI*2,d=120+Math.random()*260;
