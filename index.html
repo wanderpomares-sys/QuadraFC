@@ -676,6 +676,13 @@ label.f span{font:600 13px/1 var(--b);text-transform:none;letter-spacing:0}
 .mini.on{background:rgba(143,180,227,.14);border-color:rgba(143,180,227,.45);color:var(--cyan)}
 .ci{background:rgba(143,180,227,.13);color:var(--cyan)}
 .ci.churras{background:rgba(210,176,106,.14);color:var(--gold)}
+.ci.uniforme{background:rgba(143,180,227,.14);color:var(--cyan)}.ci.camp{background:rgba(201,206,216,.13);color:#C9CED8}.ci.festa{background:rgba(217,140,106,.15);color:#E3A487}.ci.caixa{background:rgba(127,216,168,.14);color:#7FD8A8}.ci.outro{background:rgba(201,206,216,.1);color:#C9CED8}
+.cxa{position:relative;overflow:hidden;border-radius:22px;padding:18px;margin-bottom:14px;background:linear-gradient(150deg,rgba(127,216,168,.16),rgba(14,20,34,.9) 55%),var(--card,#111726);border:1px solid rgba(127,216,168,.28);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.cxa .top{display:flex;align-items:center;gap:12px}.cxa .top small{display:block;color:#9FE3BF;font-weight:800;font-size:14px}.cxa .top b{display:block;font:800 40px/1.05 var(--d);color:#fff;margin-top:2px}
+.cxa .acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}.cxa .acts .btn{padding-left:6px;padding-right:6px}
+.ext{margin-top:12px;border-top:1px solid rgba(255,255,255,.08)}.ext>div{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.06)}.ext .d{flex:1;min-width:0}.ext .d b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ext .d span{font-size:13px;color:var(--mut,#8B97AE)}.ext .v{font-weight:800;white-space:nowrap}.ext .v.in{color:#7FD8A8}.ext .v.out{color:#E39A9A}
+.evc{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px;border-radius:18px;background:var(--card,#111726);border:1px solid rgba(255,255,255,.08);color:inherit;cursor:pointer}.evc:hover{border-color:rgba(210,176,106,.4)}.evc .x{flex:1;min-width:0}.evc .x b{display:block;font-size:17px}.evc .x span{font-size:13.5px;color:var(--mut,#8B97AE)}.evc .st{font-size:12.5px;font-weight:800;padding:5px 9px;border-radius:999px;white-space:nowrap;background:rgba(255,255,255,.06);color:#C9CED8}.evc .st.ok{background:rgba(127,216,168,.14);color:#7FD8A8}.evc .st.pend{background:rgba(210,176,106,.14);color:var(--gold)}
+.chips2{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.chips2 button{display:flex;align-items:center;gap:6px;padding:9px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:inherit;font-weight:700;font-size:14px;cursor:pointer}.chips2 button svg{width:18px;height:18px}.chips2 button.on{border-color:var(--gold);background:rgba(210,176,106,.14);color:var(--gold)}
 .pc{font:800 24px/1 var(--d);color:var(--gold)}
 .cat{font:700 17px/1 var(--b);color:var(--gold)}
 .it.ok .ck{background:var(--goldg);border-color:transparent;color:#1E1608}
@@ -980,7 +987,7 @@ function vazio(){s={arena:{nome:'Minha arena',pix:'',link:'',premio:'Balde de ch
     camp:{nome:'Meu campeonato',formato:'copa',times:[],jogos:[],grupos:[],gerado:false},
     fin:{inscricao:200,arbitragem:60,aluguel:0,trofeus:300,bolas:100,outros:0,premCamp:500,premVice:200,premArt:100},
     demoBets:[],ver:Date.now(),
-    org:{grupo:{nome:'Minha pelada',quando:'Toda semana',pix:''},membros:[],cobr:[],compras:[],churras:[],pel:{min:10,porTime:5,regra:'fica',pres:[],times:[],fila:[],jogo:null,hist:[]}}};return s}
+    org:{grupo:{nome:'Minha pelada',quando:'Toda semana',pix:''},membros:[],cobr:[],eventos:[],caixa:[],pel:{min:10,porTime:5,regra:'fica',pres:[],times:[],fila:[],jogo:null,hist:[]}}};return s}
 function seed(){
   const nomes=['Tigres do Ipê','Galácticos','Real Matismo','Inter de Limão','Barsemlona','Pinguça FC','Atlético Brasa','Sem Fôlego EC'];
   s={arena:{nome:'Arena da Resenha',pix:'arena@pix.com.br',link:'',premio:'Balde de chopp 🍺'},
@@ -1073,7 +1080,7 @@ const IC={
  chave:'<path d="M3 5h5v5H3M3 14h5v5H3M8 7.5h3v9H8M11 12h4M15 9.5h6v5h-6z"/>',
  som:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',
  mudo:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="m17 9 5 6M22 9l-5 6"/>',
- x:'<path d="M6 6l12 12M18 6 6 18"/>',voltar:'<path d="M15 5l-7 7 7 7"/><path d="M8 12h12"/>',download:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',churras:'<path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M8 19l-2 3M16 19l2 3M9 7c0-1.5 1.5-1.5 1.5-3M13.5 7c0-1.5 1.5-1.5 1.5-3"/>',troca:'<path d="M4 8h13l-3-3M20 16H7l3 3"/>'};
+ x:'<path d="M6 6l12 12M18 6 6 18"/>',voltar:'<path d="M15 5l-7 7 7 7"/><path d="M8 12h12"/>',download:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',churras:'<path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M8 19l-2 3M16 19l2 3M9 7c0-1.5 1.5-1.5 1.5-3M13.5 7c0-1.5 1.5-1.5 1.5-3"/>',troca:'<path d="M4 8h13l-3-3M20 16H7l3 3"/>',evento:'<rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4M8.5 14h3"/>',camisa:'<path d="M8.5 3.5 4 6l1.8 4 2.2-1v11h8V9l2.2 1L20 6l-4.5-2.5c-.6 1.4-1.9 2.2-3.5 2.2s-2.9-.8-3.5-2.2z"/>'};
 const ic=(k,sw=2)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
 
 /* ---------- escudos ---------- */
@@ -1320,13 +1327,17 @@ function orgSeed(){const nm=[['Wanderson',4,0],['Paulão',3,1],['Bigode',4,0],['
   const membros=nm.map(([n,l,g],i)=>({id:uid(),nome:n,nivel:l,gol:!!g,tipo:i<12?'mensal':'avulso'}));const mens=membros.filter(m=>m.tipo==='mensal').map(m=>m.id);
   return{grupo:{nome:'Pelada de Quinta',quando:'Quinta, 20h',pix:'organizador@pix.com.br'},membros,
     cobr:[{id:uid(),nome:'Quadra de dezembro',tipo:'quadra',total:960,part:mens,pagos:mens.slice(0,8),forn:'Dono da quadra',fornPago:false,aberta:false},
-          {id:uid(),nome:'Churrasco do fim de ano',tipo:'churras',total:540,part:membros.slice(0,10).map(m=>m.id),pagos:membros.slice(0,4).map(m=>m.id),forn:'Açougue e mercado',fornPago:true,aberta:false}],
-    compras:[{id:uid(),nome:'Picanha',cat:'carne',qtd:3,un:'kg',preco:79,ok:true,quem:'Bigode'},{id:uid(),nome:'Linguiça toscana',cat:'carne',qtd:2,un:'kg',preco:28,ok:true,quem:'Bigode'},{id:uid(),nome:'Asa de frango',cat:'carne',qtd:2,un:'kg',preco:22,ok:false,quem:''},
+          {id:'cbChurras',nome:'Churrasco do fim de ano',tipo:'churras',total:671.8,part:membros.slice(0,10).map(m=>m.id),pagos:membros.slice(0,4).map(m=>m.id),forn:'Açougue e mercado',fornPago:true,aberta:false,ev:'evChurras'},
+          {id:uid(),nome:'Caixinha de dezembro',tipo:'caixa',total:120,part:mens,pagos:mens.slice(0,7),forn:'Caixinha',fornPago:true,aberta:false}],
+    caixa:[{id:uid(),desc:'Sobra do campeonato interno',valor:180,data:Date.now()-20*864e5}],
+    eventos:[{id:'evChurras',nome:'Churrasco do fim de ano',tipo:'churras',quem:membros.slice(0,10).map(m=>m.id),caixa:100,cobrId:'cbChurras',desp:[{id:uid(),nome:'Picanha',cat:'carne',qtd:3,un:'kg',preco:79,ok:true,quem:'Bigode'},{id:uid(),nome:'Linguiça toscana',cat:'carne',qtd:2,un:'kg',preco:28,ok:true,quem:'Bigode'},{id:uid(),nome:'Asa de frango',cat:'carne',qtd:2,un:'kg',preco:22,ok:false,quem:''},
       {id:uid(),nome:'Cerveja lata 350 ml',cat:'bebida',qtd:72,un:'un',preco:3.9,ok:false,quem:'Zé do Chopp'},{id:uid(),nome:'Refrigerante 2 L',cat:'bebida',qtd:4,un:'un',preco:9,ok:false,quem:''},
-      {id:uid(),nome:'Carvão',cat:'outros',qtd:2,un:'sacos',preco:25,ok:true,quem:'Paulão'},{id:uid(),nome:'Gelo',cat:'outros',qtd:3,un:'sacos',preco:12,ok:false,quem:''},{id:uid(),nome:'Pão de alho',cat:'outros',qtd:2,un:'pct',preco:16,ok:false,quem:''}],
-    churras:membros.slice(0,10).map(m=>m.id),
+      {id:uid(),nome:'Carvão',cat:'outros',qtd:2,un:'sacos',preco:25,ok:true,quem:'Paulão'},{id:uid(),nome:'Gelo',cat:'outros',qtd:3,un:'sacos',preco:12,ok:false,quem:''},{id:uid(),nome:'Pão de alho',cat:'outros',qtd:2,un:'pct',preco:16,ok:false,quem:''}]},
+      {id:uid(),nome:'Lavagem do uniforme',tipo:'uniforme',quem:mens,caixa:0,cobrId:null,desp:[{id:uid(),nome:'Lavanderia (por semana)',cat:'outros',qtd:4,un:'semanas',preco:45,ok:false,quem:'Paulão'},{id:uid(),nome:'Sabão e saco de roupa',cat:'outros',qtd:1,un:'un',preco:18,ok:true,quem:''}]}],
     pel:{min:10,porTime:5,regra:'fica',pres:membros.slice(0,15).map(m=>m.id),times:[],fila:[],jogo:null,hist:[]}}}
-const O=()=>{if(!s.org)s.org=orgSeed();return s.org};
+function migOrg(o){if(!o.eventos){o.eventos=[];if((o.compras&&o.compras.length)||(o.churras&&o.churras.length))o.eventos.push({id:uid(),nome:'Churrasco',tipo:'churras',quem:[...(o.churras||[])],desp:o.compras||[],caixa:0,cobrId:null})}
+  if(!o.caixa)o.caixa=[];delete o.compras;delete o.churras;return o}
+const O=()=>{if(!s.org)s.org=orgSeed();if(!s.org.eventos||!s.org.caixa)migOrg(s.org);return s.org};
 const M=id=>O().membros.find(m=>m.id===id)||{nome:'?',nivel:1};
 const PT=id=>O().pel.times.find(t=>t.id===id)||{id:null,nome:'—',cor:'#3A4566',jog:[],vazio:true};
 const stars=n=>'★'.repeat(n)+'<i>'+'★'.repeat(5-n)+'</i>';
@@ -1352,9 +1363,9 @@ function encerrarP(){const p=O().pel,j=p.jogo;if(!j)return;p.hist.push({a:j.a,b:
 function vitorias(id){return O().pel.hist.filter(h=>(h.a===id&&h.ga>h.gb)||(h.b===id&&h.gb>h.ga)).length}
 
 /* ---------- telas do organizador ---------- */
-const NAV_ORG=[['pelada','Pelada','jogos'],['membros','Galera','times'],['contas','Contas','caixa'],['churras','Churrasco','churras'],['avisos','Avisar','divulgar']];
+const NAV_ORG=[['pelada','Pelada','jogos'],['membros','Galera','times'],['contas','Contas','caixa'],['eventos','Eventos','evento'],['avisos','Avisar','divulgar']];
 function viewOrg(){if(!isOwner)return`<div class="empty">Esta área é do organizador.<br><a class="btn go" href="#galera">Ver a pelada</a></div>`;O();
-  return({pelada:orgPelada,membros:orgMembros,contas:orgContas,churras:orgChurras,avisos:orgAvisos}[ui.to])()}
+  return({pelada:orgPelada,membros:orgMembros,contas:orgContas,eventos:orgEventos,churras:orgEventos,avisos:orgAvisos}[ui.to])()}
 function timeCardP(t,tag){return`<div class="pt" style="--tc:${esc(t.cor)}"><div class="pth">${crest({id:t.id,nome:t.nome.replace('Time ',''),cor:t.cor})}<div style="flex:1;min-width:0"><b>${esc(t.nome)}</b><span class="mut">${tag||('Força '+forca(t))}</span></div>${vitorias(t.id)?`<span class="chip" style="color:var(--lime)">${vitorias(t.id)} vit.</span>`:''}</div>
   <div class="pls">${t.jog.map(id=>`<span class="pl ${M(id).gol?'gk':''}">${M(id).gol?'🧤 ':''}${esc(M(id).nome)}</span>`).join('')}</div></div>`}
 function jogoPelada(dono){const p=O().pel,j=p.jogo;if(!j)return'';const A=PT(j.a),B=PT(j.b);const r=restante(j);const pct=Math.max(0,Math.min(100,r/(p.min*60000)*100));
@@ -1386,7 +1397,7 @@ function orgPelada(){const o=O(),p=o.pel;let h=`<div class="h1">${esc(o.grupo.no
   <button class="fmt ${p.regra==='rodizio'?'on':''}" data-act="pset" data-k="regra" data-v="rodizio"><span class="ic">${ic('jogos')}</span><span><b>Rodízio por tempo</b><span class="mut">Acabou o tempo, saem os dois e entram os próximos.</span></span></button>
   <p class="mut">${pres.length} presentes dão ${Math.max(2,Math.round(pres.length/p.porTime))} times de cerca de ${p.porTime}.</p></div>
   <button class="btn go full" data-act="sortear">${ic('zap')}Sortear times</button></div></div>`;return h}
-function zonaReset(){return`<div class="h2">Começar de novo</div><div class="panel"><p class="mut" style="margin-bottom:12px">Apaga times, jogadores, jogos, rateios, churrasco e palpites. Use para tirar os dados de exemplo ou recomeçar a temporada.</p>
+function zonaReset(){return`<div class="h2">Começar de novo</div><div class="panel"><p class="mut" style="margin-bottom:12px">Apaga times, jogadores, jogos, rateios, eventos, caixinha e palpites. Use para tirar os dados de exemplo ou recomeçar a temporada.</p>
   <button class="btn stop full" data-act="zerar">${ui.confirm==='zerar'?'Toque de novo para apagar TUDO':'Apagar tudo e começar do zero'}</button>
   <button class="btn sm full" style="margin-top:8px" data-act="reset">${ui.confirm==='reset'?'Toque de novo: troca tudo pelo exemplo':'Carregar dados de exemplo'}</button></div>`}
 function orgMembros(){const o=O();const mens=o.membros.filter(m=>m.tipo==='mensal').length;
@@ -1401,24 +1412,25 @@ function orgMembros(){const o=O();const mens=o.membros.filter(m=>m.tipo==='mensa
   <label class="f" style="margin-bottom:0"><span>Sua chave Pix (para a galera pagar)</span><input type="text" value="${esc(o.grupo.pix)}" data-chg="gPix" maxlength="60"></label></div>${zonaReset()}`}
 function cobrMsg(c){const o=O();const pp=c.part.length?c.total/c.part.length:0;const pend=c.part.filter(id=>!c.pagos.includes(id));
   return`💰 *${c.nome}*\nValor por pessoa: ${brl2(pp)}\n\nFaltam pagar:\n${pend.map(id=>'• '+M(id).nome).join('\n')||'Ninguém! 🙌'}${o.grupo.pix?`\n\nPix: ${o.grupo.pix}`:''}\nManda o comprovante aqui 👊`}
-function orgContas(){const o=O();let rec=0,falta=0,forn=0;o.cobr.forEach(c=>{const pp=c.part.length?c.total/c.part.length:0;rec+=c.pagos.filter(id=>c.part.includes(id)).length*pp;falta+=c.part.filter(id=>!c.pagos.includes(id)).length*pp;if(!c.fornPago)forn+=c.total});
+function orgContas(){const o=O();let rec=0,falta=0,forn=0;o.cobr.forEach(c=>{const pp=c.part.length?c.total/c.part.length:0;rec+=c.pagos.filter(id=>c.part.includes(id)).length*pp;falta+=c.part.filter(id=>!c.pagos.includes(id)).length*pp;if(!c.fornPago&&c.tipo!=='caixa')forn+=c.total});
   const nc=ui.novaCobr;
-  let h=`<div class="h1">Contas</div><p class="lead">Rateio da quadra, do churrasco e de tudo mais.</p>
-  <div class="kpi"><div class="k hero"><small>Em caixa</small><b class="up">${brl(rec)}</b><em>já recebido da galera</em></div><div class="k"><small>Falta receber</small><b class="${falta?'dn':''}">${brl(falta)}</b></div><div class="k"><small>A pagar</small><b>${brl(forn)}</b><em>quadra e fornecedores</em></div></div>`;
+  let h=`<div class="h1">Contas</div><p class="lead">Rateio da quadra, caixinha e eventos.</p>
+  <div class="kpi"><div class="k hero"><small>Recebido</small><b class="up">${brl(rec)}</b><em>já pago pela galera</em></div><div class="k"><small>Falta receber</small><b class="${falta?'dn':''}">${brl(falta)}</b></div><div class="k"><small>A pagar</small><b>${brl(forn)}</b><em>quadra e fornecedores</em></div><div class="k" style="grid-column:span 2"><small>Saldo da caixinha</small><b class="up">${brl(caixaSaldo())}</b><em><button class="lnk" data-act="to" data-k="eventos" style="background:none;border:0;color:inherit;text-decoration:underline;padding:0;font:inherit;cursor:pointer">ver extrato</button></em></div></div>`;
   h+=`<div class="row" style="justify-content:space-between"><div class="h2" style="flex:1">Cobranças</div></div>`;
   h+=nc?`<div class="panel"><label class="f"><span>Nome</span><input type="text" id="ncNome" value="${esc(nc.nome)}" maxlength="40"></label>
-    <div class="seg" style="margin-bottom:12px">${[['quadra','Quadra do mês'],['ano','Quadra do ano'],['churras','Churrasco'],['outro','Outro']].map(([k,n])=>`<button class="${nc.tipo===k?'on':''}" data-act="ncTipo" data-v="${k}">${n}</button>`).join('')}</div>
-    <label class="f"><span>Valor total (R$)</span><input type="number" id="ncTotal" inputmode="decimal" value="${nc.total||''}" placeholder="0"></label>
-    <label class="f"><span>Quem paga para</span><input type="text" id="ncForn" value="${esc(nc.forn)}" maxlength="30"></label>
+    <div class="seg" style="margin-bottom:12px">${[['quadra','Quadra do mês'],['ano','Quadra do ano'],['caixa','Caixinha'],['outro','Outro']].map(([k,n])=>`<button class="${nc.tipo===k?'on':''}" data-act="ncTipo" data-v="${k}">${n}</button>`).join('')}</div>
+    <label class="f"><span>${nc.tipo==='caixa'?'Valor por pessoa (R$)':'Valor total (R$)'}</span><input type="number" id="ncTotal" inputmode="decimal" value="${nc.total||''}" placeholder="0"></label>
+    ${nc.tipo==='caixa'?`<p class="mut" style="margin:-4px 0 12px">O que a galera pagar entra no saldo da caixinha.</p><input type="hidden" id="ncForn" value="Caixinha">`:`<label class="f"><span>Quem paga para</span><input type="text" id="ncForn" value="${esc(nc.forn)}" maxlength="30"></label>`}
     <label class="f"><span>Quem entra no rateio (${nc.part.length})</span></label><div class="tog">${o.membros.map(m=>`<button class="${nc.part.includes(m.id)?'on':''}" data-act="ncPart" data-id="${m.id}">${esc(m.nome)}</button>`).join('')}</div>
     <div class="g2" style="margin-top:12px"><button class="btn" data-act="ncCancel">Cancelar</button><button class="btn go" data-act="ncSave">Criar rateio</button></div></div>`
     :`<button class="btn go full" style="margin-bottom:12px" data-act="ncNew">+ Novo rateio</button>`;
   h+=`<div class="grid">${o.cobr.map(c=>{const pp=c.part.length?c.total/c.part.length:0;const pg=c.pagos.filter(id=>c.part.includes(id)).length;const pct=c.part.length?Math.round(pg/c.part.length*100):0;
-    return`<div class="cb"><button class="cbh" data-act="cbOpen" data-id="${c.id}" aria-expanded="${!!c.aberta}"><span class="ci ${c.tipo}">${ic(c.tipo==='churras'?'churras':c.tipo==='outro'?'caixa':'times')}</span><span style="flex:1;min-width:0;text-align:left"><b>${esc(c.nome)}</b><span class="mut">${brl2(pp)} por pessoa, total ${brl(c.total)}</span></span><span class="pc">${pg}/${c.part.length}</span></button>
+    return`<div class="cb"><button class="cbh" data-act="cbOpen" data-id="${c.id}" aria-expanded="${!!c.aberta}"><span class="ci ${c.tipo}">${ic(c.tipo==='churras'?'churras':c.tipo==='caixa'?'caixa':c.tipo==='outro'?'evento':'times')}</span><span style="flex:1;min-width:0;text-align:left"><b>${esc(c.nome)}</b><span class="mut">${brl2(pp)} por pessoa, total ${brl(c.total)}${c.tipo==='caixa'?', vai para a caixinha':''}</span></span><span class="pc">${pg}/${c.part.length}</span></button>
     <div class="meter"><i style="width:${pct}%"></i></div>
     ${c.aberta?`<div class="tog" style="margin-top:10px">${c.part.map(id=>`<button class="${c.pagos.includes(id)?'on':''}" data-act="cbPago" data-id="${c.id}" data-m="${id}">${c.pagos.includes(id)?'✓ ':''}${esc(M(id).nome)}</button>`).join('')}</div>
       <p class="mut" style="margin:8px 0">Toque no nome de quem já pagou.</p>
-      <div class="g2"><button class="btn sm" data-act="cbCopy" data-id="${c.id}">${ic('copy')}Cobrar</button><button class="btn sm ${c.fornPago?'go':''}" data-act="cbForn" data-id="${c.id}">${c.fornPago?'✓ Pago':'Paguei'} ${esc(c.forn||'')}</button></div>
+      <div class="g2"><button class="btn sm" data-act="cbCopy" data-id="${c.id}">${ic('copy')}Cobrar</button>${c.tipo==='caixa'?`<button class="btn sm" data-act="cbRep" data-id="${c.id}">${ic('troca')}Repetir</button>`:`<button class="btn sm ${c.fornPago?'go':''}" data-act="cbForn" data-id="${c.id}">${c.fornPago?'✓ Pago':'Paguei'} ${esc(c.forn||'')}</button>`}</div>
+      ${c.tipo!=='caixa'?`<button class="btn sm" style="margin-top:8px;width:100%" data-act="cbRep" data-id="${c.id}">${ic('troca')}Repetir cobrança (próxima semana ou mês)</button>`:''}
       <button class="btn sm stop" style="margin-top:8px;width:100%" data-act="cbDel" data-id="${c.id}">${ui.confirm==='cb'+c.id?'Toque de novo para apagar':'Apagar rateio'}</button>`:''}</div>`}).join('')}</div>`;
   return h}
 const CATS=[['carne','Carnes'],['bebida','Bebidas'],['outros','Outros']];
@@ -1427,24 +1439,79 @@ function sugerirLista(n){const kgCarne=Math.max(1,Math.round(n*.4*2)/2);return[
   {nome:'Cerveja lata 350 ml',cat:'bebida',qtd:Math.ceil(n*6/12)*12,un:'un',preco:3.9},{nome:'Refrigerante 2 L',cat:'bebida',qtd:Math.max(1,Math.ceil(n/5)),un:'un',preco:9},{nome:'Água 500 ml',cat:'bebida',qtd:Math.ceil(n/2),un:'un',preco:2.5},
   {nome:'Carvão',cat:'outros',qtd:Math.max(1,Math.ceil(kgCarne/4)),un:'sacos',preco:25},{nome:'Gelo',cat:'outros',qtd:Math.max(2,Math.ceil(n/4)),un:'sacos',preco:12},{nome:'Pão de alho',cat:'outros',qtd:Math.max(1,Math.ceil(n/6)),un:'pct',preco:16},{nome:'Farofa e vinagrete',cat:'outros',qtd:1,un:'kit',preco:25}
   ].map(x=>({...x,id:uid(),ok:false,quem:''}))}
-function orgChurras(){const o=O();const n=o.churras.length;const tot=o.compras.reduce((s,i)=>s+i.qtd*i.preco,0),comp=o.compras.filter(i=>i.ok).reduce((s,i)=>s+i.qtd*i.preco,0);
-  let h=`<div class="h1">Churrasco</div><p class="lead">${n} pessoas confirmadas. Lista de compras e rateio.</p>
-  <div class="kpi"><div class="k hero"><small>Total previsto</small><b>${brl(tot)}</b><em>${n?brl2(tot/n)+' por pessoa':'marque quem vai'}</em></div><div class="k"><small>Já comprado</small><b class="up">${brl(comp)}</b></div><div class="k"><small>Falta comprar</small><b class="${tot-comp>0?'dn':''}">${brl(tot-comp)}</b></div></div>
-  <div class="cols"><div><div class="h2" style="margin-top:6px">Lista de compras</div>`;
-  CATS.forEach(([k,nm])=>{const its=o.compras.filter(i=>i.cat===k);h+=`<div class="cat"><span>${nm}</span><em>${brl(its.reduce((s,i)=>s+i.qtd*i.preco,0))}</em></div>`+
-    (its.map(i=>`<div class="it ${i.ok?'ok':''}"><button class="ck" data-act="itOk" data-id="${i.id}" aria-label="Comprado" aria-pressed="${i.ok}">${i.ok?'✓':''}</button>
+const EV_TIPOS=[['churras','Churrasco','churras'],['uniforme','Lavagem do uniforme','camisa'],['camp','Campeonato interno','torneio'],['festa','Confraternização','zap'],['outro','Outro','evento']];
+const evIc=t=>(EV_TIPOS.find(x=>x[0]===t)||EV_TIPOS[4])[2];
+const evTot=e=>Math.round(e.desp.reduce((t,i)=>t+i.qtd*i.preco,0)*100)/100;
+const cbPP=c=>c.part.length?c.total/c.part.length:0;
+function caixaSaldo(){const o=O();const mov=o.caixa.reduce((t,m)=>t+m.valor,0);const arr=o.cobr.filter(c=>c.tipo==='caixa').reduce((t,c)=>t+c.pagos.filter(id=>c.part.includes(id)).length*cbPP(c),0);
+  const uso=o.eventos.reduce((t,e)=>t+(+e.caixa||0),0);return Math.round((mov+arr-uso)*100)/100}
+const dtc=t=>new Date(t).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
+function caixaHTML(){const o=O(),sal=caixaSaldo(),f=ui.cx;
+  let h=`<div class="cxa"><div class="top"><span class="ci caixa">${ic('caixa')}</span><div style="flex:1;min-width:0"><small>Caixinha da galera</small><b>${brl2(sal)}</b></div></div>
+  <p class="mut" style="margin-top:8px">O que sobra fica guardado aqui. Dá para usar no churrasco ou em qualquer evento.</p>
+  <div class="acts"><button class="btn sm ${f==='arr'?'go':''}" data-act="cxForm" data-v="arr">Arrecadar</button><button class="btn sm ${f==='in'?'go':''}" data-act="cxForm" data-v="in">+ Entrada</button><button class="btn sm ${f==='out'?'go':''}" data-act="cxForm" data-v="out">− Saída</button></div>`;
+  if(f==='arr'){const part=ui.cxPart||(ui.cxPart=o.membros.filter(m=>m.tipo==='mensal').map(m=>m.id));
+    h+=`<div class="panel" style="margin-top:12px"><label class="f"><span>Nome da arrecadação</span><input type="text" id="cxNome" value="Caixinha de ${new Date().toLocaleDateString('pt-BR',{month:'long'})}" maxlength="40"></label>
+    <label class="f"><span>Valor por pessoa (R$)</span><input type="number" id="cxVal" inputmode="decimal" placeholder="Ex.: 10"></label>
+    <label class="f"><span>Quem contribui (${part.length})</span></label><div class="tog">${o.membros.map(m=>`<button class="${part.includes(m.id)?'on':''}" data-act="cxPart" data-id="${m.id}">${esc(m.nome)}</button>`).join('')||'<p class="mut">Cadastre a galera na aba Galera.</p>'}</div>
+    <div class="g2" style="margin-top:12px"><button class="btn" data-act="cxForm" data-v="">Cancelar</button><button class="btn go" data-act="cxArrSave">Criar cobrança</button></div>
+    <p class="mut" style="margin-top:8px">A cobrança vai para a aba Contas. Cada pagamento marcado entra na caixinha.</p></div>`}
+  else if(f){h+=`<div class="panel" style="margin-top:12px"><label class="f"><span>${f==='in'?'De onde veio':'Para que foi'}</span><input type="text" id="cxDesc" maxlength="40" placeholder="${f==='in'?'Ex.: sobra do campeonato':'Ex.: bola nova'}"></label>
+    <label class="f"><span>Valor (R$)</span><input type="number" id="cxVal" inputmode="decimal" placeholder="0"></label>
+    <div class="g2"><button class="btn" data-act="cxForm" data-v="">Cancelar</button><button class="btn go" data-act="cxMovSave" data-v="${f}">${f==='in'?'Lançar entrada':'Lançar saída'}</button></div></div>`}
+  const rows=[...o.caixa.map(m=>({t:m.data||0,d:m.desc,sub:dtc(m.data||Date.now()),v:m.valor,del:m.id})),
+    ...o.cobr.filter(c=>c.tipo==='caixa').map(c=>{const pg=c.pagos.filter(id=>c.part.includes(id)).length;return{t:1e15,d:c.nome,sub:`${pg} de ${c.part.length} pagaram`,v:pg*cbPP(c)}}),
+    ...o.eventos.filter(e=>e.caixa>0).map(e=>({t:1e15-1,d:'Usado em '+e.nome,sub:'abre o evento para mudar',v:-e.caixa,ev:e.id}))].sort((a,b)=>b.t-a.t);
+  const ver=ui.cxTudo?rows:rows.slice(0,5);
+  if(rows.length)h+=`<div class="ext">${ver.map(r=>`<div><div class="d"><b>${esc(r.d)}</b><span>${esc(r.sub)}</span></div><span class="v ${r.v>=0?'in':'out'}">${r.v>=0?'+':'−'} ${brl2(Math.abs(r.v))}</span>${r.del?`<button class="ib ${ui.confirm==='cx'+r.del?'cf':''}" data-act="cxDel" data-id="${r.del}" aria-label="Excluir lançamento">${ic('trash')}</button>`:r.ev?`<button class="ib" data-act="evOpen" data-id="${r.ev}" aria-label="Abrir evento">${ic('evento')}</button>`:''}</div>`).join('')}</div>
+    ${rows.length>5?`<button class="btn sm full" style="margin-top:10px" data-act="cxTudo">${ui.cxTudo?'Mostrar menos':'Ver extrato completo ('+rows.length+')'}</button>`:''}`;
+  else h+=`<p class="mut" style="margin-top:12px">Nenhum lançamento ainda. Comece com uma arrecadação ou lance uma entrada.</p>`;
+  return h+`</div>`}
+function orgEventos(){const o=O();const e=ui.ev&&o.eventos.find(x=>x.id===ui.ev);if(e)return evDetalhe(e);ui.ev=null;
+  let h=`<div class="h1">Eventos e despesas</div><p class="lead">Churrasco, lavagem do uniforme, campeonato interno ou o que a galera inventar. Cada evento tem as despesas, quem participa e o rateio.</p>
+  <div class="cols"><div>${caixaHTML()}</div><div><div class="h2" style="margin-top:0">Eventos <span class="cnt">${o.eventos.length}</span></div>`;
+  const nv=ui.novoEv;
+  h+=nv?`<div class="panel" style="margin-bottom:12px"><label class="f"><span>Tipo</span></label><div class="chips2">${EV_TIPOS.map(([k,n,i])=>`<button class="${nv.tipo===k?'on':''}" data-act="evTipo" data-v="${k}">${ic(i)}${n}</button>`).join('')}</div>
+    <label class="f"><span>Nome do evento</span><input type="text" id="evNomeNovo" value="${esc(nv.nome)}" maxlength="40" placeholder="Ex.: Churrasco de aniversário do Bigode"></label>
+    <div class="g2"><button class="btn" data-act="evCancel">Cancelar</button><button class="btn go" data-act="evSave">Criar evento</button></div></div>`
+    :`<button class="btn go full" style="margin-bottom:12px" data-act="evNovo">+ Novo evento</button>`;
+  h+=o.eventos.length?`<div class="grid" style="grid-template-columns:1fr">${o.eventos.map(e=>{const t=evTot(e),c=e.cobrId&&o.cobr.find(c=>c.id===e.cobrId);const pg=c?c.pagos.filter(id=>c.part.includes(id)).length:0;
+    const st=c?(pg>=c.part.length?['ok','Todos pagaram']:['pend',`${pg}/${c.part.length} pagaram`]):e.caixa>=t&&t>0?['ok','Pago pela caixinha']:['','Sem rateio'];
+    return`<button class="evc" data-act="evOpen" data-id="${e.id}"><span class="ci ${e.tipo}">${ic(evIc(e.tipo))}</span><span class="x"><b>${esc(e.nome)}</b><span>${brl(t)} em despesas, ${e.quem.length} pessoas${e.quem.length&&t>e.caixa?', '+brl2((t-e.caixa)/e.quem.length)+' cada':''}</span></span><span class="st ${st[0]}">${st[1]}</span></button>`}).join('')}</div>`
+    :`<div class="panel"><p class="mut">Nenhum evento ainda. Crie um churrasco, a lavagem do uniforme ou qualquer despesa que a galera divide.</p></div>`;
+  return h+`</div></div>`+adHTML('Eventos')}
+function evDetalhe(e){const o=O();const t=evTot(e),n=e.quem.length,comp=Math.round(e.desp.filter(i=>i.ok).reduce((s,i)=>s+i.qtd*i.preco,0)*100)/100;
+  const disp=Math.max(0,caixaSaldo()+(+e.caixa||0));const cx=Math.min(+e.caixa||0,t);const resto=Math.max(0,Math.round((t-cx)*100)/100);
+  const c=e.cobrId&&o.cobr.find(c=>c.id===e.cobrId);const churras=e.tipo==='churras';
+  const itRow=i=>`<div class="it ${i.ok?'ok':''}"><button class="ck" data-act="itOk" data-id="${i.id}" aria-label="${churras?'Comprado':'Pago'}" aria-pressed="${i.ok}">${i.ok?'✓':''}</button>
       <div class="x"><input type="text" value="${esc(i.nome)}" data-chg="itNome" data-id="${i.id}" aria-label="Item" maxlength="40"><div class="row" style="gap:6px;margin-top:6px">
-      <input type="number" value="${i.qtd}" data-chg="itQtd" data-id="${i.id}" class="nn" inputmode="decimal" aria-label="Quantidade"><span class="mut">${esc(i.un)} a</span><input type="number" value="${i.preco}" data-chg="itPreco" data-id="${i.id}" class="nn" inputmode="decimal" aria-label="Preço"><input type="text" value="${esc(i.quem)}" data-chg="itQuem" data-id="${i.id}" class="nq" placeholder="Quem compra" maxlength="16" aria-label="Quem compra"></div></div>
-      <button class="ib ${ui.confirm==='it'+i.id?'cf':''}" data-act="itDel" data-id="${i.id}" aria-label="Excluir item">${ui.confirm==='it'+i.id?ic('trash'):ic('trash')}</button></div>`).join('')||'<p class="mut" style="padding:6px 0 10px">Nada nessa categoria.</p>')});
-  h+=`<div class="addt" style="margin-top:10px"><input type="text" id="novoItem" placeholder="Adicionar item" maxlength="40"><button class="btn go" data-act="itAdd">+</button></div>
-  <button class="btn full" style="margin-top:10px" data-act="itSug">${ic('zap')}${ui.confirm==='sug'?'Toque de novo: troca a lista atual':'Sugerir lista para '+n+' pessoas'}</button></div>
-  <div><div class="h2" style="margin-top:6px">Quem vai? <span class="cnt">${n}</span></div><div class="tog">${o.membros.map(m=>`<button class="${o.churras.includes(m.id)?'on':''}" data-act="chP" data-id="${m.id}">${esc(m.nome)}</button>`).join('')}</div>
-  <button class="btn gold full" style="margin-top:14px" data-act="chRateio" ${n&&tot?'':'disabled'}>Criar rateio de ${brl(tot)} entre ${n}</button>
-  <p class="mut" style="margin-top:8px">O rateio aparece na aba Contas, com quem pagou e a cobrança pronta.</p>
-  <button class="btn stop full" style="margin-top:14px" data-act="chLimpar">${ui.confirm==='chLimpar'?'Toque de novo: apaga a lista e quem vai':'Excluir este churrasco'}</button></div></div>`+adHTML('Churrasco');return h}
+      <input type="number" value="${i.qtd}" data-chg="itQtd" data-id="${i.id}" class="nn" inputmode="decimal" aria-label="Quantidade"><span class="mut">${esc(i.un)} a</span><input type="number" value="${i.preco}" data-chg="itPreco" data-id="${i.id}" class="nn" inputmode="decimal" aria-label="Preço"><input type="text" value="${esc(i.quem)}" data-chg="itQuem" data-id="${i.id}" class="nq" placeholder="${churras?'Quem compra':'Quem paga'}" maxlength="16" aria-label="Responsável"></div></div>
+      <button class="ib ${ui.confirm==='it'+i.id?'cf':''}" data-act="itDel" data-id="${i.id}" aria-label="Excluir despesa">${ic('trash')}</button></div>`;
+  let h=`<button class="btn sm" data-act="evVoltar" style="margin-bottom:12px">${ic('voltar')}Eventos</button>
+  <div class="row" style="gap:12px;margin-bottom:6px"><span class="ci ${e.tipo}">${ic(evIc(e.tipo))}</span><input type="text" class="evnome" value="${esc(e.nome)}" data-chg="evNome" data-id="${e.id}" maxlength="40" aria-label="Nome do evento" style="flex:1;min-width:0;font:800 21px/1.2 var(--b);background:transparent;border:0;border-bottom:1px dashed rgba(255,255,255,.2);color:inherit;padding:4px 0"></div>
+  <p class="lead">${n} ${n===1?'pessoa':'pessoas'} no rateio. Toque no nome para editar.</p>
+  <div class="kpi"><div class="k hero"><small>Total das despesas</small><b>${brl2(t)}</b><em>${n&&resto?brl2(resto/n)+' por pessoa':n?'nada a ratear':'marque quem participa'}</em></div><div class="k"><small>Da caixinha</small><b class="up">${brl(cx)}</b></div><div class="k"><small>${churras?'Já comprado':'Já pago'}</small><b>${brl(comp)}</b></div></div>
+  <div class="cols"><div><div class="h2" style="margin-top:6px">${churras?'Lista de compras':'Despesas'}</div>`;
+  if(churras)CATS.forEach(([k,nm])=>{const its=e.desp.filter(i=>i.cat===k);h+=`<div class="cat"><span>${nm}</span><em>${brl(its.reduce((s,i)=>s+i.qtd*i.preco,0))}</em></div>`+(its.map(itRow).join('')||'<p class="mut" style="padding:6px 0 10px">Nada nessa categoria.</p>')});
+  else h+=e.desp.map(itRow).join('')||'<p class="mut" style="padding:6px 0 10px">Nenhuma despesa ainda. Adicione abaixo, com quantidade e preço.</p>';
+  h+=`<div class="addt" style="margin-top:10px"><input type="text" id="novoItem" placeholder="${churras?'Adicionar item':'Adicionar despesa'}" maxlength="40"><button class="btn go" data-act="itAdd">+</button></div>
+  ${churras?`<button class="btn full" style="margin-top:10px" data-act="itSug">${ic('zap')}${ui.confirm==='sug'?'Toque de novo: troca a lista atual':'Sugerir lista para '+n+' pessoas'}</button>`:''}</div>
+  <div><div class="h2" style="margin-top:6px">Quem participa? <span class="cnt">${n}</span></div>
+  <div class="row" style="gap:8px;margin-bottom:10px;flex-wrap:wrap"><button class="btn sm" data-act="evQuem" data-v="todos">Todos</button><button class="btn sm" data-act="evQuem" data-v="mensal">Mensalistas</button><button class="btn sm" data-act="evQuem" data-v="nada">Limpar</button></div>
+  <div class="tog">${o.membros.map(m=>`<button class="${e.quem.includes(m.id)?'on':''}" data-act="evP" data-id="${m.id}">${esc(m.nome)}</button>`).join('')||'<p class="mut">Cadastre a galera na aba Galera.</p>'}</div>
+  <div class="h2">Usar a caixinha</div><div class="panel"><p class="mut" style="margin-bottom:10px">Disponível para este evento: <b style="color:#7FD8A8">${brl2(disp)}</b></p>
+  <label class="f"><span>Quanto sai da caixinha (R$)</span><input type="number" inputmode="decimal" min="0" value="${+e.caixa||''}" placeholder="0" data-chg="evCaixa" data-id="${e.id}"></label>
+  <div class="g2"><button class="btn sm" data-act="evCxMax" ${disp>0&&t>0?'':'disabled'}>Usar o máximo</button><button class="btn sm" data-act="evCx0" ${e.caixa>0?'':'disabled'}>Não usar</button></div></div>
+  ${t>0&&resto<=0?`<button class="btn gold full" style="margin-top:14px" disabled>✓ A caixinha paga tudo</button><p class="mut" style="margin-top:8px">Ninguém precisa pagar nada neste evento.</p>`
+   :`<button class="btn gold full" style="margin-top:14px" data-act="evRateio" ${n&&resto>0?'':'disabled'}>${c?'Atualizar rateio':'Criar rateio'} de ${brl2(resto)} entre ${n}</button>
+   <p class="mut" style="margin-top:8px">${c?`Rateio em Contas: ${c.pagos.filter(id=>c.part.includes(id)).length} de ${c.part.length} pagaram. Atualizar mantém quem já pagou.`:'O rateio aparece na aba Contas, com quem pagou e a cobrança pronta.'}</p>
+   ${c?`<button class="btn sm full" style="margin-top:8px" data-act="to" data-k="contas">${ic('caixa')}Ver em Contas</button>`:''}`}
+  <button class="btn stop full" style="margin-top:14px" data-act="evDel" data-id="${e.id}">${ui.confirm==='ev'+e.id?'Toque de novo: apaga o evento':'Excluir este evento'}</button>
+  <p class="mut" style="margin-top:6px">Excluir devolve para a caixinha o que foi usado. O rateio em Contas continua até você apagar.</p></div></div>`;
+  return h}
 function avisoTimes(){const o=O(),p=o.pel;if(!p.times.length)return'';return`⚽ *${o.grupo.nome}* — times de hoje\n\n`+p.times.map(t=>`*${t.nome}*\n${t.jog.map(id=>(M(id).gol?'🧤 ':'• ')+M(id).nome).join('\n')}`).join('\n\n')+`\n\n⏱ ${p.min} min, ${p.regra==='fica'?'quem ganha fica':'rodízio por tempo'}\n📺 Placar ao vivo: ${linkApp()}`}
-function avisoCompras(){const o=O();const f=o.compras.filter(i=>!i.ok);if(!f.length)return'';return`🛒 *Churrasco: falta comprar*\n`+f.map(i=>`• ${i.qtd} ${i.un} de ${i.nome}${i.quem?' ('+i.quem+')':''}`).join('\n')}
-function orgAvisos(){const o=O();const msgs=[['Times de hoje',avisoTimes()],...o.cobr.filter(c=>c.part.some(id=>!c.pagos.includes(id))).map(c=>['Cobrança: '+c.nome,cobrMsg(c)]),['Lista do churrasco',avisoCompras()]].filter(x=>x[1]);
+function avisoCompras(e){const f=e.desp.filter(i=>!i.ok);if(!f.length)return'';return`🛒 *${e.nome}: ${e.tipo==='churras'?'falta comprar':'falta pagar'}*\n`+f.map(i=>`• ${i.qtd} ${i.un} de ${i.nome}${i.quem?' ('+i.quem+')':''}`).join('\n')}
+function orgAvisos(){const o=O();const msgs=[['Times de hoje',avisoTimes()],...o.cobr.filter(c=>c.part.some(id=>!c.pagos.includes(id))).map(c=>['Cobrança: '+c.nome,cobrMsg(c)]),...o.eventos.map(e=>[e.nome,avisoCompras(e)])].filter(x=>x[1]);
   const lk=linkApp();const nuvem=!!CLOUD.arena;return`<div class="h1">Avisar</div><p class="lead">Mensagens prontas para o grupo do WhatsApp.</p><div class="panel"><div class="h2" style="margin-top:0">Link da TV e da galera</div><p class="mut" style="margin-bottom:10px">${nuvem?'Abra este link na TV ou mande para a galera. Tudo atualiza ao vivo.':'Entre com Google na tela inicial para a TV e a galera acompanharem ao vivo em outros aparelhos.'}</p><input type="text" readonly value="${esc(lk)}" id="lkArena" aria-label="Link da arena"><div class="g2" style="margin-top:10px"><button class="btn go sm" data-act="lkCopy">${ic('copy')}Copiar link</button><a class="btn sm" href="${esc(lk.replace(/#.*$/,'')+'#tv')}" target="_blank" rel="noopener">${ic('tv')}Abrir TV</a></div><button class="apagarconta" style="color:var(--gold)" data-act="manual" data-k="tv">Como passar na TV, passo a passo</button></div><div class="grid">${msgs.map(([t,m],i)=>`<div class="panel"><div class="h2" style="margin-top:0">${esc(t)}</div><textarea readonly style="min-height:180px" id="av${i}">${esc(m)}</textarea>
   <div class="g2" style="margin-top:10px"><button class="btn go sm" data-act="avCopy" data-i="${i}">${ic('copy')}Copiar</button><a class="btn sm" href="https://wa.me/?text=${encodeURIComponent(m)}" target="_blank" rel="noopener">${ic('wa')}WhatsApp</a></div></div>`).join('')||'<div class="empty">Nada para avisar agora.</div>'}</div>`+patroHTML()}
 
@@ -1460,14 +1527,14 @@ function galPelada(){const o=O(),p=o.pel;let h=`<div class="h1">${esc(o.grupo.no
   <div><div class="h2">Times de hoje</div>${p.times.map(t=>timeCardP(t)).join('')}</div></div>`+adHTML('Pelada da galera');return h}
 
 /* ---------- escolha de perfil ---------- */
-const PERFIS=[['org','Organizo a pelada','Times, rateio da quadra, churrasco e lista de compras','times','#D2B06A'],['galera','Sou da galera','Jogos, times, palpites e quanto eu devo','palpites','#8FB4E3'],['camp','Organizo campeonato','Tabela, mata-mata, inscrições e premiação','torneio','#C9CED8'],['bar','Tenho bar ou quadra','Campeonato na TV do bar, palpites valendo prêmio e caixa','tv','#D98C6A']];
+const PERFIS=[['org','Organizo a pelada','Times, rateio da quadra, caixinha e eventos','times','#D2B06A'],['galera','Sou da galera','Jogos, times, palpites e quanto eu devo','palpites','#8FB4E3'],['camp','Organizo campeonato','Tabela, mata-mata, inscrições e premiação','torneio','#C9CED8'],['bar','Tenho bar ou quadra','Campeonato na TV do bar, palpites valendo prêmio e caixa','tv','#D98C6A']];
 function viewPick(){return`<div class="pick"><div class="pk-hero">${logoHTML('pklg')}<h1>Bora pro jogo!</h1><p>Como você vai usar o app?</p></div><div class="pk-acc">${contaHTML()}${instalarHTML()}${PRO.ativo()?'':`<button class="pkpro" data-act="pro" data-k="inicio"><span class="prochip">PRO</span>Use sem nenhuma propaganda</button>`}</div>
   <div class="pk-grid">${PERFIS.map(([k,t,d,i,c],n)=>`<button class="pk" data-act="perfil" data-k="${k}" style="--pc:${c};animation-delay:${n*80}ms"><span class="pi">${ic(i,2.2)}</span><span class="pt2"><b>${t}</b><span>${d}</span></span><span class="go">›</span></button>`).join('')}</div>
   <p class="mut" style="text-align:center;margin-top:16px">Dá para trocar depois, no botão do topo.</p><button class="btn full" style="margin-top:14px" data-act="manual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6v.6M12 17h.01"/></svg>Como usar o app</button></div>`}
 
 /* ---------- ações do organizador ---------- */
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el||!s)return;const a=el.dataset.act,id=el.dataset.id;const o=O(),p=o.pel;
-  const cb=()=>o.cobr.find(c=>c.id===id);const it=()=>o.compras.find(i=>i.id===id);
+  const cb=()=>o.cobr.find(c=>c.id===id);const itF=x=>{for(const e of o.eventos){const i=e.desp.find(i=>i.id===x);if(i)return i}};const it=()=>itF(id);const EV=()=>o.eventos.find(e=>e.id===ui.ev);
   switch(a){
   case'perfil':LS.set('rfc_role',el.dataset.k);AN.perfil(el.dataset.k);ui.role=el.dataset.k;SFX.play('ok');location.hash=el.dataset.k==='org'?'org':el.dataset.k==='galera'?'galera':'dono';route();break;
   case'trocaPerfil':location.hash='inicio';break;
@@ -1481,32 +1548,54 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
   case'ppause':{const j=p.jogo;if(!j)break;j.rest=restante(j);j.run=false;commit();break}
   case'pfim':{const j=p.jogo;if(j&&j.run){j.rest=restante(j);j.run=false}encerrarP();break}
   case'addM':{const i=$('#novoMembro'),n=i.value.trim();if(!n)return;o.membros.push({id:uid(),nome:n.slice(0,20),nivel:3,gol:false,tipo:'mensal'});commit();setTimeout(()=>$('#novoMembro')?.focus(),0);break}
-  case'rmM':confirmar('rmM'+id,()=>{const nm=M(id).nome;o.membros=o.membros.filter(m=>m.id!==id);p.pres=p.pres.filter(x=>x!==id);o.churras=o.churras.filter(x=>x!==id);p.times.forEach(t=>t.jog=t.jog.filter(x=>x!==id));o.cobr.forEach(c=>{c.part=c.part.filter(x=>x!==id);c.pagos=c.pagos.filter(x=>x!==id)});commit();toast(nm+' excluído')});break;
+  case'rmM':confirmar('rmM'+id,()=>{const nm=M(id).nome;o.membros=o.membros.filter(m=>m.id!==id);p.pres=p.pres.filter(x=>x!==id);o.eventos.forEach(e=>e.quem=e.quem.filter(x=>x!==id));p.times.forEach(t=>t.jog=t.jog.filter(x=>x!==id));o.cobr.forEach(c=>{c.part=c.part.filter(x=>x!==id);c.pagos=c.pagos.filter(x=>x!==id)});commit();toast(nm+' excluído')});break;
   case'mNiv':{const m=o.membros.find(m=>m.id===id);m.nivel=+el.dataset.v;commit();break}
   case'mGol':{const m=o.membros.find(m=>m.id===id);m.gol=!m.gol;commit();break}
   case'mTipo':{const m=o.membros.find(m=>m.id===id);m.tipo=m.tipo==='mensal'?'avulso':'mensal';commit();break}
   case'ncNew':ui.novaCobr={nome:'Quadra de '+new Date().toLocaleDateString('pt-BR',{month:'long'}),tipo:'quadra',total:0,forn:'Dono da quadra',part:o.membros.filter(m=>m.tipo==='mensal').map(m=>m.id)};render();break;
   case'ncTipo':{const nc=ui.novaCobr;nc.nome=$('#ncNome').value;nc.total=+$('#ncTotal').value||0;nc.forn=$('#ncForn').value;nc.tipo=el.dataset.v;
-    const mes=new Date().toLocaleDateString('pt-BR',{month:'long'});nc.nome={quadra:'Quadra de '+mes,ano:'Quadra de '+new Date().getFullYear(),churras:'Churrasco',outro:''}[nc.tipo];nc.forn={quadra:'Dono da quadra',ano:'Dono da quadra',churras:'Mercado',outro:''}[nc.tipo];
-    if(nc.tipo==='churras')nc.part=[...o.churras];render();break}
+    const mes=new Date().toLocaleDateString('pt-BR',{month:'long'});nc.nome={quadra:'Quadra de '+mes,ano:'Quadra de '+new Date().getFullYear(),caixa:'Caixinha de '+mes,outro:''}[nc.tipo];nc.forn={quadra:'Dono da quadra',ano:'Dono da quadra',caixa:'Caixinha',outro:''}[nc.tipo];
+    render();break}
   case'ncPart':{const nc=ui.novaCobr;nc.nome=$('#ncNome').value;nc.total=+$('#ncTotal').value||0;nc.forn=$('#ncForn').value;const i=nc.part.indexOf(id);i>=0?nc.part.splice(i,1):nc.part.push(id);render();break}
   case'ncCancel':ui.novaCobr=null;render();break;
   case'ncSave':{const nc=ui.novaCobr;nc.nome=$('#ncNome').value.trim();nc.total=+$('#ncTotal').value||0;nc.forn=$('#ncForn').value.trim();
     if(!nc.nome)return toast('Dê um nome ao rateio');if(nc.total<=0)return toast('Informe o valor total');if(!nc.part.length)return toast('Escolha quem entra no rateio');
-    o.cobr.unshift({id:uid(),nome:nc.nome,tipo:nc.tipo==='ano'?'quadra':nc.tipo,total:nc.total,part:[...nc.part],pagos:[],forn:nc.forn,fornPago:false,aberta:true});ui.novaCobr=null;commit();SFX.play('ok');toast('Rateio criado');break}
+    o.cobr.unshift({id:uid(),nome:nc.nome,tipo:nc.tipo==='ano'?'quadra':nc.tipo,total:nc.tipo==='caixa'?Math.round(nc.total*nc.part.length*100)/100:nc.total,part:[...nc.part],pagos:[],forn:nc.forn,fornPago:false,aberta:true});ui.novaCobr=null;commit();SFX.play('ok');toast('Rateio criado');break}
   case'cbOpen':{const c=cb();c.aberta=!c.aberta;commit();break}
   case'cbPago':{const c=cb(),m=el.dataset.m,i=c.pagos.indexOf(m);if(i>=0)c.pagos.splice(i,1);else{c.pagos.push(m);SFX.play('coin')}commit();if(c.part.every(x=>c.pagos.includes(x))){burst(innerWidth/2,innerHeight*.4,40,true);toast('Todo mundo pagou!')}break}
   case'cbCopy':copiar(cobrMsg(cb()));break;
   case'cbForn':{const c=cb();c.fornPago=!c.fornPago;commit();break}
-  case'cbDel':confirmar('cb'+id,()=>{o.cobr=o.cobr.filter(c=>c.id!==id);commit();toast('Rateio excluído')});break;
+  case'cbDel':confirmar('cb'+id,()=>{o.cobr=o.cobr.filter(c=>c.id!==id);o.eventos.forEach(e=>{if(e.cobrId===id)e.cobrId=null});commit();toast('Rateio excluído')});break;
+  case'cbRep':{const c=cb();const base=c.nome.replace(/ \(\d\d\/\d\d\)$/,'');o.cobr.forEach(x=>x.aberta=false);o.cobr.unshift({...c,id:uid(),nome:base+' ('+dtc(Date.now())+')',part:[...c.part],pagos:[],fornPago:c.tipo==='caixa',aberta:true,ev:null});commit();SFX.play('ok');window.scrollTo(0,0);toast('Nova cobrança criada, com todos pendentes');break}
   case'hDel':confirmar('h'+el.dataset.i,()=>{p.hist.splice(+el.dataset.i,1);commit();toast('Jogo apagado do placar do dia')});break;
   case'itOk':{const i=it();i.ok=!i.ok;if(i.ok)SFX.play('coin');commit();break}
-  case'itDel':confirmar('it'+id,()=>{o.compras=o.compras.filter(i=>i.id!==id);commit()});break;
-  case'itAdd':{const inp=$('#novoItem'),n=inp.value.trim();if(!n)return;o.compras.push({id:uid(),nome:n.slice(0,40),cat:/cerve|refri|água|agua|suco|vodka|whisk|gelo de coco|energ/i.test(n)?'bebida':/carne|picanha|frango|lingui|costela|alcatra|fraldinha|cupim|maminha|coração|asa/i.test(n)?'carne':'outros',qtd:1,un:'un',preco:0,ok:false,quem:''});commit();setTimeout(()=>$('#novoItem')?.focus(),0);break}
-  case'itSug':confirmar('sug',()=>{o.compras=sugerirLista(Math.max(1,o.churras.length));commit();toast('Lista sugerida')});break;
-  case'chLimpar':confirmar('chLimpar',()=>{o.compras=[];o.churras=[];commit();toast('Churrasco excluído')});break;
-  case'chP':{const i=o.churras.indexOf(id);i>=0?o.churras.splice(i,1):o.churras.push(id);commit();break}
-  case'chRateio':{const tot=o.compras.reduce((s,i)=>s+i.qtd*i.preco,0);o.cobr.unshift({id:uid(),nome:'Churrasco '+new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}),tipo:'churras',total:Math.round(tot*100)/100,part:[...o.churras],pagos:[],forn:'Mercado e açougue',fornPago:false,aberta:true});commit();SFX.play('ok');ui.to='contas';render();window.scrollTo(0,0);toast('Rateio do churrasco criado');break}
+  case'itDel':confirmar('it'+id,()=>{o.eventos.forEach(e=>e.desp=e.desp.filter(i=>i.id!==id));commit()});break;
+  case'itAdd':{const e=EV();if(!e)return;const inp=$('#novoItem'),n=inp.value.trim();if(!n)return;e.desp.push({id:uid(),nome:n.slice(0,40),cat:e.tipo!=='churras'?'outros':/cerve|refri|água|agua|suco|vodka|whisk|gelo de coco|energ/i.test(n)?'bebida':/carne|picanha|frango|lingui|costela|alcatra|fraldinha|cupim|maminha|coração|asa/i.test(n)?'carne':'outros',qtd:1,un:'un',preco:0,ok:false,quem:''});commit();setTimeout(()=>$('#novoItem')?.focus(),0);break}
+  case'itSug':{const e=EV();if(!e)return;confirmar('sug',()=>{e.desp=sugerirLista(Math.max(1,e.quem.length));commit();toast('Lista sugerida')});break}
+  case'evNovo':ui.novoEv={tipo:'churras',nome:'Churrasco'};render();break;
+  case'evTipo':{const nv=ui.novoEv,cur=$('#evNomeNovo').value.trim(),ant=(EV_TIPOS.find(x=>x[0]===nv.tipo)||[])[1];nv.tipo=el.dataset.v;const nn=EV_TIPOS.find(x=>x[0]===nv.tipo)[1];nv.nome=(!cur||cur===ant)?(nv.tipo==='outro'?'':nn):cur;render();setTimeout(()=>$('#evNomeNovo')?.focus(),0);break}
+  case'evCancel':ui.novoEv=null;render();break;
+  case'evSave':{const nv=ui.novoEv,nome=$('#evNomeNovo').value.trim();if(!nome)return toast('Dê um nome ao evento');
+    const ne={id:uid(),nome:nome.slice(0,40),tipo:nv.tipo,quem:o.membros.filter(m=>m.tipo==='mensal').map(m=>m.id),desp:[],caixa:0,cobrId:null};o.eventos.unshift(ne);ui.novoEv=null;ui.ev=ne.id;commit();SFX.play('ok');window.scrollTo(0,0);break}
+  case'evOpen':ui.ev=id;ui.to='eventos';ui.confirm=null;render();window.scrollTo(0,0);break;
+  case'evVoltar':ui.ev=null;ui.confirm=null;render();window.scrollTo(0,0);break;
+  case'evP':{const e=EV(),i=e.quem.indexOf(id);i>=0?e.quem.splice(i,1):e.quem.push(id);commit();break}
+  case'evQuem':{const e=EV(),v=el.dataset.v;e.quem=v==='todos'?o.membros.map(m=>m.id):v==='mensal'?o.membros.filter(m=>m.tipo==='mensal').map(m=>m.id):[];commit();break}
+  case'evCxMax':{const e=EV(),disp=Math.max(0,caixaSaldo()+(+e.caixa||0));e.caixa=Math.round(Math.min(disp,evTot(e))*100)/100;commit();SFX.play('coin');break}
+  case'evCx0':{const e=EV();e.caixa=0;commit();break}
+  case'evRateio':{const e=EV(),t=evTot(e),resto=Math.round((t-Math.min(+e.caixa||0,t))*100)/100;if(!e.quem.length||resto<=0)return;let c=e.cobrId&&o.cobr.find(c=>c.id===e.cobrId);
+    if(c){c.total=resto;c.part=[...e.quem];c.pagos=c.pagos.filter(x=>c.part.includes(x));c.nome=e.nome;toast('Rateio atualizado')}
+    else{c={id:uid(),nome:e.nome,tipo:e.tipo==='churras'?'churras':'outro',total:resto,part:[...e.quem],pagos:[],forn:e.tipo==='churras'?'Mercado e açougue':'Despesas',fornPago:false,aberta:true,ev:e.id};o.cobr.unshift(c);e.cobrId=c.id;toast('Rateio criado na aba Contas')}
+    commit();SFX.play('ok');break}
+  case'evDel':confirmar('ev'+id,()=>{const e=o.eventos.find(x=>x.id===id);o.eventos=o.eventos.filter(x=>x.id!==id);o.cobr.forEach(c=>{if(c.ev===id)c.ev=null});ui.ev=null;commit();toast((e?e.nome:'Evento')+' excluído');window.scrollTo(0,0)});break;
+  case'cxForm':ui.cx=el.dataset.v||null;ui.cxPart=null;render();break;
+  case'cxPart':{const pt=ui.cxPart,i=pt.indexOf(id);i>=0?pt.splice(i,1):pt.push(id);const nm=$('#cxNome').value,vl=$('#cxVal').value;render();$('#cxNome').value=nm;$('#cxVal').value=vl;break}
+  case'cxArrSave':{const nome=$('#cxNome').value.trim(),v=+$('#cxVal').value||0;if(!nome)return toast('Dê um nome à arrecadação');if(v<=0)return toast('Informe o valor por pessoa');if(!ui.cxPart.length)return toast('Escolha quem contribui');
+    o.cobr.unshift({id:uid(),nome:nome.slice(0,40),tipo:'caixa',total:Math.round(v*ui.cxPart.length*100)/100,part:[...ui.cxPart],pagos:[],forn:'Caixinha',fornPago:true,aberta:true});ui.cx=null;ui.cxPart=null;commit();SFX.play('ok');toast('Cobrança criada em Contas');break}
+  case'cxMovSave':{const d=$('#cxDesc').value.trim(),v=+$('#cxVal').value||0;if(!d)return toast('Escreva uma descrição');if(v<=0)return toast('Informe o valor');
+    o.caixa.unshift({id:uid(),desc:d.slice(0,40),valor:el.dataset.v==='out'?-v:v,data:Date.now()});ui.cx=null;commit();SFX.play('coin');toast(el.dataset.v==='out'?'Saída lançada':'Entrada lançada');break}
+  case'cxDel':confirmar('cx'+id,()=>{o.caixa=o.caixa.filter(m=>m.id!==id);commit();toast('Lançamento excluído')});break;
+  case'cxTudo':ui.cxTudo=!ui.cxTudo;render();break;
   case'avCopy':copiar($('#av'+el.dataset.i).value);break;
   case'lkCopy':copiar($('#lkArena').value);AN.ev('copiou_link_arena',{});break;
   case'souEu':LS.set('rfc_eu',id||null);render();break;
@@ -1514,9 +1603,11 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
 document.addEventListener('change',e=>{const el=e.target;const k=el.dataset.chg;if(!k||!s||!s.org)return;const o=s.org;const id=el.dataset.id;const v=el.value;
   if(k==='mNome'){const m=o.membros.find(m=>m.id===id);if(m&&v.trim())m.nome=v.trim().slice(0,20)}
   if(k==='gNome'&&v.trim())o.grupo.nome=v.trim().slice(0,40);if(k==='gQuando')o.grupo.quando=v.trim().slice(0,40);if(k==='gPix')o.grupo.pix=v.trim().slice(0,60);
-  const i=o.compras.find(x=>x.id===id);
+  const i=(o.eventos||[]).map(e=>e.desp.find(x=>x.id===id)).find(Boolean);const ev=(o.eventos||[]).find(e=>e.id===id);
+  if(ev&&k==='evNome'&&v.trim()){ev.nome=v.trim().slice(0,40);const c=ev.cobrId&&o.cobr.find(c=>c.id===ev.cobrId);if(c)c.nome=ev.nome}
+  if(ev&&k==='evCaixa'){const disp=Math.max(0,caixaSaldo()+(+ev.caixa||0));const want=Math.max(0,+v||0);ev.caixa=Math.round(Math.min(want,disp,evTot(ev))*100)/100;if(want>ev.caixa)toast('Limitado a '+brl2(ev.caixa)+' (saldo ou total do evento)');commit();render()}
   if(i&&k==='itNome'&&v.trim())i.nome=v.trim();if(i&&k==='itQtd')i.qtd=Math.max(0,+v||0);if(i&&k==='itPreco')i.preco=Math.max(0,+v||0);if(i&&k==='itQuem')i.quem=v.trim().slice(0,16);
-  if(['mNome','itNome','itQtd','itPreco','itQuem','gNome','gQuando','gPix'].includes(k))commit()});
+  if(['mNome','itNome','itQtd','itPreco','itQuem','gNome','gQuando','gPix','evNome'].includes(k))commit()});
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='novoMembro')$('[data-act=addM]').click();if(e.target.id==='novoItem')$('[data-act=itAdd]').click()});
 /* cronômetro */
 setInterval(()=>{if(!s||!s.org)return;const j=s.org.pel.jogo;if(!j)return;const r=restante(j);
@@ -1561,7 +1652,7 @@ const EVMAP={
   g:el=>el.dataset.d==='1'&&['gol',{modo:'campeonato'}],pg:el=>el.dataset.d==='1'&&['gol',{modo:'pelada'}],
   gerar:()=>['gerou_tabela',{formato:s.camp.formato,times:s.camp.times.length}],fmt:el=>['escolheu_formato',{formato:el.dataset.k}],sim:()=>['simulou_jogos',{}],
   entrar:()=>['entrou_palpites',{}],apostar:()=>['fez_palpite',{fichas:ui.val}],
-  ncSave:()=>['criou_rateio',{tipo:ui.novaCobr&&ui.novaCobr.tipo}],chRateio:()=>['criou_rateio',{tipo:'churras'}],cbPago:()=>['marcou_pagamento',{}],cbForn:()=>['pagou_fornecedor',{}],
+  ncSave:()=>['criou_rateio',{tipo:ui.novaCobr&&ui.novaCobr.tipo}],evRateio:()=>['criou_rateio',{tipo:'evento'}],evSave:()=>['criou_evento',{tipo:ui.novoEv&&ui.novoEv.tipo}],cxArrSave:()=>['criou_arrecadacao',{}],cxMovSave:()=>['lancou_caixinha',{}],cbPago:()=>['marcou_pagamento',{}],cbForn:()=>['pagou_fornecedor',{}],
   cbCopy:()=>['copiou_cobranca',{origem:'pelada'}],cobrar:()=>['copiou_cobranca',{origem:'campeonato'}],
   copiar:()=>['copiou_mensagem',{origem:'campeonato'}],avCopy:()=>['copiou_mensagem',{origem:'pelada'}],
   addTime:()=>['cadastrou_time',{}],addM:()=>['cadastrou_jogador',{}],itAdd:()=>['adicionou_item_compra',{}],itSug:()=>['sugeriu_lista_compras',{}],itOk:()=>['marcou_item_comprado',{}],
@@ -1706,7 +1797,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.paywall){ui.payw
 /* ================= MANUAL ================= */
 const MAN=[
  {k:'org',nome:'Organizador da pelada',cor:'#D2B06A',ic:'times',
-  intro:'Para quem junta a galera, aluga a quadra, recolhe o dinheiro e organiza o churrasco.',
+  intro:'Para quem junta a galera, aluga a quadra, recolhe o dinheiro, cuida da caixinha e organiza o churrasco e outros eventos.',
   passos:[
    {t:'Escolha o seu perfil',img:'org-01',txt:'Na primeira tela, toque em <b>Organizo a pelada</b>. Dá para trocar depois pelo botão do topo, ao lado do seu perfil.'},
    {t:'Cadastre a galera',img:'org-02',txt:'Na aba <b>Galera</b>, digite o nome ou apelido e toque em <b>Adicionar</b>. Em cada jogador você marca as <b>estrelas</b> (nível), se é <b>goleiro</b> e se é <b>mensalista</b> ou <b>avulso</b>.',dica:'O nível em estrelas serve para o sorteio deixar os times equilibrados.'},
@@ -1714,10 +1805,11 @@ const MAN=[
    {t:'Escolha as regras e sorteie',img:'org-04',txt:'Defina <b>jogadores por time</b>, o <b>tempo de cada jogo</b> e a regra: <b>Quem ganha fica</b> ou <b>Rodízio por tempo</b>. Depois toque em <b>Sortear times</b>.',dica:'Goleiros são espalhados um por time e os craques são divididos entre os times.'},
    {t:'Comande o jogo',img:'org-05',txt:'Toque em <b>Começar</b> para o cronômetro andar. Use <b>+ Gol</b> embaixo de cada time e <b>−</b> para corrigir. Quando o tempo acaba, o celular apita e vibra. Toque em <b>Fim de jogo</b>.',dica:'O app troca os times sozinho: quem perde vai para o fim da fila e o próximo entra.'},
    {t:'Veja quem está esperando',img:'org-06',txt:'Logo abaixo aparecem os times da <b>fila</b>, com os nomes de cada jogador e quem entra no próximo jogo.'},
-   {t:'Controle o dinheiro',img:'org-07',txt:'Na aba <b>Contas</b> ficam os rateios da quadra e do churrasco. Toque num rateio para abrir e toque no nome de <b>quem já pagou</b>. O botão <b>Cobrar</b> copia a mensagem com o Pix para o grupo, e <b>Paguei</b> marca que você já pagou o dono da quadra.'},
-   {t:'Crie um rateio',img:'org-08',txt:'Toque em <b>+ Novo rateio</b>, escolha o tipo (quadra do mês, do ano, churrasco ou outro), digite o <b>valor total</b> e marque quem entra. O app divide sozinho e mostra quanto dá por pessoa.'},
-   {t:'Monte o churrasco',img:'org-09',txt:'Na aba <b>Churrasco</b> fica a lista de compras separada em carnes, bebidas e outros, com quantidade, preço e quem compra. Marque o quadradinho quando o item for comprado.',dica:'Sem tempo para pensar na lista? Toque em Sugerir lista e o app calcula pela quantidade de pessoas.'},
-   {t:'Transforme em rateio',img:'org-10',txt:'Marque <b>quem vai</b> no churrasco e toque em <b>Criar rateio</b>. O total vira uma cobrança na aba Contas.'},
+   {t:'Controle o dinheiro',img:'org-07',txt:'Na aba <b>Contas</b> ficam os rateios da quadra, da caixinha e dos eventos. Toque num rateio para abrir e toque no nome de <b>quem já pagou</b>. O botão <b>Cobrar</b> copia a mensagem com o Pix para o grupo, e <b>Paguei</b> marca que você já pagou o dono da quadra.'},
+   {t:'Crie um rateio',img:'org-08',txt:'Toque em <b>+ Novo rateio</b>, escolha o tipo (quadra do mês, do ano, caixinha ou outro), digite o <b>valor total</b> e marque quem entra. O app divide sozinho e mostra quanto dá por pessoa.'},
+   {t:'Crie um evento',img:'org-09',txt:'Na aba <b>Eventos</b> toque em <b>+ Novo evento</b>, escolha o tipo (churrasco, lavagem do uniforme, campeonato interno, confraternização ou outro) e dê um nome. Cada evento tem as <b>despesas</b>, com quantidade, preço e quem paga. Marque o quadradinho quando a despesa for paga ou comprada.',dica:'No churrasco, toque em Sugerir lista e o app calcula carne, bebida e carvão pela quantidade de pessoas.'},
+   {t:'Use a caixinha',img:'org-10',txt:'No topo da aba Eventos fica a <b>caixinha</b>. Toque em <b>Arrecadar</b> para cobrar um valor de cada um (o que for pago entra no saldo), ou lance uma <b>entrada</b> ou <b>saída</b> avulsa. Dentro de um evento, em <b>Usar a caixinha</b>, escolha quanto sai do saldo: o rateio diminui na hora.',dica:'Coleta que se repete toda semana ou todo mês, como a lavagem do uniforme? Na cobrança, toque em Repetir para criar a próxima com todos pendentes.'},
+   {t:'Transforme em rateio',img:'org-11b',txt:'Marque <b>quem participa</b> e toque em <b>Criar rateio</b>. O que falta pagar (total menos a caixinha) vira uma cobrança na aba Contas. Mudou alguma despesa? Toque em <b>Atualizar rateio</b>: quem já pagou continua marcado.'},
    {t:'Avise o grupo',img:'org-11',txt:'Na aba <b>Avisar</b> estão prontas as mensagens com os times do dia, as cobranças e o que falta comprar. Toque em <b>Copiar</b> ou <b>WhatsApp</b>.'},
    {t:'Coloque na TV',img:'org-12',wide:1,txt:'Toque no ícone de <b>TV</b> no topo e abra na TV, no notebook ou no Chromecast. Aparecem o placar, o cronômetro, os nomes dos jogadores, quem entra depois e o placar do dia.',dica:'Na TV, toque uma vez em Ligar som para ouvir o apito e a torcida a cada gol.'}]},
  {k:'tv',nome:'Passar na TV',cor:'#7FD8A8',ic:'tv',
