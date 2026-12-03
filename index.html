@@ -1516,7 +1516,14 @@ function orgAvisos(){const o=O();const msgs=[['Times de hoje',avisoTimes()],...o
   <div class="g2" style="margin-top:10px"><button class="btn go sm" data-act="avCopy" data-i="${i}">${ic('copy')}Copiar</button><a class="btn sm" href="https://wa.me/?text=${encodeURIComponent(m)}" target="_blank" rel="noopener">${ic('wa')}WhatsApp</a></div></div>`).join('')||'<div class="empty">Nada para avisar agora.</div>'}</div>`+patroHTML()}
 
 /* ---------- galera: pelada e minhas contas ---------- */
-function galPelada(){const o=O(),p=o.pel;let h=`<div class="h1">${esc(o.grupo.nome)}</div><p class="lead">${esc(o.grupo.quando)}</p>`+instalarHTML();
+function grupoHTML(){
+  if(CLOUD.arena&&!isOwner)return`<div class="row" style="gap:8px;margin:-4px 0 12px;flex-wrap:wrap"><span class="mut">✓ Conectado ao grupo. Atualiza sozinho.</span><button class="btn sm" data-act="grpSair">${ui.confirm==='grpSair'?'Toque de novo: sair do grupo':'Trocar de grupo'}</button></div>`;
+  if(CLOUD.arena)return'';
+  return`<div class="panel" style="border-color:rgba(210,176,106,.45);margin-bottom:14px"><b style="font:800 20px/1.15 var(--d)">Entre no grupo da sua pelada</b>
+  <p class="mut" style="margin:6px 0 12px">O organizador copia o link do grupo no app (aba <b>Avisar</b>) e manda no WhatsApp. Toque no link ou cole ele aqui:</p>
+  <div class="addt"><input type="text" id="grpLink" placeholder="Cole o link do grupo" autocomplete="off" inputmode="url"><button class="btn go" data-act="grpEntrar">Entrar</button></div>
+  <p class="mut" style="margin-top:10px">Não tem o link? Peça ao organizador. Se ele ainda não usa o QuadraFC, mande o app pra ele: <b>quadrafc.com.br</b></p></div>`}
+function galPelada(){const o=O(),p=o.pel;let h=`<div class="h1">${esc(o.grupo.nome)}</div><p class="lead">${esc(o.grupo.quando)}</p>`+grupoHTML()+instalarHTML();
   const euId=LS.get('rfc_eu',null);const eu=o.membros.find(m=>m.id===euId);
   if(!eu)h+=!o.membros.length?'':`<div class="panel"><b style="font:800 18px/1.1 var(--d);text-transform:uppercase">Quem é você?</b><p class="mut" style="margin:4px 0 10px">Escolha seu nome para ver o que você deve.</p><div class="tog">${o.membros.map(m=>`<button data-act="souEu" data-id="${m.id}">${esc(m.nome)}</button>`).join('')}</div></div>`;
   else{const deve=o.cobr.filter(c=>c.part.includes(eu.id)&&!c.pagos.includes(eu.id));const tot=deve.reduce((s,c)=>s+c.total/c.part.length,0);
@@ -1596,6 +1603,11 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
     o.caixa.unshift({id:uid(),desc:d.slice(0,40),valor:el.dataset.v==='out'?-v:v,data:Date.now()});ui.cx=null;commit();SFX.play('coin');toast(el.dataset.v==='out'?'Saída lançada':'Entrada lançada');break}
   case'cxDel':confirmar('cx'+id,()=>{o.caixa=o.caixa.filter(m=>m.id!==id);commit();toast('Lançamento excluído')});break;
   case'cxTudo':ui.cxTudo=!ui.cxTudo;render();break;
+  case'grpEntrar':{const v=($('#grpLink').value||'').trim();const m=v.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i);
+    if(!m)return toast('Cole o link inteiro que o organizador mandou');if(!CLOUD.ativo())return toast('Sem internet agora. Tente de novo em instantes');
+    history.replaceState(null,'',location.pathname+'?arena='+m[0]+location.hash);toast('Procurando o grupo…');
+    CLOUD.abrir().then(()=>{if(CLOUD.arena){SFX.play('ok');toast('Pronto! Você entrou no grupo');AN.ev('entrou_grupo',{via:'colou_link'})}else toast('Grupo não encontrado. Confira o link com o organizador');render()});break}
+  case'grpSair':confirmar('grpSair',()=>{LS.set('rfc_arena',null);if(CLOUD.ch&&CLOUD.sb)CLOUD.sb.removeChannel(CLOUD.ch);CLOUD.ch=null;CLOUD.arena=null;remoteBets=[];history.replaceState(null,'',location.pathname+location.hash);vazio();LS.set('rfc_state',s);render();toast('Você saiu do grupo')});break;
   case'avCopy':copiar($('#av'+el.dataset.i).value);break;
   case'lkCopy':copiar($('#lkArena').value);AN.ev('copiou_link_arena',{});break;
   case'souEu':LS.set('rfc_eu',id||null);render();break;
@@ -1676,11 +1688,11 @@ const CLOUD={sb:null,user:null,arena:null,ch:null,saveT:null,
   async sair(){if(this.sb)await this.sb.auth.signOut();toast('Você saiu da conta')},
   nome(){const m=(this.user&&this.user.user_metadata)||{};return m.full_name||m.name||(this.user&&this.user.email)||''},
   foto(){const u=this.user&&this.user.user_metadata&&this.user.user_metadata.avatar_url;return typeof u==='string'&&u.startsWith('https://')?u:''},
-  async abrir(){if(!this.sb)return;const q=new URLSearchParams(location.search).get('arena');let row=null;
+  async abrir(){if(!this.sb)return;const qu=new URLSearchParams(location.search).get('arena');const q=qu||(LS.get('rfc_role',null)!=='org'?LS.get('rfc_arena',null):null);let row=null;
     if(q&&/^[0-9a-f-]{36}$/i.test(q)){const r=await this.sb.from('qfc_arenas').select('*').eq('id',q).maybeSingle();row=r.data}
     else if(this.user){const r=await this.sb.from('qfc_arenas').select('*').eq('owner',this.user.id).order('created_at').limit(1).maybeSingle();row=r.data;
       if(!row){const n=await this.sb.from('qfc_arenas').insert({owner:this.user.id,nome:s.arena.nome,dados:s}).select().single();if(!n.error)row=n.data}}
-    if(!row)return;this.arena=row.id;isOwner=!!this.user&&row.owner===this.user.id;
+    if(!row){if(q&&!qu)LS.set('rfc_arena',null);return}this.arena=row.id;isOwner=!!this.user&&row.owner===this.user.id;if(q&&!isOwner)LS.set('rfc_arena',row.id);
     if(row.dados&&row.dados.camp&&(!isOwner||!s.ver||row.dados.ver>=s.ver)){s=row.dados;LS.set('rfc_state',s)}
     if(this.user){me.id=this.user.id;if(!me.nome){me.nome=this.nome().split(' ')[0].slice(0,20);LS.set('rfc_nome',me.nome)}}
     this.ouvir();this.palpites();route();PRO.checar()},
@@ -1828,6 +1840,7 @@ const MAN=[
   intro:'Para quem joga ou torce: ver o jogo, os times, quanto deve e dar palpites.',
   passos:[
    {t:'Escolha Sou da galera',img:'gal-01',txt:'Abra o link que o organizador mandou no grupo e toque em <b>Sou da galera</b>.'},
+   {t:'Entre no grupo da pelada',txt:'Não abriu pelo link? Na tela da galera aparece o quadro <b>Entre no grupo da sua pelada</b>: copie o link que o organizador mandou no WhatsApp, cole ali e toque em <b>Entrar</b>. O app guarda o grupo: da próxima vez é só abrir o app instalado.',dica:'O organizador acha o link na aba Avisar, em Link da TV e da galera. Para trocar de grupo, toque em Trocar de grupo no topo da tela.'},
    {t:'Diga quem você é',img:'gal-02',txt:'Na aba <b>Pelada</b>, toque no seu nome. É assim que o app sabe o que é seu.'},
    {t:'Veja quanto você deve',img:'gal-03',txt:'No topo aparece se você tem algo para pagar (quadra, churrasco) e o <b>Pix do organizador</b>. Abaixo ficam o jogo rolando, o tempo e os times com os nomes.'},
    {t:'Acompanhe o campeonato',img:'gal-04',txt:'Na aba <b>Campeonato</b> estão os jogos ao vivo, os próximos e os resultados.'},
