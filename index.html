@@ -677,6 +677,12 @@ label.f span{font:600 13px/1 var(--b);text-transform:none;letter-spacing:0}
 .ci{background:rgba(143,180,227,.13);color:var(--cyan)}
 .ci.churras{background:rgba(210,176,106,.14);color:var(--gold)}
 .ci.uniforme{background:rgba(143,180,227,.14);color:var(--cyan)}.ci.camp{background:rgba(201,206,216,.13);color:#C9CED8}.ci.festa{background:rgba(217,140,106,.15);color:#E3A487}.ci.caixa{background:rgba(127,216,168,.14);color:#7FD8A8}.ci.outro{background:rgba(201,206,216,.1);color:#C9CED8}
+.ou{display:flex;align-items:center;gap:10px;margin:14px 0 12px;color:var(--mut,#8B97AE);font-size:13.5px;font-weight:700}.ou::before,.ou::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.1)}
+.qd{margin-top:12px;border-radius:16px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);padding:12px}.qdh{display:flex;align-items:center;gap:10px;margin-bottom:6px}.qdh b{display:block;font-size:16.5px}.qdh span{font-size:13px;color:var(--mut,#8B97AE)}
+.ci.quadra{background:rgba(111,203,154,.14);color:#7FD8A8}
+.gr{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid rgba(255,255,255,.06)}.gr .x{flex:1;min-width:0}.gr .x b{display:block;font-size:15.5px}.gr .x span{font-size:13px;color:var(--mut,#8B97AE)}.gr .btn{white-space:nowrap}
+.st{font-size:12.5px;font-weight:800;padding:5px 9px;border-radius:999px;white-space:nowrap;background:rgba(255,255,255,.06);color:#C9CED8}.st.pend{background:rgba(210,176,106,.14);color:var(--gold)}
+.pf{padding:10px 0 4px}.ped{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 0;border-top:1px solid rgba(255,255,255,.07)}.ped .x{flex:1 1 calc(100% - 60px)}.ped .bt{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}.ped:first-of-type{border-top:0}.ped .x{flex:1;min-width:0}.ped .x b{display:block}.ped .x span{font-size:13.5px;color:var(--mut,#8B97AE)}
 .cxa{position:relative;overflow:hidden;border-radius:22px;padding:18px;margin-bottom:14px;background:linear-gradient(150deg,rgba(127,216,168,.16),rgba(14,20,34,.9) 55%),var(--card,#111726);border:1px solid rgba(127,216,168,.28);box-shadow:0 18px 40px rgba(0,0,0,.35)}
 .cxa .top{display:flex;align-items:center;gap:12px}.cxa .top small{display:block;color:#9FE3BF;font-weight:800;font-size:14px}.cxa .top b{display:block;font:800 40px/1.05 var(--d);color:#fff;margin-top:2px}
 .cxa .acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}.cxa .acts .btn{padding-left:6px;padding-right:6px}
@@ -978,7 +984,7 @@ function numJogos(n,fmt){if(n<2)return 0;if(fmt==='pontos')return n*(n-1)/2;if(f
   const g=Math.max(1,Math.round(n/4));let t=0;for(let i=0;i<g;i++){const k=Math.floor(n/g)+(i<n%g?1:0);t+=k*(k-1)/2}return t+(2*g-1)}
 
 /* ---------- estado ---------- */
-let s, db=null, me={id:LS.get('rfc_uid',null)||uid(),nome:LS.get('rfc_nome','')}, isOwner=true, remoteBets=[], myBets=LS.get('rfc_mybets',[]);
+let pedPend={ok:false,lista:[]},meusPed=[];let s, db=null, me={id:LS.get('rfc_uid',null)||uid(),nome:LS.get('rfc_nome','')}, isOwner=true, remoteBets=[], myBets=LS.get('rfc_mybets',[]);
 LS.set('rfc_uid',me.id);
 const ui={view:'dono',td:'jogos',tg:'pelada',to:'pelada',sel:null,val:25,confirm:null,slide:0};
 const DEMO=['Zé do Chopp','Marquinhos','Tia Neide','Bigode','Juninho','Paulão'];
@@ -1400,16 +1406,30 @@ function orgPelada(){const o=O(),p=o.pel;let h=`<div class="h1">${esc(o.grupo.no
 function zonaReset(){return`<div class="h2">Começar de novo</div><div class="panel"><p class="mut" style="margin-bottom:12px">Apaga times, jogadores, jogos, rateios, eventos, caixinha e palpites. Use para tirar os dados de exemplo ou recomeçar a temporada.</p>
   <button class="btn stop full" data-act="zerar">${ui.confirm==='zerar'?'Toque de novo para apagar TUDO':'Apagar tudo e começar do zero'}</button>
   <button class="btn sm full" style="margin-top:8px" data-act="reset">${ui.confirm==='reset'?'Toque de novo: troca tudo pelo exemplo':'Carregar dados de exemplo'}</button></div>`}
-function orgMembros(){const o=O();const mens=o.membros.filter(m=>m.tipo==='mensal').length;
-  return`<div class="h1">Galera</div><p class="lead">${o.membros.length} jogadores, ${mens} mensalistas. O nível ajuda a equilibrar o sorteio.</p>
+function pedidosHTML(){const l=pedPend.lista;if(!l.length)return'';
+  return`<div class="panel" style="border-color:rgba(210,176,106,.55);margin-bottom:14px"><div class="h2" style="margin-top:0">Pedidos para entrar <span class="cnt">${l.length}</span></div>
+  ${l.map(p=>`<div class="ped"><span class="av">${esc((p.nome||'?')[0]).toUpperCase()}</span><div class="x"><b>${esc(p.nome)}</b><span>${p.msg?esc(p.msg):'Pediu pela busca de grupos'}</span></div><div class="bt"><button class="btn sm" data-act="pedNao" data-id="${p.id}">Recusar</button><button class="btn sm go" data-act="pedSim" data-id="${p.id}">Aceitar</button></div></div>`).join('')}
+  <p class="mut" style="margin-top:8px">Aceitou? A pessoa entra na lista como avulso e o grupo abre no celular dela.</p></div>`}
+function orgMembros(){const o=O();const mens=o.membros.filter(m=>m.tipo==='mensal').length;const adms=(CLOUD.row&&CLOUD.row.admins)||[];
+  return`<div class="h1">Galera</div><p class="lead">${o.membros.length} jogadores, ${mens} mensalistas. O nível ajuda a equilibrar o sorteio.</p>${CLOUD.arena&&!CLOUD.dono?'<p class="mut" style="margin:-6px 0 12px">Você é administrador deste grupo.</p>':''}${pedidosHTML()}
   <div class="addt" style="margin-bottom:14px"><input type="text" id="novoMembro" placeholder="Nome ou apelido" maxlength="20" aria-label="Nome do jogador"><button class="btn go" data-act="addM">Adicionar</button></div>
   <div class="grid">${o.membros.map(m=>`<div class="mb"><span class="av">${esc(m.nome[0]||'?').toUpperCase()}</span><div class="x"><input type="text" value="${esc(m.nome)}" data-chg="mNome" data-id="${m.id}" maxlength="20" aria-label="Nome">
     <div class="row" style="gap:6px;margin-top:6px"><span class="stars">${[1,2,3,4,5].map(n=>`<button data-act="mNiv" data-id="${m.id}" data-v="${n}" class="${n<=m.nivel?'on':''}" aria-label="Nível ${n}">★</button>`).join('')}</span>
-    <button class="mini ${m.gol?'on':''}" data-act="mGol" data-id="${m.id}">🧤 Goleiro</button><button class="mini ${m.tipo==='mensal'?'on':''}" data-act="mTipo" data-id="${m.id}">${m.tipo==='mensal'?'Mensalista':'Avulso'}</button></div></div>
+    <button class="mini ${m.gol?'on':''}" data-act="mGol" data-id="${m.id}">🧤 Goleiro</button><button class="mini ${m.tipo==='mensal'?'on':''}" data-act="mTipo" data-id="${m.id}">${m.tipo==='mensal'?'Mensalista':'Avulso'}</button>${CLOUD.dono?`<button class="mini ${m.uid&&adms.includes(m.uid)?'on':''}" data-act="mAdm" data-id="${m.id}">${m.uid&&adms.includes(m.uid)?'★ Admin':'Tornar admin'}</button>`:m.uid&&adms.includes(m.uid)?'<span class="mini on">★ Admin</span>':''}</div></div>
     <button class="ib ${ui.confirm==='rmM'+m.id?'cf':''}" data-act="rmM" data-id="${m.id}" aria-label="Excluir ${esc(m.nome)}">${ui.confirm==='rmM'+m.id?ic('trash'):ic('trash')}</button></div>`).join('')}</div>${o.membros.length?'':'<div class="empty">Ninguém cadastrado ainda. Digite o nome do primeiro jogador acima.</div>'}
   <div class="h2">Sua pelada</div><div class="panel"><label class="f"><span>Nome da pelada</span><input type="text" value="${esc(o.grupo.nome)}" data-chg="gNome" maxlength="40"></label>
   <label class="f"><span>Dia e horário</span><input type="text" value="${esc(o.grupo.quando)}" data-chg="gQuando" maxlength="40" placeholder="Ex.: Quinta, 20h"></label>
-  <label class="f" style="margin-bottom:0"><span>Sua chave Pix (para a galera pagar)</span><input type="text" value="${esc(o.grupo.pix)}" data-chg="gPix" maxlength="60"></label></div>${zonaReset()}`}
+  <label class="f" style="margin-bottom:0"><span>Sua chave Pix (para a galera pagar)</span><input type="text" value="${esc(o.grupo.pix)}" data-chg="gPix" maxlength="60"></label></div>
+  <div class="h2">Aparecer na busca</div><div class="panel">
+  <p class="mut" style="margin-bottom:12px">Quem procurar pela cidade ou pela quadra acha o grupo e pede para entrar. Você aceita ou recusa. Ninguém vê os jogadores nem as contas antes de ser aceito.</p>
+  <button class="btn full ${o.grupo.publico?'go':''}" data-act="gPub" style="margin-bottom:12px">${o.grupo.publico?'✓ Grupo visível na busca':'Deixar o grupo visível na busca'}</button>
+  <label class="f"><span>Nome da quadra ou do local</span><input type="text" value="${esc(o.grupo.quadra||'')}" data-chg="gQuadra" maxlength="50" placeholder="Ex.: Arena Society do Zé"></label>
+  <div class="g2"><label class="f"><span>Bairro</span><input type="text" value="${esc(o.grupo.bairro||'')}" data-chg="gBairro" maxlength="40"></label><label class="f"><span>Cidade</span><input type="text" value="${esc(o.grupo.cidade||'')}" data-chg="gCidade" maxlength="40"></label></div>
+  <label class="f" style="max-width:120px"><span>UF</span><input type="text" value="${esc(o.grupo.uf||'')}" data-chg="gUF" maxlength="2" style="text-transform:uppercase"></label>
+  ${CLOUD.arena?'':'<p class="mut" style="color:var(--gold)">Para aparecer na busca e receber pedidos, entre com Google na tela inicial.</p>'}
+  <p class="mut" style="margin-top:6px">Grupo sem nenhuma atividade por 30 dias é apagado da nuvem. Abrir o app como organizador já conta como atividade.</p></div>
+  ${CLOUD.dono?`<div class="h2">Administradores</div><div class="panel"><p class="mut">Administradores lançam gols, sorteiam times, mexem nas contas e aceitam pedidos. Toque em <b>Tornar admin</b> no jogador. Ele precisa ter entrado no grupo pelo app com a conta Google.</p>${adms.length?`<p style="margin-top:8px">${o.membros.filter(m=>m.uid&&adms.includes(m.uid)).map(m=>'★ '+esc(m.nome)).join('<br>')||adms.length+' administrador(es)'}</p>`:''}</div>`:''}
+  ${zonaReset()}`}
 function cobrMsg(c){const o=O();const pp=c.part.length?c.total/c.part.length:0;const pend=c.part.filter(id=>!c.pagos.includes(id));
   return`💰 *${c.nome}*\nValor por pessoa: ${brl2(pp)}\n\nFaltam pagar:\n${pend.map(id=>'• '+M(id).nome).join('\n')||'Ninguém! 🙌'}${o.grupo.pix?`\n\nPix: ${o.grupo.pix}`:''}\nManda o comprovante aqui 👊`}
 function orgContas(){const o=O();let rec=0,falta=0,forn=0;o.cobr.forEach(c=>{const pp=c.part.length?c.total/c.part.length:0;rec+=c.pagos.filter(id=>c.part.includes(id)).length*pp;falta+=c.part.filter(id=>!c.pagos.includes(id)).length*pp;if(!c.fornPago&&c.tipo!=='caixa')forn+=c.total});
@@ -1516,13 +1536,30 @@ function orgAvisos(){const o=O();const msgs=[['Times de hoje',avisoTimes()],...o
   <div class="g2" style="margin-top:10px"><button class="btn go sm" data-act="avCopy" data-i="${i}">${ic('copy')}Copiar</button><a class="btn sm" href="https://wa.me/?text=${encodeURIComponent(m)}" target="_blank" rel="noopener">${ic('wa')}WhatsApp</a></div></div>`).join('')||'<div class="empty">Nada para avisar agora.</div>'}</div>`+patroHTML()}
 
 /* ---------- galera: pelada e minhas contas ---------- */
+function loginBtnHTML(){return`<button class="gbtn" data-act="login"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Entrar com Google</button>`}
 function grupoHTML(){
   if(CLOUD.arena&&!isOwner)return`<div class="row" style="gap:8px;margin:-4px 0 12px;flex-wrap:wrap"><span class="mut">✓ Conectado ao grupo. Atualiza sozinho.</span><button class="btn sm" data-act="grpSair">${ui.confirm==='grpSair'?'Toque de novo: sair do grupo':'Trocar de grupo'}</button></div>`;
   if(CLOUD.arena)return'';
-  return`<div class="panel" style="border-color:rgba(210,176,106,.45);margin-bottom:14px"><b style="font:800 20px/1.15 var(--d)">Entre no grupo da sua pelada</b>
-  <p class="mut" style="margin:6px 0 12px">O organizador copia o link do grupo no app (aba <b>Avisar</b>) e manda no WhatsApp. Toque no link ou cole ele aqui:</p>
+  const bs=ui.bs||{};let h=`<div class="panel" style="border-color:rgba(210,176,106,.45);margin-bottom:14px"><b style="font:800 20px/1.15 var(--d)">Entre no grupo da sua pelada</b>
+  <p class="mut" style="margin:6px 0 12px">Recebeu o link do organizador no WhatsApp? Toque nele ou cole aqui:</p>
   <div class="addt"><input type="text" id="grpLink" placeholder="Cole o link do grupo" autocomplete="off" inputmode="url"><button class="btn go" data-act="grpEntrar">Entrar</button></div>
-  <p class="mut" style="margin-top:10px">Não tem o link? Peça ao organizador. Se ele ainda não usa o QuadraFC, mande o app pra ele: <b>quadrafc.com.br</b></p></div>`}
+  <div class="ou"><span>ou procure pela quadra</span></div>
+  <div class="addt"><input type="text" id="bsTermo" value="${esc(bs.termo||'')}" placeholder="Cidade, bairro ou quadra" enterkeyhint="search" autocomplete="off"><button class="btn go" data-act="bsBuscar" ${bs.load?'disabled':''}>${bs.load?'Buscando…':'Buscar'}</button></div>`;
+  if(bs.res){const grp={};bs.res.forEach(g=>{const k=(g.quadra||'').trim().toLowerCase()+'|'+(g.cidade||'').trim().toLowerCase();(grp[k]=grp[k]||[]).push(g)});
+    const ks=Object.keys(grp);
+    h+=ks.length?`<p class="mut" style="margin:12px 0 2px">${bs.res.length} ${bs.res.length===1?'grupo encontrado':'grupos encontrados'}</p>`+ks.map(k=>{const gs=grp[k],f=gs[0];
+      return`<div class="qd"><div class="qdh"><span class="ci quadra">${ic('times')}</span><div><b>${esc(f.quadra||'Quadra não informada')}</b><span>${esc([f.bairro,f.cidade].filter(Boolean).join(', '))}${f.uf?' / '+esc(f.uf):''}</span></div></div>
+      ${gs.map(g=>{const p=meusPed.find(x=>x.pub_id===g.pub_id),st=p?p.status:'';
+        const bt=st==='pendente'?`<span class="st pend">Pedido enviado</span>`:st==='aceito'?`<button class="btn sm go" data-act="pedAbrir" data-id="${p.id}">Abrir</button>`:`<button class="btn sm ${ui.pedForm===g.pub_id?'':'go'}" data-act="pedForm" data-id="${g.pub_id}">${st==='recusado'?'Pedir de novo':'Pedir para entrar'}</button>`;
+        let r=`<div class="gr"><div class="x"><b>${esc(g.nome)}</b><span>${esc(g.quando||'Dia a combinar')}, ${g.jogadores} ${g.jogadores===1?'jogador':'jogadores'}</span></div>${bt}</div>`;
+        if(ui.pedForm===g.pub_id&&st!=='pendente'&&st!=='aceito')r+=CLOUD.user?`<div class="pf"><label class="f"><span>Seu nome ou apelido</span><input type="text" id="pedNome" maxlength="20" value="${esc(me.nome||CLOUD.nome().split(' ')[0]||'')}"></label>
+          <label class="f"><span>Recado para o organizador (opcional)</span><input type="text" id="pedMsg" maxlength="140" placeholder="Ex.: sou goleiro, amigo do Paulão"></label>
+          <div class="g2"><button class="btn sm" data-act="pedForm" data-id="">Cancelar</button><button class="btn sm go" data-act="pedEnviar" data-id="${g.pub_id}">Enviar pedido</button></div></div>`
+          :`<div class="pf"><p class="mut" style="margin-bottom:10px">Para o organizador saber quem está pedindo, entre com sua conta Google. Depois você volta direto para cá.</p>${loginBtnHTML()}</div>`;
+        return r}).join('')}</div>`}).join('')
+      :`<p class="mut" style="margin-top:12px">Nenhum grupo encontrado para "${esc(bs.termo)}". Só aparecem grupos que o organizador deixou visíveis na busca. Tente só o nome da cidade.</p>`}
+  if(meusPed.length)h+=`<div class="h2" style="margin-top:16px">Seus pedidos</div>${meusPed.map(p=>`<div class="gr"><div class="x"><b>${esc(p.grupo)}</b><span>${esc([p.quadra,p.cidade].filter(Boolean).join(', '))}</span></div>${p.status==='aceito'?`<button class="btn sm go" data-act="pedAbrir" data-id="${p.id}">Abrir</button>`:p.status==='pendente'?`<span class="st pend">Aguardando</span><button class="ib ${ui.confirm==='pc'+p.id?'cf':''}" data-act="pedCancel" data-id="${p.id}" aria-label="Cancelar pedido">${ic('x')}</button>`:`<span class="st">Não aceito</span>`}</div>`).join('')}`;
+  return h+`<p class="mut" style="margin-top:12px">Seu grupo não aparece? Peça o link ao organizador. Se ele ainda não usa o QuadraFC, mande o app pra ele: <b>quadrafc.com.br</b></p></div>`}
 function galPelada(){const o=O(),p=o.pel;let h=`<div class="h1">${esc(o.grupo.nome)}</div><p class="lead">${esc(o.grupo.quando)}</p>`+grupoHTML()+instalarHTML();
   const euId=LS.get('rfc_eu',null);const eu=o.membros.find(m=>m.id===euId);
   if(!eu)h+=!o.membros.length?'':`<div class="panel"><b style="font:800 18px/1.1 var(--d);text-transform:uppercase">Quem é você?</b><p class="mut" style="margin:4px 0 10px">Escolha seu nome para ver o que você deve.</p><div class="tog">${o.membros.map(m=>`<button data-act="souEu" data-id="${m.id}">${esc(m.nome)}</button>`).join('')}</div></div>`;
@@ -1555,7 +1592,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
   case'ppause':{const j=p.jogo;if(!j)break;j.rest=restante(j);j.run=false;commit();break}
   case'pfim':{const j=p.jogo;if(j&&j.run){j.rest=restante(j);j.run=false}encerrarP();break}
   case'addM':{const i=$('#novoMembro'),n=i.value.trim();if(!n)return;o.membros.push({id:uid(),nome:n.slice(0,20),nivel:3,gol:false,tipo:'mensal'});commit();setTimeout(()=>$('#novoMembro')?.focus(),0);break}
-  case'rmM':confirmar('rmM'+id,()=>{const nm=M(id).nome;o.membros=o.membros.filter(m=>m.id!==id);p.pres=p.pres.filter(x=>x!==id);o.eventos.forEach(e=>e.quem=e.quem.filter(x=>x!==id));p.times.forEach(t=>t.jog=t.jog.filter(x=>x!==id));o.cobr.forEach(c=>{c.part=c.part.filter(x=>x!==id);c.pagos=c.pagos.filter(x=>x!==id)});commit();toast(nm+' excluído')});break;
+  case'rmM':confirmar('rmM'+id,()=>{const nm=M(id).nome,mm=M(id);o.membros=o.membros.filter(m=>m.id!==id);p.pres=p.pres.filter(x=>x!==id);o.eventos.forEach(e=>e.quem=e.quem.filter(x=>x!==id));{if(mm&&mm.uid&&CLOUD.dono&&((CLOUD.row&&CLOUD.row.admins)||[]).includes(mm.uid))CLOUD.promover(mm.uid,false)}p.times.forEach(t=>t.jog=t.jog.filter(x=>x!==id));o.cobr.forEach(c=>{c.part=c.part.filter(x=>x!==id);c.pagos=c.pagos.filter(x=>x!==id)});commit();toast(nm+' excluído')});break;
   case'mNiv':{const m=o.membros.find(m=>m.id===id);m.nivel=+el.dataset.v;commit();break}
   case'mGol':{const m=o.membros.find(m=>m.id===id);m.gol=!m.gol;commit();break}
   case'mTipo':{const m=o.membros.find(m=>m.id===id);m.tipo=m.tipo==='mensal'?'avulso':'mensal';commit();break}
@@ -1603,25 +1640,38 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
     o.caixa.unshift({id:uid(),desc:d.slice(0,40),valor:el.dataset.v==='out'?-v:v,data:Date.now()});ui.cx=null;commit();SFX.play('coin');toast(el.dataset.v==='out'?'Saída lançada':'Entrada lançada');break}
   case'cxDel':confirmar('cx'+id,()=>{o.caixa=o.caixa.filter(m=>m.id!==id);commit();toast('Lançamento excluído')});break;
   case'cxTudo':ui.cxTudo=!ui.cxTudo;render();break;
+  case'bsBuscar':{const t=($('#bsTermo').value||'').trim();if(t.length<2)return toast('Digite pelo menos 2 letras');if(!CLOUD.ativo())return toast(IN_CLAUDE?'A busca funciona no app em quadrafc.com.br':'Sem internet agora. Tente de novo');
+    LS.set('rfc_bs_termo',t);ui.bs={termo:t,load:true};ui.pedForm=null;render();CLOUD.buscar(t).then(r=>{ui.bs={termo:t,res:r||[]};if(!r)toast('Não deu para buscar agora');AN.ev('buscou_grupo',{achou:r?r.length:0});render()});break}
+  case'pedForm':ui.pedForm=id||null;LS.set('rfc_ped_form',ui.pedForm);render();setTimeout(()=>$('#pedMsg')?.focus(),0);break;
+  case'pedEnviar':{const n=($('#pedNome').value||'').trim(),m=($('#pedMsg').value||'').trim();if(!n)return toast('Escreva seu nome');me.nome=n.slice(0,20);LS.set('rfc_nome',me.nome);
+    el.disabled=true;CLOUD.pedir(id,n,m).then(ok=>{if(ok){ui.pedForm=null;LS.set('rfc_ped_form',null);SFX.play('ok');toast('Pedido enviado! Avisamos quando o organizador responder');AN.ev('pediu_entrar',{})}render()});break}
+  case'pedAbrir':{const p=meusPed.find(x=>x.id===id);if(p&&p.arena_id)CLOUD.entrarGrupo(p.arena_id).then(()=>toast('Bem-vindo à '+p.grupo));break}
+  case'pedCancel':confirmar('pc'+id,async()=>{await CLOUD.sb.from('qfc_pedidos').delete().eq('id',id);await CLOUD.meusPedidos();toast('Pedido cancelado')});break;
+  case'pedSim':CLOUD.responder(id,true);break;
+  case'pedNao':CLOUD.responder(id,false);break;
+  case'gPub':{if(!o.grupo.publico&&!(o.grupo.cidade||'').trim())return toast('Preencha a cidade antes');o.grupo.publico=!o.grupo.publico;commit();toast(o.grupo.publico?'Grupo visível na busca':'Grupo fora da busca');break}
+  case'mAdm':{const m=o.membros.find(x=>x.id===id);if(!m)return;if(!m.uid)return toast(m.nome+' precisa entrar no grupo pelo app, com a conta Google, antes de virar admin');
+    const sim=!((CLOUD.row&&CLOUD.row.admins)||[]).includes(m.uid);CLOUD.promover(m.uid,sim);break}
   case'grpEntrar':{const v=($('#grpLink').value||'').trim();const m=v.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i);
     if(!m)return toast('Cole o link inteiro que o organizador mandou');if(!CLOUD.ativo())return toast('Sem internet agora. Tente de novo em instantes');
     history.replaceState(null,'',location.pathname+'?arena='+m[0]+location.hash);toast('Procurando o grupo…');
     CLOUD.abrir().then(()=>{if(CLOUD.arena){SFX.play('ok');toast('Pronto! Você entrou no grupo');AN.ev('entrou_grupo',{via:'colou_link'})}else toast('Grupo não encontrado. Confira o link com o organizador');render()});break}
-  case'grpSair':confirmar('grpSair',()=>{LS.set('rfc_arena',null);if(CLOUD.ch&&CLOUD.sb)CLOUD.sb.removeChannel(CLOUD.ch);CLOUD.ch=null;CLOUD.arena=null;remoteBets=[];history.replaceState(null,'',location.pathname+location.hash);vazio();LS.set('rfc_state',s);render();toast('Você saiu do grupo')});break;
+  case'grpSair':confirmar('grpSair',()=>{LS.set('rfc_arena',null);LS.set('rfc_eu',null);if(CLOUD.ch&&CLOUD.sb)CLOUD.sb.removeChannel(CLOUD.ch);CLOUD.ch=null;CLOUD.arena=null;remoteBets=[];history.replaceState(null,'',location.pathname+location.hash);vazio();LS.set('rfc_state',s);render();toast('Você saiu do grupo')});break;
   case'avCopy':copiar($('#av'+el.dataset.i).value);break;
   case'lkCopy':copiar($('#lkArena').value);AN.ev('copiou_link_arena',{});break;
-  case'souEu':LS.set('rfc_eu',id||null);render();break;
+  case'souEu':LS.set('rfc_eu',id||null);if(id)CLOUD.vincular(id);render();break;
   }});
 document.addEventListener('change',e=>{const el=e.target;const k=el.dataset.chg;if(!k||!s||!s.org)return;const o=s.org;const id=el.dataset.id;const v=el.value;
   if(k==='mNome'){const m=o.membros.find(m=>m.id===id);if(m&&v.trim())m.nome=v.trim().slice(0,20)}
-  if(k==='gNome'&&v.trim())o.grupo.nome=v.trim().slice(0,40);if(k==='gQuando')o.grupo.quando=v.trim().slice(0,40);if(k==='gPix')o.grupo.pix=v.trim().slice(0,60);
+  if(k==='gNome'&&v.trim())o.grupo.nome=v.trim().slice(0,40);if(k==='gQuando')o.grupo.quando=v.trim().slice(0,40);if(k==='gPix')o.grupo.pix=v.trim().slice(0,60);if(k==='gQuadra')o.grupo.quadra=v.trim().slice(0,50);if(k==='gBairro')o.grupo.bairro=v.trim().slice(0,40);if(k==='gCidade')o.grupo.cidade=v.trim().slice(0,40);if(k==='gUF')o.grupo.uf=v.trim().toUpperCase().slice(0,2);
   const i=(o.eventos||[]).map(e=>e.desp.find(x=>x.id===id)).find(Boolean);const ev=(o.eventos||[]).find(e=>e.id===id);
   if(ev&&k==='evNome'&&v.trim()){ev.nome=v.trim().slice(0,40);const c=ev.cobrId&&o.cobr.find(c=>c.id===ev.cobrId);if(c)c.nome=ev.nome}
   if(ev&&k==='evCaixa'){const disp=Math.max(0,caixaSaldo()+(+ev.caixa||0));const want=Math.max(0,+v||0);ev.caixa=Math.round(Math.min(want,disp,evTot(ev))*100)/100;if(want>ev.caixa)toast('Limitado a '+brl2(ev.caixa)+' (saldo ou total do evento)');commit();render()}
   if(i&&k==='itNome'&&v.trim())i.nome=v.trim();if(i&&k==='itQtd')i.qtd=Math.max(0,+v||0);if(i&&k==='itPreco')i.preco=Math.max(0,+v||0);if(i&&k==='itQuem')i.quem=v.trim().slice(0,16);
-  if(['mNome','itNome','itQtd','itPreco','itQuem','gNome','gQuando','gPix','evNome'].includes(k))commit()});
-document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='novoMembro')$('[data-act=addM]').click();if(e.target.id==='novoItem')$('[data-act=itAdd]').click()});
+  if(['mNome','itNome','itQtd','itPreco','itQuem','gNome','gQuando','gPix','evNome','gQuadra','gBairro','gCidade','gUF'].includes(k))commit()});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='novoMembro')$('[data-act=addM]').click();if(e.target.id==='novoItem')$('[data-act=itAdd]').click();if(e.target.id==='bsTermo')$('[data-act=bsBuscar]').click();if(e.target.id==='grpLink')$('[data-act=grpEntrar]').click()});
 /* cronômetro */
+setInterval(()=>{if(CLOUD.user&&!CLOUD.arena&&ui.role==='galera'&&!document.hidden)CLOUD.meusPedidos()},30000);
 setInterval(()=>{if(!s||!s.org)return;const j=s.org.pel.jogo;if(!j)return;const r=restante(j);
   document.querySelectorAll('[data-timer]').forEach(e=>e.textContent=mmss(r));document.querySelectorAll('[data-timerbar]').forEach(e=>e.style.width=Math.max(0,r/(s.org.pel.min*60000)*100)+'%');
   document.querySelectorAll('.clock').forEach(c=>c.classList.toggle('hot',r<60000&&r>0));
@@ -1681,28 +1731,50 @@ const CLOUD={sb:null,user:null,arena:null,ch:null,saveT:null,
       this.sb=supabase.createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_ANON_KEY);
       const {data}=await this.sb.auth.getSession();this.user=data.session?data.session.user:null;
       this.sb.auth.onAuthStateChange((ev,ses)=>{const antes=this.user;this.user=ses?ses.user:null;
-        if(ev==='SIGNED_IN'&&!antes){AN.ev('login',{method:'google'});this.abrir()}if(ev==='SIGNED_OUT'){this.arena=null;remoteBets=[]}render()});
-      await this.abrir();render()}catch(e){console.warn('Supabase indisponível',e)}},
+        if(ev==='SIGNED_IN'&&!antes){AN.ev('login',{method:'google'});this.abrir()}if(ev==='SIGNED_OUT'){this.arena=null;this.dono=false;remoteBets=[];meusPed=[];pedPend={ok:false,lista:[]}}render()});
+      await this.abrir();if(!this.arena&&LS.get('rfc_role',null)==='galera'){await this.meusPedidos();const t=LS.get('rfc_bs_termo','');if(t&&ui.bs==null){ui.bs={termo:t,load:true};render();const res=await this.buscar(t);ui.bs={termo:t,res:res||[]};ui.pedForm=LS.get('rfc_ped_form',null)}}render()}catch(e){console.warn('Supabase indisponível',e)}},
   entrar(){if(!this.sb){toast(IN_CLAUDE?'O login com Google funciona quando o app estiver no domínio próprio':'Login ainda não configurado');return}
     this.sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname+location.search}})},
   async sair(){if(this.sb)await this.sb.auth.signOut();toast('Você saiu da conta')},
   nome(){const m=(this.user&&this.user.user_metadata)||{};return m.full_name||m.name||(this.user&&this.user.email)||''},
   foto(){const u=this.user&&this.user.user_metadata&&this.user.user_metadata.avatar_url;return typeof u==='string'&&u.startsWith('https://')?u:''},
-  async abrir(){if(!this.sb)return;const qu=new URLSearchParams(location.search).get('arena');const q=qu||(LS.get('rfc_role',null)!=='org'?LS.get('rfc_arena',null):null);let row=null;
-    if(q&&/^[0-9a-f-]{36}$/i.test(q)){const r=await this.sb.from('qfc_arenas').select('*').eq('id',q).maybeSingle();row=r.data}
-    else if(this.user){const r=await this.sb.from('qfc_arenas').select('*').eq('owner',this.user.id).order('created_at').limit(1).maybeSingle();row=r.data;
-      if(!row){const n=await this.sb.from('qfc_arenas').insert({owner:this.user.id,nome:s.arena.nome,dados:s}).select().single();if(!n.error)row=n.data}}
-    if(!row){if(q&&!qu)LS.set('rfc_arena',null);return}this.arena=row.id;isOwner=!!this.user&&row.owner===this.user.id;if(q&&!isOwner)LS.set('rfc_arena',row.id);
+  async abrir(){if(!this.sb)return;const role=LS.get('rfc_role',null),kA=role==='org'?'rfc_arena_adm':'rfc_arena';const qu=new URLSearchParams(location.search).get('arena');
+    const q=qu||LS.get(kA,null);let row=null;const uid=this.user&&this.user.id;
+    if(q&&/^[0-9a-f-]{36}$/i.test(q)){const r=await this.sb.from('qfc_arenas').select('*').eq('id',q).maybeSingle();row=r.data;if(!row&&!qu)LS.set(kA,null)}
+    if(!row&&uid&&role!=='galera'){let r=await this.sb.from('qfc_arenas').select('*').eq('owner',uid).order('created_at').limit(1).maybeSingle();row=r.data;
+      if(!row&&role==='org'){r=await this.sb.from('qfc_arenas').select('*').contains('admins',[uid]).order('updated_at',{ascending:false}).limit(1).maybeSingle();row=r.data}
+      if(!row){const n=await this.sb.from('qfc_arenas').insert({owner:uid,nome:s.arena.nome,dados:s}).select().single();if(!n.error)row=n.data}}
+    if(!row)return;this.arena=row.id;this.row=row;this.dono=!!uid&&row.owner===uid;const adm=!!uid&&(row.admins||[]).includes(uid);isOwner=this.dono||adm;
+    if(!this.dono&&(qu||q))LS.set(adm&&role==='org'?'rfc_arena_adm':'rfc_arena',row.id);
     if(row.dados&&row.dados.camp&&(!isOwner||!s.ver||row.dados.ver>=s.ver)){s=row.dados;LS.set('rfc_state',s)}
-    if(this.user){me.id=this.user.id;if(!me.nome){me.nome=this.nome().split(' ')[0].slice(0,20);LS.set('rfc_nome',me.nome)}}
-    this.ouvir();this.palpites();route();PRO.checar()},
+    if(this.user){me.id=uid;if(!me.nome){me.nome=this.nome().split(' ')[0].slice(0,20);LS.set('rfc_nome',me.nome)}
+      if(!isOwner&&s.org){const m=(s.org.membros||[]).find(m=>m.uid===uid);if(m)LS.set('rfc_eu',m.id)}}
+    if(isOwner)this.sb.from('qfc_arenas').update({updated_at:new Date().toISOString()}).eq('id',this.arena).then(()=>{});
+    this.ouvir();this.palpites();if(isOwner)this.pedidosOrg();route();PRO.checar()},
+  async pedidosOrg(){if(!this.sb||!this.arena||!isOwner)return;const r=await this.sb.from('qfc_pedidos').select('id,nome,msg,status,user_id,created_at').eq('arena_id',this.arena).eq('status','pendente').order('created_at');
+    const n=r.data||[];if(pedPend.ok&&n.length>pedPend.lista.length){toast('Novo pedido para entrar no grupo');SFX.play('ok')}pedPend={ok:true,lista:n};render()},
+  async responder(id,aceitar){const p=pedPend.lista.find(x=>x.id===id);if(!p)return;const r=await this.sb.from('qfc_pedidos').update({status:aceitar?'aceito':'recusado'}).eq('id',id);
+    if(r.error)return toast('Não deu para responder. Tente de novo');
+    if(aceitar){const o=O();if(!o.membros.some(m=>m.uid===p.user_id))o.membros.push({id:uid(),nome:p.nome.slice(0,20),nivel:3,gol:false,tipo:'avulso',uid:p.user_id});commit();toast(p.nome+' entrou no grupo')}else toast('Pedido recusado');
+    pedPend.lista=pedPend.lista.filter(x=>x.id!==id);render()},
+  async meusPedidos(){if(!this.sb||!this.user)return;const r=await this.sb.rpc('qfc_meus_pedidos');meusPed=r.data||[];
+    const vistos=LS.get('rfc_ped_vistos',[]);const ac=meusPed.find(p=>p.status==='aceito'&&p.arena_id&&!vistos.includes(p.id));
+    if(ac&&!this.arena){vistos.push(ac.id);LS.set('rfc_ped_vistos',vistos);await this.entrarGrupo(ac.arena_id);if(this.arena){SFX.play('ok');toast('Seu pedido foi aceito! Bem-vindo à '+ac.grupo)}}render()},
+  async entrarGrupo(id){LS.set('rfc_arena',id);history.replaceState(null,'',location.pathname+'?arena='+id+location.hash);await this.abrir();render()},
+  async buscar(t){if(!this.sb)return null;const r=await this.sb.rpc('qfc_buscar',{termo:t});return r.error?null:(r.data||[])},
+  async pedir(pub,nome,msg){const r=await this.sb.rpc('qfc_pedir',{p_pub:pub,p_nome:nome,p_msg:msg||null});if(r.error){toast(/login/.test(r.error.message)?'Entre com Google para pedir':'Grupo não encontrado');return false}
+    if(r.data==='dono'){toast('Esse grupo é seu');return false}await this.meusPedidos();return true},
+  async promover(uidM,sim){if(!this.dono||!this.row)return;const set=new Set(this.row.admins||[]);sim?set.add(uidM):set.delete(uidM);const admins=[...set];
+    const r=await this.sb.from('qfc_arenas').update({admins}).eq('id',this.arena);if(r.error)return toast('Não deu para salvar. Tente de novo');this.row.admins=admins;render();toast(sim?'Agora é administrador':'Deixou de ser administrador')},
+  async vincular(mid){if(!this.sb||!this.user||!this.arena||isOwner)return;await this.sb.rpc('qfc_vincular',{p_arena:this.arena,p_membro:mid})},
   ouvir(){if(this.ch)this.sb.removeChannel(this.ch);
     this.ch=this.sb.channel('qfc-arena-'+this.arena)
       .on('postgres_changes',{event:'UPDATE',schema:'public',table:'qfc_arenas',filter:'id=eq.'+this.arena},p=>{const d=p.new&&p.new.dados;if(d&&d.camp&&d.ver>(s.ver||0)){s=d;LS.set('rfc_state',s);render()}})
       .on('postgres_changes',{event:'*',schema:'public',table:'qfc_palpites',filter:'arena_id=eq.'+this.arena},()=>this.palpites())
+      .on('postgres_changes',{event:'*',schema:'public',table:'qfc_pedidos',filter:'arena_id=eq.'+this.arena},()=>this.pedidosOrg())
       .subscribe()},
   salvar(){if(!this.sb||!this.arena||!isOwner)return;clearTimeout(this.saveT);
-    this.saveT=setTimeout(async()=>{const r=await this.sb.from('qfc_arenas').update({dados:s,nome:s.arena.nome,updated_at:new Date().toISOString()}).eq('id',this.arena);if(r.error)toast('Não salvou na nuvem, ficou neste aparelho')},600)},
+    this.saveT=setTimeout(async()=>{const g=(s.org&&s.org.grupo)||{};const r=await this.sb.from('qfc_arenas').update({dados:s,nome:(s.org&&g.nome)||s.arena.nome,updated_at:new Date().toISOString(),publico:!!g.publico,quadra:g.quadra||null,bairro:g.bairro||null,cidade:g.cidade||null,uf:g.uf||null,quando:g.quando||null}).eq('id',this.arena);if(r.error)toast('Não salvou na nuvem, ficou neste aparelho')},600)},
   async palpites(){if(!this.sb||!this.arena)return;const r=await this.sb.from('qfc_palpites').select('user_id,dados').eq('arena_id',this.arena);
     remoteBets=(r.data||[]).filter(x=>x.user_id!==me.id).flatMap(x=>Array.isArray(x.dados)?x.dados:[]);render()},
   async salvarPalpites(){if(!this.sb||!this.arena)return;if(!this.user){toast('Entre com Google para seu palpite valer no ranking');return}
@@ -1819,6 +1891,8 @@ const MAN=[
    {t:'Veja quem está esperando',img:'org-06',txt:'Logo abaixo aparecem os times da <b>fila</b>, com os nomes de cada jogador e quem entra no próximo jogo.'},
    {t:'Controle o dinheiro',img:'org-07',txt:'Na aba <b>Contas</b> ficam os rateios da quadra, da caixinha e dos eventos. Toque num rateio para abrir e toque no nome de <b>quem já pagou</b>. O botão <b>Cobrar</b> copia a mensagem com o Pix para o grupo, e <b>Paguei</b> marca que você já pagou o dono da quadra.'},
    {t:'Crie um rateio',img:'org-08',txt:'Toque em <b>+ Novo rateio</b>, escolha o tipo (quadra do mês, do ano, caixinha ou outro), digite o <b>valor total</b> e marque quem entra. O app divide sozinho e mostra quanto dá por pessoa.'},
+   {t:'Deixe o grupo ser encontrado',txt:'Na aba <b>Galera</b>, em <b>Aparecer na busca</b>, preencha a quadra, o bairro e a cidade e toque em <b>Deixar o grupo visível na busca</b>. Quem procurar pela cidade ou quadra pede para entrar e o pedido aparece no topo da aba Galera: <b>Aceitar</b> ou <b>Recusar</b>. Ninguém vê jogadores nem contas antes de ser aceito.',dica:'Precisa estar com login Google. Grupo sem atividade por 30 dias é apagado da nuvem; abrir o app como organizador já conta.'},
+   {t:'Chame mais administradores',txt:'Quer dividir o trabalho? No jogador, toque em <b>Tornar admin</b>. Ele passa a lançar gols, sortear times, mexer nas contas e aceitar pedidos, escolhendo <b>Organizo a pelada</b> no celular dele.',dica:'O jogador precisa ter entrado no grupo pelo app com a conta Google (pelo link ou pela busca) e tocado no próprio nome em Quem é você.'},
    {t:'Crie um evento',img:'org-09',txt:'Na aba <b>Eventos</b> toque em <b>+ Novo evento</b>, escolha o tipo (churrasco, lavagem do uniforme, campeonato interno, confraternização ou outro) e dê um nome. Cada evento tem as <b>despesas</b>, com quantidade, preço e quem paga. Marque o quadradinho quando a despesa for paga ou comprada.',dica:'No churrasco, toque em Sugerir lista e o app calcula carne, bebida e carvão pela quantidade de pessoas.'},
    {t:'Use a caixinha',img:'org-10',txt:'No topo da aba Eventos fica a <b>caixinha</b>. Toque em <b>Arrecadar</b> para cobrar um valor de cada um (o que for pago entra no saldo), ou lance uma <b>entrada</b> ou <b>saída</b> avulsa. Dentro de um evento, em <b>Usar a caixinha</b>, escolha quanto sai do saldo: o rateio diminui na hora.',dica:'Coleta que se repete toda semana ou todo mês, como a lavagem do uniforme? Na cobrança, toque em Repetir para criar a próxima com todos pendentes.'},
    {t:'Transforme em rateio',img:'org-11b',txt:'Marque <b>quem participa</b> e toque em <b>Criar rateio</b>. O que falta pagar (total menos a caixinha) vira uma cobrança na aba Contas. Mudou alguma despesa? Toque em <b>Atualizar rateio</b>: quem já pagou continua marcado.'},
@@ -1840,7 +1914,7 @@ const MAN=[
   intro:'Para quem joga ou torce: ver o jogo, os times, quanto deve e dar palpites.',
   passos:[
    {t:'Escolha Sou da galera',img:'gal-01',txt:'Abra o link que o organizador mandou no grupo e toque em <b>Sou da galera</b>.'},
-   {t:'Entre no grupo da pelada',txt:'Não abriu pelo link? Na tela da galera aparece o quadro <b>Entre no grupo da sua pelada</b>: copie o link que o organizador mandou no WhatsApp, cole ali e toque em <b>Entrar</b>. O app guarda o grupo: da próxima vez é só abrir o app instalado.',dica:'O organizador acha o link na aba Avisar, em Link da TV e da galera. Para trocar de grupo, toque em Trocar de grupo no topo da tela.'},
+   {t:'Entre no grupo da pelada',txt:'Na tela da galera aparece o quadro <b>Entre no grupo da sua pelada</b>. Tem o link do organizador? Cole e toque em <b>Entrar</b>. Não tem? Em <b>ou procure pela quadra</b>, digite a cidade, o bairro ou o nome da quadra, ache seu grupo e toque em <b>Pedir para entrar</b> (pede login com Google). Quando o organizador aceitar, o grupo abre sozinho. O app guarda o grupo: da próxima vez é só abrir o app instalado.',dica:'O organizador acha o link na aba Avisar, em Link da TV e da galera. Para trocar de grupo, toque em Trocar de grupo no topo da tela. Só aparecem na busca os grupos que o organizador deixou visíveis.'},
    {t:'Diga quem você é',img:'gal-02',txt:'Na aba <b>Pelada</b>, toque no seu nome. É assim que o app sabe o que é seu.'},
    {t:'Veja quanto você deve',img:'gal-03',txt:'No topo aparece se você tem algo para pagar (quadra, churrasco) e o <b>Pix do organizador</b>. Abaixo ficam o jogo rolando, o tempo e os times com os nomes.'},
    {t:'Acompanhe o campeonato',img:'gal-04',txt:'Na aba <b>Campeonato</b> estão os jogos ao vivo, os próximos e os resultados.'},
