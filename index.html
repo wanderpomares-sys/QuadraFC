@@ -677,6 +677,13 @@ label.f span{font:600 13px/1 var(--b);text-transform:none;letter-spacing:0}
 .ci{background:rgba(143,180,227,.13);color:var(--cyan)}
 .ci.churras{background:rgba(210,176,106,.14);color:var(--gold)}
 .ci.uniforme{background:rgba(143,180,227,.14);color:var(--cyan)}.ci.camp{background:rgba(201,206,216,.13);color:#C9CED8}.ci.festa{background:rgba(217,140,106,.15);color:#E3A487}.ci.caixa{background:rgba(127,216,168,.14);color:#7FD8A8}.ci.outro{background:rgba(201,206,216,.1);color:#C9CED8}
+.nov{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;background:rgba(4,7,13,.72);backdrop-filter:blur(6px);animation:novIn .25s ease-out}
+.nov .bx{width:100%;max-width:420px;border-radius:24px;padding:22px;background:linear-gradient(160deg,#1A2540,#0E1424 60%);border:1px solid rgba(210,176,106,.45);box-shadow:0 30px 80px rgba(0,0,0,.6);animation:novUp .35s cubic-bezier(.2,.9,.3,1.2)}
+.nov .tag{display:inline-block;font-weight:800;font-size:13px;color:#1E1608;background:linear-gradient(180deg,#EBCF8C,#C29A52);border-radius:999px;padding:5px 11px}
+.nov h3{font:800 26px/1.1 var(--d);margin:12px 0 6px}.nov ul{list-style:none;margin:12px 0 18px;padding:0;display:grid;gap:10px}.nov li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;line-height:1.35}.nov li b{display:block}.nov li i{font-style:normal;font-size:20px;line-height:1.1}
+.nov .g2{display:grid;grid-template-columns:1fr 1.3fr;gap:10px}.nov .g2 .btn{white-space:nowrap}.nov li b{margin-bottom:2px}
+@keyframes novIn{from{opacity:0}}@keyframes novUp{from{opacity:0;transform:translateY(24px) scale(.96)}}
+@media (prefers-reduced-motion:reduce){.nov,.nov .bx{animation:none}}
 .ou{display:flex;align-items:center;gap:10px;margin:14px 0 12px;color:var(--mut,#8B97AE);font-size:13.5px;font-weight:700}.ou::before,.ou::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.1)}
 .qd{margin-top:12px;border-radius:16px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);padding:12px}.qdh{display:flex;align-items:center;gap:10px;margin-bottom:6px}.qdh b{display:block;font-size:16.5px}.qdh span{font-size:13px;color:var(--mut,#8B97AE)}
 .ci.quadra{background:rgba(111,203,154,.14);color:#7FD8A8}
@@ -2052,6 +2059,21 @@ setInterval(()=>{if(ui.view==='tv'){const c=document.querySelector('.clk');if(c)
 s=LS.get('rfc_state',null);if(!s||!s.camp)vazio();
 route();
 conectar();
-PWA.init();AN.init();CLOUD.init();
+
+/* ================= AVISO DE NOVIDADES (aparece nas 2 próximas aberturas) ================= */
+const NOVID={k:'rfc_novid_2026_12',max:2,
+  checar(){if(ui.view==='tv'||ui.view==='manual'||document.querySelector('.nov'))return;const n=LS.get(this.k,0);if(n>=this.max)return;LS.set(this.k,n+1);setTimeout(()=>this.mostrar(),900)},
+  mostrar(){if(ui.view==='tv'||ui.view==='manual')return;const d=document.createElement('div');d.className='nov';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','novT');
+    d.innerHTML=`<div class="bx"><span class="tag">Novidades no QuadraFC</span><h3 id="novT">O app ganhou coisa nova</h3><p class="mut">Veja no manual como usar:</p>
+    <ul><li><i>🔎</i><span><b>Ache sua pelada pela quadra</b>Busque pela cidade ou quadra e peça para entrar no grupo.</span></li>
+    <li><i>💰</i><span><b>Eventos e caixinha</b>Churrasco, lavagem do uniforme e outras despesas, com caixinha da galera.</span></li>
+    <li><i>⭐</i><span><b>Mais de um administrador</b>Divida o trabalho da pelada com quem você confia.</span></li></ul>
+    <div class="g2"><button class="btn" data-nov="x">Agora não</button><button class="btn gold" data-nov="man">Ver o manual</button></div></div>`;
+    document.body.appendChild(d);AN.ev('viu_novidades',{vez:LS.get(this.k,0)});
+    const fechar=()=>{d.remove();document.removeEventListener('keydown',esc)};const esc=e=>{if(e.key==='Escape')fechar()};document.addEventListener('keydown',esc);
+    d.addEventListener('click',e=>{const b=e.target.closest('[data-nov]');if(e.target===d||b&&b.dataset.nov==='x')fechar();
+      if(b&&b.dataset.nov==='man'){fechar();LS.set(this.k,this.max);AN.ev('abriu_manual_novidades',{});const m=document.createElement('button');m.dataset.act='manual';m.hidden=true;document.body.appendChild(m);m.click();m.remove()}});
+    setTimeout(()=>d.querySelector('[data-nov=man]')?.focus(),50)}};
+PWA.init();AN.init();CLOUD.init();NOVID.checar();
 </script>
 </body>
