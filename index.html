@@ -752,6 +752,9 @@ body:not(.tvmode) .tog button.on{border-color:color-mix(in srgb,var(--acc) 70%,t
 .cxa{background:linear-gradient(150deg,rgba(158,217,209,.2),rgba(17,23,38,.95) 60%)!important;border-color:rgba(158,217,209,.35)!important}
 .panel.grpc{margin-bottom:14px;background:linear-gradient(165deg,#2B3342,#1D232F 70%)!important;border:1px solid rgba(255,255,255,.12)!important;box-shadow:0 18px 40px rgba(0,0,0,.35)}
 .grpc .addt input{background:#141922}
+.g2.cuf{grid-template-columns:1fr 112px}
+.f select{width:100%;appearance:none;-webkit-appearance:none;background:#0E1320 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B8C2D6' stroke-width='2.4'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/16px;border:1px solid rgba(255,255,255,.12);border-radius:14px;color:inherit;font:600 16px/1 inherit;padding:14px 34px 14px 14px;min-height:50px}
+.f input[type=date]{width:100%;min-height:50px;color-scheme:dark;background:#0E1421;border:1px solid var(--ln);border-radius:14px;padding:0 14px;font-size:16px;font-weight:600;color:inherit;box-shadow:0 2px 6px rgba(0,0,0,.35) inset;font-family:inherit}
 .ou{display:flex;align-items:center;gap:10px;margin:14px 0 12px;color:var(--mut,#8B97AE);font-size:13.5px;font-weight:700}.ou::before,.ou::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.1)}
 .qd{margin-top:12px;border-radius:16px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);padding:12px}.qdh{display:flex;align-items:center;gap:10px;margin-bottom:6px}.qdh b{display:block;font-size:16.5px}.qdh span{font-size:13px;color:var(--mut,#8B97AE)}
 .ci.quadra{background:rgba(111,203,154,.14);color:#7FD8A8}
@@ -1284,7 +1287,8 @@ function donoCamp(){const c=s.camp,a=s.arena;const n=c.times.length;
   <button class="btn go full" style="margin-top:4px" data-act="gerar">${ui.confirm==='gerar'?'Toque de novo para apagar os resultados':c.gerado?'Gerar tabela de novo':'Gerar tabela'}</button>
   <button class="btn stop full" style="margin-top:10px" data-act="exCamp">${ui.confirm==='exCamp'?'Toque de novo: apaga times, jogos e palpites':'Excluir este campeonato'}</button>
   ${c.gerado?`<button class="btn full" style="margin-top:10px" data-act="sim">${ic('zap')}Simular próximos jogos</button><p class="mut" style="margin-top:8px">A simulação lança placares aleatórios, só para ver o app funcionando.</p>`:''}</div>
-  <div><div class="h2" style="margin-top:0">Arena</div><div class="panel"><label class="f"><span>Nome da arena ou do bar</span><input type="text" value="${esc(a.nome)}" data-chg="aNome" maxlength="40"></label>
+  <div><div class="h2" style="margin-top:0">Arena</div><div class="panel"><label class="f"><span>Quadra, arena ou bar</span><input type="text" value="${esc(a.nome)}" data-chg="aNome" maxlength="40"></label>
+  <div class="g2" style="grid-template-columns:1fr 110px"><label class="f"><span>Cidade</span><input type="text" value="${esc(a.cidade||'')}" data-chg="aCidade" maxlength="40"></label><label class="f"><span>Estado</span>${ufSel('data-chg="aUF"',a.uf||'')}</label></div>
   <label class="f"><span>Chave Pix das inscrições</span><input type="text" value="${esc(a.pix)}" data-chg="aPix" maxlength="60"></label>
   <label class="f"><span>Prêmio do 1º nos palpites</span><input type="text" value="${esc(a.premio)}" data-chg="aPremio" maxlength="40"></label>
   <label class="f" style="margin-bottom:0"><span>Link do app para divulgar</span><input type="text" value="${esc(a.link)}" data-chg="aLink" placeholder="https://"></label></div>
@@ -2135,7 +2139,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
 document.addEventListener('change',e=>{const el=e.target;const k=el.dataset.chg;if(!k)return;const v=el.value;
   if(k==='nomeTime'){const t=s.camp.times.find(t=>t.id===el.dataset.id);if(v.trim())t.nome=v.trim()}
   if(k==='cNome'&&v.trim())s.camp.nome=v.trim();
-  if(k==='aNome'&&v.trim())s.arena.nome=v.trim();
+  if(k==='aNome'&&v.trim())s.arena.nome=v.trim();if(k==='aCidade')s.arena.cidade=v.trim().slice(0,40);if(k==='aUF')s.arena.uf=v;
   if(k==='aPix')s.arena.pix=v.trim();
   if(k==='aPremio'&&v.trim())s.arena.premio=v.trim();
   if(k==='aLink')s.arena.link=v.trim();
@@ -2151,6 +2155,8 @@ route();
 conectar();
 
 /* ================= MURAL (publicações prontas, com moderação) ================= */
+const UFS=['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'];
+const ufSel=(attr,val)=>`<select ${attr}><option value="">Escolha</option>${UFS.map(u=>`<option ${u===val?'selected':''}>${u}</option>`).join('')}</select>`;
 const MU_T={campeonato:['Campeonato com inscrições abertas','torneio','Anuncie um campeonato e receba times interessados.'],
   jogador:['Pelada procura jogador','times','Falta goleiro ou gente para fechar o time? Anuncie aqui.'],
   campeao:['Campeão de campeonato','ranking','Publique o resultado de um campeonato que você organizou no app.']};
@@ -2165,16 +2171,17 @@ const MU={
     u.load=true;render();let q=CLOUD.sb.from('qfc_posts').select('id,user_id,autor,tipo,titulo,local,cidade,uf,dados,whatsapp,expira,created_at').order('created_at',{ascending:false}).limit(60);
     if(u.tipo!=='todos')q=q.eq('tipo',u.tipo);if((u.filtro||'').trim().length>=2)q=q.ilike('cidade','%'+u.filtro.trim()+'%');
     const r=await q;u.load=false;u.lista=r.error?[]:(r.data||[]);if(r.error)toast('Não deu para carregar o mural');render()},
-  form(t){const g=(s.org&&s.org.grupo)||{},c=s.camp,a=s.arena,cid=g.cidade||LS.get('rfc_cidade',''),uf=g.uf||LS.get('rfc_uf','');const autor=me.nome||(CLOUD.user?CLOUD.nome().split(' ')[0]:'');
-    if(t==='campeonato')return{titulo:c.nome&&c.nome!=='Meu campeonato'?c.nome:'',local:a.nome&&a.nome!=='Minha arena'?a.nome:'',cidade:cid,uf,inicio:'',formato:c.formato||'copa',vagas:String(c.times.length>1?c.times.length:8),inscricao:'',premio:a.premio||'',autor,whatsapp:''};
+  form(t){const g=(s.org&&s.org.grupo)||{},c=s.camp,a=s.arena,cid=(t==='jogador'?g.cidade:a.cidade)||g.cidade||a.cidade||LS.get('rfc_cidade',''),uf=(t==='jogador'?g.uf:a.uf)||g.uf||a.uf||LS.get('rfc_uf','');const autor=me.nome||(CLOUD.user?CLOUD.nome().split(' ')[0]:'');
+    if(t==='campeonato')return{titulo:c.nome&&c.nome!=='Meu campeonato'?c.nome:'',local:a.nome&&a.nome!=='Minha arena'?a.nome:'',cidade:cid,uf,inicio:'',formato:c.formato||'copa',vagas:String(c.times.length>1?c.times.length:8),inscricao:'',premio:'',autor,whatsapp:''};
     if(t==='jogador')return{titulo:g.nome&&g.nome!=='Minha pelada'?g.nome:'',busca:'goleiro',qtd:'1',quando:g.quando&&g.quando!=='Toda semana'?g.quando:'',local:g.quadra||'',cidade:cid,uf,nivel:'medio',valor:'',autor,whatsapp:''};
     return{titulo:c.nome,local:a.nome&&a.nome!=='Minha arena'?a.nome:'',cidade:cid,uf,autor,whatsapp:''}},
   campos(t){return t==='campeonato'?['titulo','local','cidade','premio','autor']:t==='jogador'?['titulo','quando','local','cidade','autor']:['titulo','local','cidade','autor']},
   async publicar(){const u=ui.mu,t=u.novo,f=u.f;u.erro=null;
     if(!CLOUD.sb)return toast(IN_CLAUDE?'O mural funciona no app em quadrafc.com.br':'Sem internet agora. Tente de novo');
     if(!CLOUD.user)return toast('Entre com Google para publicar');
-    const obrig={titulo:'o nome',cidade:'a cidade',autor:'seu nome',local:'o local',quando:'o dia e horário',inicio:'a data de início'};
-    const req=t==='campeonato'?['titulo','local','cidade','inicio','autor']:t==='jogador'?['titulo','quando','local','cidade','autor']:['titulo','cidade','autor'];
+    const obrig={titulo:t==='jogador'?'o nome da pelada':'o nome do campeonato',cidade:'a cidade',uf:'o estado',autor:'seu nome',local:'a quadra ou local',quando:'o dia e horário',inicio:'a data de início'};
+    const req=t==='campeonato'?['titulo','local','cidade','uf','inicio','autor']:t==='jogador'?['titulo','quando','local','cidade','uf','autor']:['titulo','local','cidade','uf','autor'];
+    if(t==='campeonato'&&f.inicio&&f.inicio<new Date().toISOString().slice(0,10)){u.erro={campo:'inicio',msg:'A data de início já passou'};render();return}
     for(const k of req)if(!(f[k]||'').trim()){u.erro={campo:k,msg:'Preencha '+obrig[k]};render();setTimeout(()=>document.querySelector('.f.err')?.scrollIntoView({block:'center',behavior:'smooth'}),30);return}
     if(f.whatsapp&&!waNum(f.whatsapp)){u.erro={campo:'whatsapp',msg:'WhatsApp com DDD, só números. Ex.: 11 91234-5678'};render();return}
     u.env=true;render();
@@ -2183,6 +2190,7 @@ const MU={
     let dados={},expira=null;
     if(t==='campeonato'){dados={inicio:f.inicio,formato:f.formato,vagas:+f.vagas||null,inscricao:+String(f.inscricao).replace(',','.')||null,premio:(f.premio||'').trim().slice(0,40)};expira=new Date(f.inicio+'T23:59:00').toISOString()}
     else if(t==='jogador'){dados={busca:f.busca,qtd:Math.max(1,Math.min(20,+f.qtd||1)),quando:f.quando.trim().slice(0,40),nivel:f.nivel,valor:+String(f.valor).replace(',','.')||null};expira=new Date(Date.now()+14*864e5).toISOString()}
+    else if(u.edit){dados=u.editDados||{};expira=u.editExpira}
     else{const c=s.camp,cp=campeao(c);if(!cp){u.env=false;return toast('Esse campeonato ainda não tem campeão')}
       const tm=id=>{const x=T(id);return{nome:x.nome,cor:x.cor}};const fs=c.jogos.filter(j=>j.ko&&j.st==='fim');const ult=fs.length?fs.reduce((a,b)=>b.kr>a.kr?b:a):null;
       const vi=ult?(ult.a===cp?ult.b:ult.a):(c.formato==='pontos'?tabela(c,c.times.map(t=>t.id))[1]?.id:null);
@@ -2191,11 +2199,14 @@ const MU={
         gols:c.jogos.reduce((t,j)=>t+(j.st==='fim'&&!j.bye?(j.ga||0)+(j.gb||0):0),0),premio:(s.arena.premio||'').slice(0,40),tabela:tabela(c,c.times.map(t=>t.id)).slice(0,8).map(r=>({nome:T(r.id).nome,cor:T(r.id).cor,P:r.P,J:r.J,V:r.V,SG:r.GP-r.GC})),logos};expira=new Date(Date.now()+30*864e5).toISOString()}
     const row={autor:f.autor.trim().slice(0,30),tipo:t,titulo:f.titulo.trim().slice(0,60),local:(f.local||'').trim().slice(0,60)||null,cidade:f.cidade.trim().slice(0,40),uf:(f.uf||'').trim().toUpperCase().slice(0,2)||null,dados,whatsapp:waNum(f.whatsapp)||null,expira};
     if(row.uf&&!/^[A-Z]{2}$/.test(row.uf))row.uf=null;
-    const r=await CLOUD.sb.from('qfc_posts').insert(row);u.env=false;
-    if(r.error){const m=r.error.message||'';const pw=/proibida:(.+)/.exec(m);u.erro={campo:null,msg:pw?`A palavra "${pw[1]}" não é permitida no mural.`:/limite/.test(m)?'Você já publicou 5 vezes hoje. Tente amanhã.':/link/.test(m)?'Links e e-mails não são permitidos no mural.':'Não deu para publicar agora. Tente de novo.'};render();return}
+    const r=u.edit?await CLOUD.sb.from('qfc_posts').update((({tipo,...x})=>x)(row)).eq('id',u.edit):await CLOUD.sb.from('qfc_posts').insert(row);u.env=false;
+    if(r.error){const m=r.error.message||'';const pw=/proibida:(.+)/.exec(m);u.erro={campo:null,msg:pw?`A palavra "${pw[1]}" não é permitida no mural.`:/limite/.test(m)?'Você já publicou 5 vezes hoje. Tente amanhã.':/obrigatorio/.test(m)?'Preencha quadra, cidade e estado.':/link/.test(m)?'Links e e-mails não são permitidos no mural.':'Não deu para publicar agora. Tente de novo.'};render();return}
     LS.set('rfc_cidade',row.cidade);if(row.uf)LS.set('rfc_uf',row.uf);me.nome=me.nome||row.autor;AN.ev('publicou_mural',{tipo:t});SFX.play('ok');
-    u.novo=null;u.f=null;u.tipo='todos';u.filtro=row.cidade;toast('Publicado no mural!');this.carregar()},
-  async apagar(id){const r=await CLOUD.sb.from('qfc_posts').delete().eq('id',id);if(r.error)return toast('Não deu para apagar');ui.mu.lista=ui.mu.lista.filter(p=>p.id!==id);toast('Publicação apagada');render()},
+    const ed=!!u.edit;u.novo=null;u.f=null;u.edit=null;u.editDados=null;u.tipo='todos';u.filtro=row.cidade;toast(ed?'Anúncio atualizado':'Publicado no mural!');this.carregar()},
+  async apagar(id){const r=await CLOUD.sb.from('qfc_posts').delete().eq('id',id);if(r.error)return toast('Não deu para apagar');const u=ui.mu;u.lista=(u.lista||[]).filter(p=>p.id!==id);if(u.edit===id){u.novo=null;u.f=null;u.edit=null}toast('Anúncio excluído');render();window.scrollTo(0,0)},
+  editar(p){const u=ui.mu,d=p.dados||{},wa=(p.whatsapp||'').replace(/^55/,'');const base={titulo:p.titulo,local:p.local||'',cidade:p.cidade,uf:p.uf||'',autor:p.autor,whatsapp:wa};
+    u.f=p.tipo==='campeonato'?{...base,inicio:d.inicio||'',formato:d.formato||'copa',vagas:String(d.vagas||''),inscricao:d.inscricao?String(d.inscricao):'',premio:d.premio||''}:p.tipo==='jogador'?{...base,busca:d.busca||'linha',qtd:String(d.qtd||1),quando:d.quando||'',nivel:d.nivel||'medio',valor:d.valor?String(d.valor):''}:base;
+    u.novo=p.tipo;u.edit=p.id;u.editDados=d;u.editExpira=p.expira;u.erro=null;render();window.scrollTo(0,0)},
   async denunciar(id){if(!CLOUD.user)return toast('Entre com Google para denunciar');const r=await CLOUD.sb.rpc('qfc_denunciar',{p_post:id});if(r.error)return toast('Não deu para enviar');
     ui.mu.lista=ui.mu.lista.filter(p=>p.id!==id);LS.set('rfc_denun',[...LS.get('rfc_denun',[]),id]);toast('Denúncia enviada. A publicação sumiu para você');render()},
   texto(p){const d=p.dados||{},onde=[p.local,p.cidade+(p.uf?'/'+p.uf:'')].filter(Boolean).join(', ');
@@ -2216,26 +2227,26 @@ function postHTML(p){const d=p.dados||{},mine=CLOUD.user&&p.user_id===CLOUD.user
     <p class="ploc">${ic('torneio')}${onde}</p><div class="pchips">${d.vice?`<span>Vice: ${esc(d.vice.nome)}</span>`:''}${d.times?`<span>${d.times} times</span>`:''}${d.gols?`<span>${d.gols} gols</span>`:''}${d.premio?`<span>Prêmio: ${esc(d.premio)}</span>`:''}</div>
     ${d.final?`<p style="font-weight:800;margin-bottom:8px">Final: ${esc(d.final)}</p>`:''}
     ${d.tabela&&d.tabela.length?`<button class="btn sm full" data-act="muOpen" data-id="${p.id}">${ab?'Esconder classificação':'Ver classificação final'}</button>${ab?`<table class="ptab"><tbody>${d.tabela.map((r,i)=>`<tr><td>${i+1}º</td><td>${esc(r.nome)}</td><td class="n">${r.P} pts</td><td class="n" style="color:var(--mut,#8B97AE);font-weight:600">${r.J}J ${r.V}V ${r.SG>0?'+':''}${r.SG}</td></tr>`).join('')}</tbody></table>`:''}`:''}`}
-  return`<article class="post ${cl}">${h}<div class="pfoot"><span>Publicado por ${esc(p.autor)}, ${haQuanto(p.created_at)}${venc?' (expirado)':''}</span><button data-act="muShare" data-id="${p.id}">Compartilhar</button>${mine?`<button data-act="muDel" data-id="${p.id}" style="color:#F09A9A">${ui.confirm==='mud'+p.id?'Toque de novo':'Apagar'}</button>`:`<button data-act="muDen" data-id="${p.id}">${ui.confirm==='mun'+p.id?'Confirmar denúncia':'Denunciar'}</button>`}</div></article>`}
-function muCampo(k,lbl,o={}){const u=ui.mu,f=u.f,er=u.erro&&u.erro.campo===k;return`<label class="f ${er?'err':''}" ${o.st?`style="${o.st}"`:''}><span>${lbl}${o.opc?' <em style="font-style:normal;opacity:.7">(opcional)</em>':''}</span><input type="${o.type||'text'}" data-mf="${k}" value="${esc(f[k]||'')}" maxlength="${o.max||40}" ${o.ph?`placeholder="${esc(o.ph)}"`:''} ${o.im?`inputmode="${o.im}"`:''} autocomplete="off">${er?`<div class="ferr">${esc(u.erro.msg)}</div>`:''}</label>`}
+  return`<article class="post ${cl}">${h}<div class="pfoot"><span>Publicado por ${esc(p.autor)}, ${haQuanto(p.created_at)}${venc?' (expirado)':''}</span><button data-act="muShare" data-id="${p.id}">Compartilhar</button>${mine?`<button data-act="muEdit" data-id="${p.id}">Editar</button><button data-act="muDel" data-id="${p.id}" style="color:#F09A9A">${ui.confirm==='mud'+p.id?'Toque de novo':'Apagar'}</button>`:`<button data-act="muDen" data-id="${p.id}">${ui.confirm==='mun'+p.id?'Confirmar denúncia':'Denunciar'}</button>`}</div></article>`}
+function muCampo(k,lbl,o={}){const u=ui.mu,f=u.f,er=u.erro&&u.erro.campo===k;const inp=o.type==='uf'?ufSel(`data-mf="${k}"`,f[k]||''):`<input type="${o.type||'text'}" data-mf="${k}" value="${esc(f[k]||'')}" maxlength="${o.max||40}" ${o.ph?`placeholder="${esc(o.ph)}"`:''} ${o.im?`inputmode="${o.im}"`:''} ${o.type==='date'?`min="${new Date().toISOString().slice(0,10)}"`:''} autocomplete="off">`;return`<label class="f ${er?'err':''}" ${o.st?`style="${o.st}"`:''}><span>${lbl}${o.req?' <b style="color:var(--gold)">*</b>':''}${o.opc?' <em style="font-style:normal;opacity:.7">(opcional)</em>':''}</span>${inp}${er?`<div class="ferr">${esc(u.erro.msg)}</div>`:''}</label>`}
 function muChips(k,ops){return`<div class="chips2">${ops.map(([v,n])=>`<button class="${ui.mu.f[k]===v?'on':''}" data-act="muSet" data-k="${k}" data-v="${v}">${n}</button>`).join('')}</div>`}
 function muComposer(){const u=ui.mu,t=u.novo;
   if(t==='escolher')return`<div class="h2" style="margin-top:0">O que você quer anunciar?</div><div class="mutipo">${Object.entries(MU_T).map(([k,[n,i,d]])=>`<button data-act="muNovo" data-k="${k}"><span class="ci ${k==='campeao'?'caixa':k==='jogador'?'uniforme':'churras'}">${ic(i)}</span><span><b>${n}</b><span class="d">${d}</span></span></button>`).join('')}</div>
     <div class="mu-ok">O mural só aceita esses três tipos de anúncio, já prontos para preencher. Palavrões e ofensas são bloqueados automaticamente.</div><button class="btn full" data-act="muCancel">Cancelar</button>`;
-  if(!u.f)u.f=MU.form(t);const f=u.f;let h=`<div class="h2" style="margin-top:0">${MU_T[t][0]}</div>`;
-  if(t==='campeao'&&!campeao(s.camp))return h+`<div class="panel"><p>Só dá para publicar o campeão de um campeonato organizado neste aparelho, e depois que ele terminar.</p><p class="mut" style="margin-top:8px">Termine a final no perfil <b>Organizo campeonato</b> e volte aqui.</p></div><button class="btn full" style="margin-top:12px" data-act="muNovo" data-k="escolher">Voltar</button>`;
+  if(!u.f)u.f=MU.form(t);const f=u.f;let h=`<div class="h2" style="margin-top:0">${u.edit?'Editar anúncio':MU_T[t][0]}</div>`;
+  if(t==='campeao'&&!u.edit&&!campeao(s.camp))return h+`<div class="panel"><p>Só dá para publicar o campeão de um campeonato organizado neste aparelho, e depois que ele terminar.</p><p class="mut" style="margin-top:8px">Termine a final no perfil <b>Organizo campeonato</b> e volte aqui.</p></div><button class="btn full" style="margin-top:12px" data-act="muNovo" data-k="escolher">Voltar</button>`;
   h+=`<div class="panel">`;
-  if(t==='campeonato')h+=muCampo('titulo','Nome do campeonato',{max:60,ph:'Ex.: Copa de Verão 2027'})+muCampo('local','Local (quadra, bar ou arena)',{max:60})+`<div class="g2">${muCampo('cidade','Cidade')}${muCampo('uf','UF',{max:2})}</div>`
-    +muCampo('inicio','Data de início',{type:'date'})+`<label class="f"><span>Formato</span></label>`+muChips('formato',[['copa','Copa'],['pontos','Pontos corridos'],['mata','Mata-mata']])
+  if(t==='campeonato')h+=muCampo('titulo','Nome do campeonato',{max:60,ph:'Ex.: Copa de Verão 2027',req:1})+muCampo('local','Quadra, arena ou bar',{max:60,req:1})+`<div class="g2 cuf">${muCampo('cidade','Cidade',{req:1})}${muCampo('uf','Estado',{type:'uf',req:1})}</div>`
+    +muCampo('inicio','Data de início',{type:'date',req:1})+`<label class="f"><span>Formato</span></label>`+muChips('formato',[['copa','Copa'],['pontos','Pontos corridos'],['mata','Mata-mata']])
     +`<div class="g2">${muCampo('vagas','Quantos times',{type:'number',im:'numeric',max:3})}${muCampo('inscricao','Inscrição por time (R$)',{type:'number',im:'decimal',max:6,ph:'Opcional'})}</div>`+muCampo('premio','Prêmio',{opc:1,ph:'Ex.: troféu e medalhas'});
-  else if(t==='jogador')h+=muCampo('titulo','Nome da pelada ou do time',{max:60})+`<label class="f"><span>O que vocês procuram</span></label>`+muChips('busca',[['goleiro','Goleiro'],['linha','Jogador de linha'],['time','Time adversário']])
-    +`<div class="g2">${muCampo('qtd','Quantos',{type:'number',im:'numeric',max:2})}${muCampo('valor','Valor por jogo (R$)',{type:'number',im:'decimal',max:6,ph:'Opcional'})}</div>`+muCampo('quando','Dia e horário',{ph:'Ex.: Quinta, 20h'})+muCampo('local','Quadra ou local',{max:60})+`<div class="g2">${muCampo('cidade','Cidade')}${muCampo('uf','UF',{max:2})}</div>`
+  else if(t==='jogador')h+=muCampo('titulo','Nome da pelada ou do time',{max:60,req:1})+`<label class="f"><span>O que vocês procuram</span></label>`+muChips('busca',[['goleiro','Goleiro'],['linha','Jogador de linha'],['time','Time adversário']])
+    +`<div class="g2">${muCampo('qtd','Quantos',{type:'number',im:'numeric',max:2})}${muCampo('valor','Valor por jogo (R$)',{type:'number',im:'decimal',max:6,ph:'Opcional'})}</div>`+muCampo('quando','Dia e horário',{ph:'Ex.: Quinta, 20h',req:1})+muCampo('local','Quadra ou local',{max:60,req:1})+`<div class="g2 cuf">${muCampo('cidade','Cidade',{req:1})}${muCampo('uf','Estado',{type:'uf',req:1})}</div>`
     +`<label class="f"><span>Nível do jogo</span></label>`+muChips('nivel',[['inic','Iniciante'],['medio','Médio'],['bom','Bom de bola']]);
-  else{const cp=campeao(s.camp);h+=`<div class="camh" style="margin-top:0">${crest(cp)}<div><small>Campeão</small><b>${esc(T(cp).nome)}</b></div></div><p class="mut" style="margin-bottom:12px">Vamos publicar o campeão, o vice, a final e a classificação.</p>`+muCampo('titulo','Nome do campeonato',{max:60})+muCampo('local','Local',{max:60})+`<div class="g2">${muCampo('cidade','Cidade')}${muCampo('uf','UF',{max:2})}</div>`}
-  h+=muCampo('autor','Seu nome ou apelido',{max:30})+muCampo('whatsapp','WhatsApp para contato',{opc:1,im:'tel',max:16,ph:'(11) 91234-5678'})+`<p class="mut" style="margin:-4px 0 4px">Com WhatsApp, aparece um botão para falarem com você. O número fica visível no anúncio.</p></div>`;
+  else{const cn=u.edit?((u.editDados||{}).campeao||{}):null,cp=u.edit?null:campeao(s.camp);h+=`<div class="camh" style="margin-top:0">${u.edit?crest({id:'m'+cn.nome,nome:cn.nome||'?',cor:cn.cor,logo:((u.editDados||{}).logos||{}).c}):crest(cp)}<div><small>Campeão</small><b>${esc(u.edit?cn.nome:T(cp).nome)}</b></div></div><p class="mut" style="margin-bottom:12px">Vamos publicar o campeão, o vice, a final e a classificação.</p>`+muCampo('titulo','Nome do campeonato',{max:60,req:1})+muCampo('local','Quadra, arena ou bar',{max:60,req:1})+`<div class="g2 cuf">${muCampo('cidade','Cidade',{req:1})}${muCampo('uf','Estado',{type:'uf',req:1})}</div>`}
+  h+=muCampo('autor','Seu nome ou apelido',{max:30,req:1})+muCampo('whatsapp','WhatsApp para contato',{opc:1,im:'tel',max:16,ph:'(11) 91234-5678'})+`<p class="mut" style="margin:-4px 0 4px">Com WhatsApp, aparece um botão para falarem com você. O número fica visível no anúncio.</p><p class="mut" style="margin-top:8px"><b style="color:var(--gold)">*</b> Obrigatório. Nome, quadra, cidade e estado diferenciam seu anúncio de outros com nome parecido.</p></div>`;
   if(u.erro&&!u.erro.campo)h+=`<p class="ferr" style="margin:10px 0">${esc(u.erro.msg)}</p>`;
-  h+=CLOUD.user?`<button class="btn gold full" style="margin-top:14px" data-act="muPub" ${u.env?'disabled':''}>${u.env?'Conferindo e publicando…':'Publicar no mural'}</button>`:`<div class="panel" style="margin-top:14px"><p class="mut" style="margin-bottom:10px">Para publicar, entre com sua conta Google. Assim dá para apagar o anúncio depois.</p>${loginBtnHTML()}</div>`;
-  return h+`<button class="btn full" style="margin-top:10px" data-act="muCancel">Cancelar</button><div class="mu-ok">Palavrões, ofensas, links e e-mails são bloqueados. O anúncio some sozinho: inscrições na data de início, procura de jogador em 14 dias e campeão em 30 dias.</div>`}
+  h+=CLOUD.user?`<button class="btn gold full" style="margin-top:14px" data-act="muPub" ${u.env?'disabled':''}>${u.env?'Conferindo e salvando…':u.edit?'Salvar alterações':'Publicar no mural'}</button>`:`<div class="panel" style="margin-top:14px"><p class="mut" style="margin-bottom:10px">Para publicar, entre com sua conta Google. Assim dá para apagar o anúncio depois.</p>${loginBtnHTML()}</div>`;
+  return h+`<button class="btn full" style="margin-top:10px" data-act="muCancel">Cancelar</button>${u.edit?`<button class="btn stop full" style="margin-top:10px" data-act="muDel" data-id="${u.edit}">${ui.confirm==='mud'+u.edit?'Toque de novo: apaga o anúncio':'Excluir este anúncio'}</button>`:''}<div class="mu-ok">Palavrões, ofensas, links e e-mails são bloqueados. O anúncio some sozinho: inscrições na data de início, procura de jogador em 14 dias e campeão em 30 dias.</div>`}
 function viewMural(){const u=ui.mu=ui.mu||{tipo:'todos',filtro:LS.get('rfc_cidade','')};
   let h=`<div class="mu-top"><button class="btn sm" data-act="muVoltar">${ic('voltar')}Voltar</button></div><div class="h1">Mural</div><p class="lead">Campeonatos com inscrições abertas, peladas procurando jogador e os campeões da região.</p>`;
   if(u.novo)return h+muComposer();
@@ -2248,12 +2259,14 @@ function viewMural(){const u=ui.mu=ui.mu||{tipo:'todos',filtro:LS.get('rfc_cidad
   h+=l.length?`<div class="mulist">${l.map(postHTML).join('')}</div>`:`<div class="empty">Nada publicado${(u.filtro||'').trim()?' em '+esc(u.filtro):''} ainda.<br>Seja o primeiro: toque em <b>+ Anunciar no mural</b>.</div>`;
   return h+adHTML('Mural')}
 document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.mf;if(k&&ui.mu&&ui.mu.f){ui.mu.f[k]=e.target.value;if(ui.mu.erro&&ui.mu.erro.campo===k){ui.mu.erro=null;const lb=e.target.closest('.f');lb&&lb.classList.remove('err');lb&&lb.querySelector('.ferr')?.remove()}}});
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.mf;if(k&&ui.mu&&ui.mu.f){ui.mu.f[k]=e.target.value;if(ui.mu.erro&&ui.mu.erro.campo===k){ui.mu.erro=null;const lb=e.target.closest('.f');lb&&lb.classList.remove('err');lb&&lb.querySelector('.ferr')?.remove()}}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='muCid')$('[data-act=muFiltrar]')?.click()});
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el||ui.view!=='mural')return;const a=el.dataset.act,id=el.dataset.id,u=ui.mu;
   switch(a){
-  case'muVoltar':if(u.novo){u.novo=null;u.f=null;u.erro=null;render();window.scrollTo(0,0);break}location.hash=(ui.mvolta&&ui.mvolta!=='#mural'?ui.mvolta:(ui.role?(ui.role==='org'?'#org':ui.role==='galera'?'#galera':'#dono'):'#inicio')).slice(1);break;
-  case'muNovo':u.novo=el.dataset.k;u.f=null;u.erro=null;render();window.scrollTo(0,0);break;
-  case'muCancel':u.novo=null;u.f=null;u.erro=null;render();window.scrollTo(0,0);if(!u.lista)MU.carregar();break;
+  case'muVoltar':if(u.novo){u.novo=null;u.f=null;u.erro=null;u.edit=null;render();window.scrollTo(0,0);break}location.hash=(ui.mvolta&&ui.mvolta!=='#mural'?ui.mvolta:(ui.role?(ui.role==='org'?'#org':ui.role==='galera'?'#galera':'#dono'):'#inicio')).slice(1);break;
+  case'muEdit':{const p=(u.lista||[]).find(x=>x.id===id);if(p)MU.editar(p);break}
+  case'muNovo':u.novo=el.dataset.k;u.f=null;u.erro=null;u.edit=null;render();window.scrollTo(0,0);break;
+  case'muCancel':u.novo=null;u.f=null;u.erro=null;u.edit=null;render();window.scrollTo(0,0);if(!u.lista)MU.carregar();break;
   case'muSet':u.f[el.dataset.k]=el.dataset.v;render();break;
   case'muPub':MU.publicar();break;
   case'muTipo':u.tipo=el.dataset.k;MU.carregar();break;
