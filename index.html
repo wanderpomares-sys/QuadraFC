@@ -732,20 +732,20 @@ body:not(.tvmode) .cnt{background:var(--acc);color:#141A26}
 body:not(.tvmode) .tog button.on{border-color:color-mix(in srgb,var(--acc) 70%,transparent);background:color-mix(in srgb,var(--acc) 16%,transparent);color:color-mix(in srgb,var(--acc) 70%,#fff)}
 
 /* ===== cartões com cor ===== */
-.btn.rosa{background:linear-gradient(180deg,#F9C6DC,#EE9DC0);color:#3A1426;border-color:transparent;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 4px 0 #B86A8D,0 10px 22px rgba(238,157,192,.42)}
-.btn.rosa:active{transform:translateY(3px);box-shadow:0 1px 0 #B86A8D}
-.mute.murbtn{background:linear-gradient(180deg,rgba(249,198,220,.22),rgba(238,157,192,.22));border-color:rgba(244,169,201,.5);color:#F7BCD5}
-.kpi .k:not(.hero):nth-of-type(2){background:linear-gradient(160deg,rgba(244,169,201,.22),rgba(17,23,38,.95) 70%);border-color:rgba(244,169,201,.42)}
+.btn.turq{background:linear-gradient(180deg,#B5EEE8,#79D3CB);color:#0F3532;border-color:transparent;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 4px 0 #3F9A92,0 10px 22px rgba(121,211,203,.3)}
+.btn.turq:active{transform:translateY(3px);box-shadow:0 1px 0 #3F9A92}
+.mute.murbtn{background:linear-gradient(180deg,rgba(181,238,232,.22),rgba(121,211,203,.14));border-color:rgba(134,221,213,.5);color:#A6E9E3}
+.kpi .k:not(.hero):nth-of-type(2){background:linear-gradient(160deg,rgba(247,183,154,.22),rgba(17,23,38,.95) 70%);border-color:rgba(247,183,154,.42)}
 .kpi .k:not(.hero):nth-of-type(3){background:linear-gradient(160deg,rgba(245,217,139,.22),rgba(17,23,38,.95) 70%);border-color:rgba(245,217,139,.42)}
 .kpi .k:not(.hero):nth-of-type(4){background:linear-gradient(160deg,rgba(158,224,176,.22),rgba(17,23,38,.95) 70%);border-color:rgba(158,224,176,.42)}
 .cb.c-quadra{background:linear-gradient(160deg,rgba(158,224,176,.22),rgba(17,23,38,.96) 60%);border-color:rgba(158,224,176,.42)}
 .cb.c-caixa{background:linear-gradient(160deg,rgba(158,221,232,.22),rgba(17,23,38,.96) 60%);border-color:rgba(158,221,232,.42)}
 .cb.c-churras{background:linear-gradient(160deg,rgba(247,183,154,.22),rgba(17,23,38,.96) 60%);border-color:rgba(247,183,154,.42)}
-.cb.c-outro{background:linear-gradient(160deg,rgba(195,177,245,.22),rgba(17,23,38,.96) 60%);border-color:rgba(195,177,245,.42)}
+.cb.c-outro{background:linear-gradient(160deg,rgba(210,233,154,.22),rgba(17,23,38,.96) 60%);border-color:rgba(210,233,154,.42)}
 .evc:has(.ci.churras){background:linear-gradient(160deg,rgba(247,183,154,.22),rgba(17,23,38,.96) 60%);border-color:rgba(247,183,154,.42)}
 .evc:has(.ci.uniforme){background:linear-gradient(160deg,rgba(169,200,245,.22),rgba(17,23,38,.96) 60%);border-color:rgba(169,200,245,.42)}
-.evc:has(.ci.camp){background:linear-gradient(160deg,rgba(195,177,245,.22),rgba(17,23,38,.96) 60%);border-color:rgba(195,177,245,.42)}
-.evc:has(.ci.festa){background:linear-gradient(160deg,rgba(244,169,201,.22),rgba(17,23,38,.96) 60%);border-color:rgba(244,169,201,.42)}
+.evc:has(.ci.camp){background:linear-gradient(160deg,rgba(210,233,154,.22),rgba(17,23,38,.96) 60%);border-color:rgba(210,233,154,.42)}
+.evc:has(.ci.festa){background:linear-gradient(160deg,rgba(247,183,154,.22),rgba(17,23,38,.96) 60%);border-color:rgba(247,183,154,.42)}
 .post.t-camp{background:linear-gradient(165deg,rgba(245,217,139,.22),rgba(17,23,38,.96) 55%)}
 .post.t-jog{background:linear-gradient(165deg,rgba(169,200,245,.22),rgba(17,23,38,.96) 55%)}
 .post.t-cam{background:linear-gradient(165deg,rgba(158,224,176,.22),rgba(17,23,38,.96) 55%)}
@@ -1318,7 +1318,7 @@ function donoDiv(){const m=mensagem();return`<div class="h1">Divulgar</div><p cl
   <div class="panel"><textarea id="msg" readonly aria-label="Mensagem para os grupos">${esc(m)}</textarea>
   <div class="g2" style="margin-top:12px"><button class="btn go" data-act="copiar">${ic('copy')}Copiar</button><a class="btn" href="https://wa.me/?text=${encodeURIComponent(m)}" target="_blank" rel="noopener">${ic('wa')}WhatsApp</a></div></div>
   <div class="h2">Mural do QuadraFC</div><div class="panel"><p class="mut" style="margin-bottom:12px">Apareça para os boleiros da região: anuncie as inscrições ou publique o campeão quando acabar.</p>
-  <div class="g2"><button class="btn rosa" data-act="mural" data-k="campeonato">${ic('torneio')}Anunciar inscrições</button><button class="btn ${campeao(s.camp)?'gold':''}" data-act="mural" data-k="campeao">${ic('ranking')}Publicar campeão</button></div></div>`}
+  <div class="g2"><button class="btn turq" data-act="mural" data-k="campeonato">${ic('torneio')}Anunciar inscrições</button><button class="btn ${campeao(s.camp)?'gold':''}" data-act="mural" data-k="campeao">${ic('ranking')}Publicar campeão</button></div></div>`}
 
 /* ---------- GALERA ---------- */
 const NAV_GAL=[['pelada','Pelada','jogos'],['jogos','Campeonato','torneio'],['tabela','Tabela','tabela'],['apostas','Palpites','palpites'],['ranking','Ranking','ranking']];
@@ -1651,7 +1651,7 @@ function galPelada(){const o=O(),p=o.pel;let h=`<div class="h1">${esc(o.grupo.no
 const PERFIS=[['org','Organizo a pelada','Times, rateio da quadra, caixinha e eventos','times','#D2B06A'],['galera','Sou da galera','Jogos, times, palpites e quanto eu devo','palpites','#8FB4E3'],['camp','Organizo campeonato','Tabela, mata-mata, inscrições e premiação','torneio','#C9CED8'],['bar','Tenho bar ou quadra','Campeonato na TV do bar, palpites valendo prêmio e caixa','tv','#D98C6A']];
 function viewPick(){return`<div class="pick"><div class="pk-hero">${logoHTML('pklg')}<h1>Bora pro jogo!</h1><p>Como você vai usar o app?</p></div><div class="pk-acc">${contaHTML()}${instalarHTML()}${PRO.ativo()?'':`<button class="pkpro" data-act="pro" data-k="inicio"><span class="prochip">PRO</span>Use sem nenhuma propaganda</button>`}</div>
   <div class="pk-grid">${PERFIS.map(([k,t,d,i,c],n)=>`<button class="pk" data-act="perfil" data-k="${k}" style="--pc:${c};animation-delay:${n*80}ms"><span class="pi">${ic(i,2.2)}</span><span class="pt2"><b>${t}</b><span>${d}</span></span><span class="go">›</span></button>`).join('')}</div>
-  <button class="btn full rosa" style="margin-top:16px" data-act="mural"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4a1 1 0 0 0 1 1h2l5 4V5L7 9H5a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>Mural: campeonatos, jogadores e campeões</button>
+  <button class="btn full turq" style="margin-top:16px" data-act="mural"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4a1 1 0 0 0 1 1h2l5 4V5L7 9H5a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>Mural: campeonatos, jogadores e campeões</button>
   <p class="mut" style="text-align:center;margin-top:16px">Dá para trocar depois, no botão do topo.</p><button class="btn full" style="margin-top:14px" data-act="manual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6v.6M12 17h.01"/></svg>Como usar o app</button></div>`}
 
 /* ---------- ações do organizador ---------- */
@@ -2042,15 +2042,15 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.view==='manual')
 let prevBoard={};
 
 const AREAS={verde:['#9EE0B0','rgba(158,224,176,.26)'],azul:['#A9C8F5','rgba(169,200,245,.26)'],ambar:['#F5D98B','rgba(245,217,139,.26)'],pessego:['#F7B79A','rgba(247,183,154,.26)'],
-  rosa:['#F4A9C9','rgba(244,169,201,.26)'],lilas:['#C3B1F5','rgba(195,177,245,.26)'],ciano:['#9EDDE8','rgba(158,221,232,.26)'],ouro:['#F1D894','rgba(241,216,148,.26)']};
+  turquesa:['#86DDD5','rgba(134,221,213,.26)'],lima:['#D2E99A','rgba(210,233,154,.24)'],gelo:['#C5D3EA','rgba(197,211,234,.24)'],ouro:['#F1D894','rgba(241,216,148,.26)']};
 const TELAS={
   'org/pelada':['verde','jogos','Pelada','Presença, times e jogo ao vivo'],'org/membros':['azul','times','Galera','Jogadores, pedidos e admins'],
-  'org/contas':['ambar','caixa','Contas','Quem pagou e quem falta'],'org/eventos':['pessego','evento','Eventos','Despesas, caixinha e rateio'],'org/avisos':['rosa','divulgar','Avisar','Mensagens para o WhatsApp'],
-  'dono/jogos':['verde','jogos','Jogos','Placar e partidas'],'dono/times':['azul','times','Times','Inscritos e escudos'],'dono/camp':['lilas','torneio','Torneio','Formato e tabela'],
-  'dono/fin':['ambar','caixa','Caixa','Entradas e saídas'],'dono/div':['rosa','divulgar','Divulgar','WhatsApp e mural'],
-  'galera/pelada':['verde','jogos','Pelada','Seu jogo e suas contas'],'galera/jogos':['lilas','torneio','Campeonato','Jogos e resultados'],'galera/tabela':['lilas','tabela','Tabela','Classificação'],
-  'galera/apostas':['ciano','palpites','Palpites','Fichas virtuais, sem dinheiro'],'galera/ranking':['ouro','ranking','Ranking','Quem mais acerta'],
-  'mural':['rosa','divulgar','Mural','Campeonatos, jogadores e campeões']};
+  'org/contas':['ambar','caixa','Contas','Quem pagou e quem falta'],'org/eventos':['pessego','evento','Eventos','Despesas, caixinha e rateio'],'org/avisos':['turquesa','divulgar','Avisar','Mensagens para o WhatsApp'],
+  'dono/jogos':['verde','jogos','Jogos','Placar e partidas'],'dono/times':['azul','times','Times','Inscritos e escudos'],'dono/camp':['lima','torneio','Torneio','Formato e tabela'],
+  'dono/fin':['ambar','caixa','Caixa','Entradas e saídas'],'dono/div':['turquesa','divulgar','Divulgar','WhatsApp e mural'],
+  'galera/pelada':['verde','jogos','Pelada','Seu jogo e suas contas'],'galera/jogos':['lima','torneio','Campeonato','Jogos e resultados'],'galera/tabela':['lima','tabela','Tabela','Classificação'],
+  'galera/apostas':['gelo','palpites','Palpites','Fichas virtuais, sem dinheiro'],'galera/ranking':['ouro','ranking','Ranking','Quem mais acerta'],
+  'mural':['turquesa','divulgar','Mural','Campeonatos, jogadores e campeões']};
 function telaInfo(){const v=ui.view;if(v==='mural')return TELAS.mural;const k=v+'/'+(v==='dono'?ui.td:v==='org'?ui.to:ui.tg);return TELAS[k]||null}
 function bandHTML(){const t=telaInfo();if(!t)return'';return`<div class="sband"><span class="sbi">${ic(t[1])}</span><span class="sbx"><span class="sbt">${t[2]}</span><span class="sbs">${t[3]}</span></span></div>`}
 function aplicarArea(){const t=telaInfo();const a=AREAS[t?t[0]:'ouro'];document.body.style.setProperty('--acc',a[0]);document.body.style.setProperty('--acc2',a[1])}
@@ -2237,7 +2237,7 @@ function muComposer(){const u=ui.mu,t=u.novo;
 function viewMural(){const u=ui.mu=ui.mu||{tipo:'todos',filtro:LS.get('rfc_cidade','')};
   let h=`<div class="mu-top"><button class="btn sm" data-act="muVoltar">${ic('voltar')}Voltar</button></div><div class="h1">Mural</div><p class="lead">Campeonatos com inscrições abertas, peladas procurando jogador e os campeões da região.</p>`;
   if(u.novo)return h+muComposer();
-  h+=`<button class="btn rosa full" data-act="muNovo" data-k="escolher">+ Anunciar no mural</button>
+  h+=`<button class="btn turq full" data-act="muNovo" data-k="escolher">+ Anunciar no mural</button>
   <div class="addt" style="margin-top:14px"><input type="text" id="muCid" value="${esc(u.filtro||'')}" placeholder="Filtrar por cidade" enterkeyhint="search" autocomplete="off"><button class="btn" data-act="muFiltrar">Filtrar</button></div>
   <div class="mu-f">${[['todos','Tudo'],['campeonato','Inscrições abertas'],['jogador','Procura jogador'],['campeao','Campeões']].map(([k,n])=>`<button class="${u.tipo===k?'on':''}" data-act="muTipo" data-k="${k}">${n}</button>`).join('')}</div>`;
   if(!CLOUD.sb)return h+`<div class="empty">${IN_CLAUDE?'O mural funciona no app publicado em quadrafc.com.br.':'Sem conexão com o mural agora. Confira a internet e tente de novo.'}</div>`;
