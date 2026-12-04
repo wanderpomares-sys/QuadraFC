@@ -1,5 +1,5 @@
 /* QuadraFC — service worker: abre offline e atualiza sozinho */
-const CACHE = 'quadrafc-v15';
+const CACHE = 'quadrafc-v16';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

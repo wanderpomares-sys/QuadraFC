@@ -710,6 +710,26 @@ body.murmode .nav{display:none}
 .mutipo button:hover{border-color:rgba(210,176,106,.5)}.mutipo b{display:block;font-size:16.5px}.mutipo span.d{font-size:13.5px;color:var(--mut,#8B97AE)}
 .f.err input{border-color:#E06C6C!important;box-shadow:0 0 0 3px rgba(224,108,108,.2)}.ferr{color:#F09A9A;font-size:13px;font-weight:700;margin-top:4px}
 .mu-ok{border:1px dashed rgba(255,255,255,.18);border-radius:16px;padding:12px;margin:14px 0;font-size:13.5px;color:var(--mut,#8B97AE)}
+
+/* ===== identidade por área (tons pastéis) ===== */
+body{--acc:#D2B06A;--acc2:rgba(210,176,106,.14)}
+main{position:relative}
+body:not(.tvmode):not(.pickmode):not(.manmode)::before{content:'';position:fixed;inset:0 0 auto 0;height:460px;pointer-events:none;z-index:0;background:radial-gradient(90% 100% at 50% -20%,var(--acc2),transparent 70%);transition:background .4s}
+#app{position:relative;z-index:1}
+.sband{display:flex;align-items:center;gap:10px;margin:2px 0 12px}
+body:not(.tvmode):not(.manmode) .h1::after{content:'';display:block;width:56px;height:5px;border-radius:9px;margin-top:10px;background:var(--acc)}
+body:not(.tvmode) .panel{background-image:linear-gradient(180deg,color-mix(in srgb,var(--acc) 5%,transparent),transparent 60%)}
+.sband .sbi{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--acc);color:#141A26;box-shadow:0 6px 16px var(--acc2)}
+.sband .sbi svg{width:21px;height:21px}
+.sband .sbt{font-weight:800;font-size:13.5px;letter-spacing:.3px;color:var(--acc)}
+.sband .sbs{font-size:13px;color:var(--mut,#8B97AE)}
+.sband .sbx{display:flex;flex-direction:column;line-height:1.25}
+body:not(.tvmode) .h2::after{background:linear-gradient(90deg,var(--acc),transparent);opacity:.45}
+body:not(.tvmode) .nav button.on{background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 92%,#fff),var(--acc));color:#141A26;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 3px 0 color-mix(in srgb,var(--acc) 55%,#000),0 8px 18px var(--acc2)}
+body:not(.tvmode) .k.hero{background:radial-gradient(80% 120% at 100% 0%,var(--acc2),transparent 65%),linear-gradient(170deg,#1C2438,#111726);border-color:color-mix(in srgb,var(--acc) 35%,transparent)}
+body:not(.tvmode) .panel{border-top-color:color-mix(in srgb,var(--acc) 30%,rgba(255,255,255,.08))}
+body:not(.tvmode) .cnt{background:var(--acc);color:#141A26}
+body:not(.tvmode) .tog button.on{border-color:color-mix(in srgb,var(--acc) 70%,transparent);background:color-mix(in srgb,var(--acc) 16%,transparent);color:color-mix(in srgb,var(--acc) 70%,#fff)}
 .ou{display:flex;align-items:center;gap:10px;margin:14px 0 12px;color:var(--mut,#8B97AE);font-size:13.5px;font-weight:700}.ou::before,.ou::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.1)}
 .qd{margin-top:12px;border-radius:16px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);padding:12px}.qdh{display:flex;align-items:center;gap:10px;margin-bottom:6px}.qdh b{display:block;font-size:16.5px}.qdh span{font-size:13px;color:var(--mut,#8B97AE)}
 .ci.quadra{background:rgba(111,203,154,.14);color:#7FD8A8}
@@ -2000,6 +2020,20 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.view==='manual')
 
 /* ---------- render ---------- */
 let prevBoard={};
+
+const AREAS={verde:['#9EE0B0','rgba(158,224,176,.26)'],azul:['#A9C8F5','rgba(169,200,245,.26)'],ambar:['#F5D98B','rgba(245,217,139,.26)'],pessego:['#F7B79A','rgba(247,183,154,.26)'],
+  rosa:['#F4A9C9','rgba(244,169,201,.26)'],lilas:['#C3B1F5','rgba(195,177,245,.26)'],ciano:['#9EDDE8','rgba(158,221,232,.26)'],ouro:['#F1D894','rgba(241,216,148,.26)']};
+const TELAS={
+  'org/pelada':['verde','jogos','Pelada','Presença, times e jogo ao vivo'],'org/membros':['azul','times','Galera','Jogadores, pedidos e admins'],
+  'org/contas':['ambar','caixa','Contas','Quem pagou e quem falta'],'org/eventos':['pessego','evento','Eventos','Despesas, caixinha e rateio'],'org/avisos':['rosa','divulgar','Avisar','Mensagens para o WhatsApp'],
+  'dono/jogos':['verde','jogos','Jogos','Placar e partidas'],'dono/times':['azul','times','Times','Inscritos e escudos'],'dono/camp':['lilas','torneio','Torneio','Formato e tabela'],
+  'dono/fin':['ambar','caixa','Caixa','Entradas e saídas'],'dono/div':['rosa','divulgar','Divulgar','WhatsApp e mural'],
+  'galera/pelada':['verde','jogos','Pelada','Seu jogo e suas contas'],'galera/jogos':['lilas','torneio','Campeonato','Jogos e resultados'],'galera/tabela':['lilas','tabela','Tabela','Classificação'],
+  'galera/apostas':['ciano','palpites','Palpites','Fichas virtuais, sem dinheiro'],'galera/ranking':['ouro','ranking','Ranking','Quem mais acerta'],
+  'mural':['rosa','divulgar','Mural','Campeonatos, jogadores e campeões']};
+function telaInfo(){const v=ui.view;if(v==='mural')return TELAS.mural;const k=v+'/'+(v==='dono'?ui.td:v==='org'?ui.to:ui.tg);return TELAS[k]||null}
+function bandHTML(){const t=telaInfo();if(!t)return'';return`<div class="sband"><span class="sbi">${ic(t[1])}</span><span class="sbx"><span class="sbt">${t[2]}</span><span class="sbs">${t[3]}</span></span></div>`}
+function aplicarArea(){const t=telaInfo();const a=AREAS[t?t[0]:'ouro'];document.body.style.setProperty('--acc',a[0]);document.body.style.setProperty('--acc2',a[1])}
 function render(){if(!s)return;
   const v=ui.view;document.body.classList.toggle('tvmode',v==='tv');document.body.classList.toggle('pickmode',v==='inicio');document.body.classList.toggle('manmode',v==='manual');document.body.classList.toggle('murmode',v==='mural');
   const rb=$('#roleBtn');if(rb){const P={org:'Organizador',galera:'Galera',camp:'Campeonato',bar:'Bar ou quadra'};rb.innerHTML=ic('troca')+(P[ui.role]||'Perfil')+proChip()}
@@ -2015,7 +2049,8 @@ function render(){if(!s)return;
   $('#nav').innerHTML=v==='inicio'||v==='manual'||v==='mural'?'':v==='org'?navHTML(NAV_ORG,ui.to,'to'):v==='dono'&&isOwner?navHTML(NAV_DONO,ui.td,'td'):navHTML(NAV_GAL,ui.tg,'tg');
   const scr=v+(v==='dono'?ui.td:v==='org'?ui.to:ui.tg);const novo=scr!==ui.lastScr;ui.lastScr=scr;
   const foc=document.activeElement;const fid=foc&&foc.dataset&&foc.dataset.chg?foc.dataset.chg+(foc.dataset.id||foc.dataset.k||''):null;
-  app.innerHTML=`<div class="${novo?'scr':''}">${v==='manual'?viewManual():v==='mural'?viewMural():v==='inicio'?viewPick():v==='org'?viewOrg():v==='dono'?viewDono():viewGalera()}</div>`+guiaHTML()+paywallHTML();if(novo)AN.tela(telaAtual());setTimeout(adsCarregar,0);
+  aplicarArea();
+  app.innerHTML=`<div class="${novo?'scr':''}">${v!=='manual'&&v!=='inicio'?bandHTML():''}${v==='manual'?viewManual():v==='mural'?viewMural():v==='inicio'?viewPick():v==='org'?viewOrg():v==='dono'?viewDono():viewGalera()}</div>`+guiaHTML()+paywallHTML();if(novo)AN.tela(telaAtual());setTimeout(adsCarregar,0);
   if(!novo)app.querySelectorAll('.lg-row,.rkr,.fut,.tc,.pd,.pk').forEach(e=>e.style.animation='none');
   app.querySelectorAll('[data-g]').forEach(e=>{const k=e.dataset.g;if(prevBoard[k]!==undefined&&+e.textContent>prevBoard[k]){e.classList.add('bump')}prevBoard[k]=+e.textContent});
   const val=app.querySelector('.val[data-to]');if(val){const to=+val.dataset.to,from=ui.lastSaldo??to;ui.lastSaldo=to;if(from!==to){const t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/700);val.textContent=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}else val.textContent=to}
