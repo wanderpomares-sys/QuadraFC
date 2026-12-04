@@ -730,6 +730,26 @@ body:not(.tvmode) .k.hero{background:radial-gradient(80% 120% at 100% 0%,var(--a
 body:not(.tvmode) .panel{border-top-color:color-mix(in srgb,var(--acc) 30%,rgba(255,255,255,.08))}
 body:not(.tvmode) .cnt{background:var(--acc);color:#141A26}
 body:not(.tvmode) .tog button.on{border-color:color-mix(in srgb,var(--acc) 70%,transparent);background:color-mix(in srgb,var(--acc) 16%,transparent);color:color-mix(in srgb,var(--acc) 70%,#fff)}
+
+/* ===== cartões com cor ===== */
+.btn.rosa{background:linear-gradient(180deg,#F9C6DC,#EE9DC0);color:#3A1426;border-color:transparent;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 4px 0 #B86A8D,0 10px 22px rgba(238,157,192,.42)}
+.btn.rosa:active{transform:translateY(3px);box-shadow:0 1px 0 #B86A8D}
+.mute.murbtn{background:linear-gradient(180deg,rgba(249,198,220,.22),rgba(238,157,192,.22));border-color:rgba(244,169,201,.5);color:#F7BCD5}
+.kpi .k:not(.hero):nth-of-type(2){background:linear-gradient(160deg,rgba(244,169,201,.22),rgba(17,23,38,.95) 70%);border-color:rgba(244,169,201,.42)}
+.kpi .k:not(.hero):nth-of-type(3){background:linear-gradient(160deg,rgba(245,217,139,.22),rgba(17,23,38,.95) 70%);border-color:rgba(245,217,139,.42)}
+.kpi .k:not(.hero):nth-of-type(4){background:linear-gradient(160deg,rgba(158,224,176,.22),rgba(17,23,38,.95) 70%);border-color:rgba(158,224,176,.42)}
+.cb.c-quadra{background:linear-gradient(160deg,rgba(158,224,176,.22),rgba(17,23,38,.96) 60%);border-color:rgba(158,224,176,.42)}
+.cb.c-caixa{background:linear-gradient(160deg,rgba(158,221,232,.22),rgba(17,23,38,.96) 60%);border-color:rgba(158,221,232,.42)}
+.cb.c-churras{background:linear-gradient(160deg,rgba(247,183,154,.22),rgba(17,23,38,.96) 60%);border-color:rgba(247,183,154,.42)}
+.cb.c-outro{background:linear-gradient(160deg,rgba(195,177,245,.22),rgba(17,23,38,.96) 60%);border-color:rgba(195,177,245,.42)}
+.evc:has(.ci.churras){background:linear-gradient(160deg,rgba(247,183,154,.22),rgba(17,23,38,.96) 60%);border-color:rgba(247,183,154,.42)}
+.evc:has(.ci.uniforme){background:linear-gradient(160deg,rgba(169,200,245,.22),rgba(17,23,38,.96) 60%);border-color:rgba(169,200,245,.42)}
+.evc:has(.ci.camp){background:linear-gradient(160deg,rgba(195,177,245,.22),rgba(17,23,38,.96) 60%);border-color:rgba(195,177,245,.42)}
+.evc:has(.ci.festa){background:linear-gradient(160deg,rgba(244,169,201,.22),rgba(17,23,38,.96) 60%);border-color:rgba(244,169,201,.42)}
+.post.t-camp{background:linear-gradient(165deg,rgba(245,217,139,.22),rgba(17,23,38,.96) 55%)}
+.post.t-jog{background:linear-gradient(165deg,rgba(169,200,245,.22),rgba(17,23,38,.96) 55%)}
+.post.t-cam{background:linear-gradient(165deg,rgba(158,224,176,.22),rgba(17,23,38,.96) 55%)}
+.cxa{background:linear-gradient(150deg,rgba(158,221,232,.2),rgba(17,23,38,.95) 60%)!important;border-color:rgba(158,221,232,.35)!important}
 .ou{display:flex;align-items:center;gap:10px;margin:14px 0 12px;color:var(--mut,#8B97AE);font-size:13.5px;font-weight:700}.ou::before,.ou::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.1)}
 .qd{margin-top:12px;border-radius:16px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);padding:12px}.qdh{display:flex;align-items:center;gap:10px;margin-bottom:6px}.qdh b{display:block;font-size:16.5px}.qdh span{font-size:13px;color:var(--mut,#8B97AE)}
 .ci.quadra{background:rgba(111,203,154,.14);color:#7FD8A8}
@@ -959,7 +979,7 @@ figure.noimg img{visibility:hidden}
   <div class="logo"><svg class="mk" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1D894"/><stop offset="1" stop-color="#A47F3D"/></linearGradient></defs><path d="M20 2 36 8v12c0 9-7 15.5-16 18C11 35.5 4 29 4 20V8z" fill="url(#lg)"/><circle cx="20" cy="19" r="8" fill="#0A0E17"/><path d="M20 13l4 3-1.5 5h-5L16 16z" fill="#D2B06A"/></svg>Quadra<em>FC</em></div>
   <div class="hdr-r">
     <button class="mute" id="mute" data-act="mute" aria-label="Som"></button>
-    <button class="mute" data-act="mural" aria-label="Mural de campeonatos e jogadores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 8.5h6M7 12.5h10M9 21l3-4 3 4"/></svg></button>
+    <button class="mute murbtn" data-act="mural" aria-label="Mural de campeonatos e jogadores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 8.5h6M7 12.5h10M9 21l3-4 3 4"/></svg></button>
     <button class="mute" data-act="manual" aria-label="Manual de uso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6v.6M12 17h.01"/></svg></button>
     <a class="tvbtn" href="#tv" aria-label="Modo TV"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/></svg></a>
     <button class="role" id="roleBtn" data-act="trocaPerfil"></button>
@@ -1298,7 +1318,7 @@ function donoDiv(){const m=mensagem();return`<div class="h1">Divulgar</div><p cl
   <div class="panel"><textarea id="msg" readonly aria-label="Mensagem para os grupos">${esc(m)}</textarea>
   <div class="g2" style="margin-top:12px"><button class="btn go" data-act="copiar">${ic('copy')}Copiar</button><a class="btn" href="https://wa.me/?text=${encodeURIComponent(m)}" target="_blank" rel="noopener">${ic('wa')}WhatsApp</a></div></div>
   <div class="h2">Mural do QuadraFC</div><div class="panel"><p class="mut" style="margin-bottom:12px">Apareça para os boleiros da região: anuncie as inscrições ou publique o campeão quando acabar.</p>
-  <div class="g2"><button class="btn" data-act="mural" data-k="campeonato">${ic('torneio')}Anunciar inscrições</button><button class="btn ${campeao(s.camp)?'gold':''}" data-act="mural" data-k="campeao">${ic('ranking')}Publicar campeão</button></div></div>`}
+  <div class="g2"><button class="btn rosa" data-act="mural" data-k="campeonato">${ic('torneio')}Anunciar inscrições</button><button class="btn ${campeao(s.camp)?'gold':''}" data-act="mural" data-k="campeao">${ic('ranking')}Publicar campeão</button></div></div>`}
 
 /* ---------- GALERA ---------- */
 const NAV_GAL=[['pelada','Pelada','jogos'],['jogos','Campeonato','torneio'],['tabela','Tabela','tabela'],['apostas','Palpites','palpites'],['ranking','Ranking','ranking']];
@@ -1502,7 +1522,7 @@ function orgContas(){const o=O();let rec=0,falta=0,forn=0;o.cobr.forEach(c=>{con
     <div class="g2" style="margin-top:12px"><button class="btn" data-act="ncCancel">Cancelar</button><button class="btn go" data-act="ncSave">Criar rateio</button></div></div>`
     :`<button class="btn go full" style="margin-bottom:12px" data-act="ncNew">+ Novo rateio</button>`;
   h+=`<div class="grid">${o.cobr.map(c=>{const pp=c.part.length?c.total/c.part.length:0;const pg=c.pagos.filter(id=>c.part.includes(id)).length;const pct=c.part.length?Math.round(pg/c.part.length*100):0;
-    return`<div class="cb"><button class="cbh" data-act="cbOpen" data-id="${c.id}" aria-expanded="${!!c.aberta}"><span class="ci ${c.tipo}">${ic(c.tipo==='churras'?'churras':c.tipo==='caixa'?'caixa':c.tipo==='outro'?'evento':'times')}</span><span style="flex:1;min-width:0;text-align:left"><b>${esc(c.nome)}</b><span class="mut">${brl2(pp)} por pessoa, total ${brl(c.total)}${c.tipo==='caixa'?', vai para a caixinha':''}</span></span><span class="pc">${pg}/${c.part.length}</span></button>
+    return`<div class="cb c-${c.tipo}"><button class="cbh" data-act="cbOpen" data-id="${c.id}" aria-expanded="${!!c.aberta}"><span class="ci ${c.tipo}">${ic(c.tipo==='churras'?'churras':c.tipo==='caixa'?'caixa':c.tipo==='outro'?'evento':'times')}</span><span style="flex:1;min-width:0;text-align:left"><b>${esc(c.nome)}</b><span class="mut">${brl2(pp)} por pessoa, total ${brl(c.total)}${c.tipo==='caixa'?', vai para a caixinha':''}</span></span><span class="pc">${pg}/${c.part.length}</span></button>
     <div class="meter"><i style="width:${pct}%"></i></div>
     ${c.aberta?`<div class="tog" style="margin-top:10px">${c.part.map(id=>`<button class="${c.pagos.includes(id)?'on':''}" data-act="cbPago" data-id="${c.id}" data-m="${id}">${c.pagos.includes(id)?'✓ ':''}${esc(M(id).nome)}</button>`).join('')}</div>
       <p class="mut" style="margin:8px 0">Toque no nome de quem já pagou.</p>
@@ -1631,7 +1651,7 @@ function galPelada(){const o=O(),p=o.pel;let h=`<div class="h1">${esc(o.grupo.no
 const PERFIS=[['org','Organizo a pelada','Times, rateio da quadra, caixinha e eventos','times','#D2B06A'],['galera','Sou da galera','Jogos, times, palpites e quanto eu devo','palpites','#8FB4E3'],['camp','Organizo campeonato','Tabela, mata-mata, inscrições e premiação','torneio','#C9CED8'],['bar','Tenho bar ou quadra','Campeonato na TV do bar, palpites valendo prêmio e caixa','tv','#D98C6A']];
 function viewPick(){return`<div class="pick"><div class="pk-hero">${logoHTML('pklg')}<h1>Bora pro jogo!</h1><p>Como você vai usar o app?</p></div><div class="pk-acc">${contaHTML()}${instalarHTML()}${PRO.ativo()?'':`<button class="pkpro" data-act="pro" data-k="inicio"><span class="prochip">PRO</span>Use sem nenhuma propaganda</button>`}</div>
   <div class="pk-grid">${PERFIS.map(([k,t,d,i,c],n)=>`<button class="pk" data-act="perfil" data-k="${k}" style="--pc:${c};animation-delay:${n*80}ms"><span class="pi">${ic(i,2.2)}</span><span class="pt2"><b>${t}</b><span>${d}</span></span><span class="go">›</span></button>`).join('')}</div>
-  <button class="btn full" style="margin-top:16px" data-act="mural"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4a1 1 0 0 0 1 1h2l5 4V5L7 9H5a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>Mural: campeonatos, jogadores e campeões</button>
+  <button class="btn full rosa" style="margin-top:16px" data-act="mural"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4a1 1 0 0 0 1 1h2l5 4V5L7 9H5a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>Mural: campeonatos, jogadores e campeões</button>
   <p class="mut" style="text-align:center;margin-top:16px">Dá para trocar depois, no botão do topo.</p><button class="btn full" style="margin-top:14px" data-act="manual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6v.6M12 17h.01"/></svg>Como usar o app</button></div>`}
 
 /* ---------- ações do organizador ---------- */
@@ -2217,7 +2237,7 @@ function muComposer(){const u=ui.mu,t=u.novo;
 function viewMural(){const u=ui.mu=ui.mu||{tipo:'todos',filtro:LS.get('rfc_cidade','')};
   let h=`<div class="mu-top"><button class="btn sm" data-act="muVoltar">${ic('voltar')}Voltar</button></div><div class="h1">Mural</div><p class="lead">Campeonatos com inscrições abertas, peladas procurando jogador e os campeões da região.</p>`;
   if(u.novo)return h+muComposer();
-  h+=`<button class="btn gold full" data-act="muNovo" data-k="escolher">+ Anunciar no mural</button>
+  h+=`<button class="btn rosa full" data-act="muNovo" data-k="escolher">+ Anunciar no mural</button>
   <div class="addt" style="margin-top:14px"><input type="text" id="muCid" value="${esc(u.filtro||'')}" placeholder="Filtrar por cidade" enterkeyhint="search" autocomplete="off"><button class="btn" data-act="muFiltrar">Filtrar</button></div>
   <div class="mu-f">${[['todos','Tudo'],['campeonato','Inscrições abertas'],['jogador','Procura jogador'],['campeao','Campeões']].map(([k,n])=>`<button class="${u.tipo===k?'on':''}" data-act="muTipo" data-k="${k}">${n}</button>`).join('')}</div>`;
   if(!CLOUD.sb)return h+`<div class="empty">${IN_CLAUDE?'O mural funciona no app publicado em quadrafc.com.br.':'Sem conexão com o mural agora. Confira a internet e tente de novo.'}</div>`;
