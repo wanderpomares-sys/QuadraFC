@@ -1000,7 +1000,7 @@ figure.noimg img{visibility:hidden}
 
 /* ================= CONFIGURAÇÃO (preencher no domínio próprio) ================= */
 const CONFIG={
-  GA_ID:'',              // ID de medição do Google Analytics 4, ex.: 'G-ABC123XYZ'
+  GA_ID:'G-3Q12RE8KTL',              // ID de medição do Google Analytics 4, ex.: 'G-ABC123XYZ'
   SUPABASE_URL:'https://enimhzzqrsstwvtvquhv.supabase.co', // projeto Babá Pet App (tabelas qfc_)
   SUPABASE_ANON_KEY:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVuaW1oenpxcnNzdHd2dHZxdWh2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE5MDE2MTMsImV4cCI6MjEwNzQ3NzYxM30.JBp11L3SO6NkrhivbswRtGMOVRSFUoMemcMcSYirYNo', // chave pública (pode ficar no código)
   APP_URL:'https://quadrafc.com.br/', // endereço final do app
@@ -1784,7 +1784,7 @@ function tvPelada(k){const o=O(),p=o.pel;const ob=t=>({id:t.id,nome:t.nome.repla
 /* ================= GOOGLE ANALYTICS 4 ================= */
 const AN={on:false,
   init(){if(!CONFIG.GA_ID||IN_CLAUDE)return;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
-    gtag('js',new Date());gtag('config',CONFIG.GA_ID,{send_page_view:false});const sc=document.createElement('script');sc.async=true;sc.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(CONFIG.GA_ID);document.head.appendChild(sc);this.on=true;
+    gtag('js',new Date());gtag('config',CONFIG.GA_ID,{send_page_view:false,anonymize_ip:true,allow_google_signals:false,allow_ad_personalization_signals:false});const sc=document.createElement('script');sc.async=true;sc.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(CONFIG.GA_ID);document.head.appendChild(sc);this.on=true;
     this.perfil(LS.get('rfc_role',null));this.ev('abriu_app',{instalado:PWA.instalado()?'sim':'nao'});this.tela(telaAtual())},
   ev(n,p={}){try{if(this.on)gtag('event',n,p);if(CONFIG.DEBUG)console.log('[GA]',n,p)}catch(e){}},
   tela(t){this.ev('page_view',{page_title:t,page_location:location.origin+location.pathname+'#/'+t})},
