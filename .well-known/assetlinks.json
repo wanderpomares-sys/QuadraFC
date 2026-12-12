@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "br.com.quadrafc.app",
+    "sha256_cert_fingerprints": ["F9:F8:47:8E:0C:41:6A:8B:90:CB:EE:9C:73:EE:D1:ED:29:D7:A7:CE:A9:FD:2A:D2:7D:20:D9:8D:ED:EC:BD:B9"]
+  }
+}]
