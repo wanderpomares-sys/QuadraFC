@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#090D16">
 <title>QuadraFC — sua pelada no telão</title>
-<meta name="description" content="Sorteio de times, placar ao vivo na TV, quem ganha fica, rateio da quadra e do churrasco, campeonatos e palpites com fichas. Grátis, direto no celular.">
+<meta name="description" content="Sorteio de times, placar ao vivo na TV, quem ganha fica, rateio da quadra e do churrasco, campeonatos e TV do bar. Grátis, direto no celular.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="QuadraFC">
 <meta property="og:locale" content="pt_BR">
@@ -868,32 +868,6 @@ body:not(.tvmode) .tog button.on{border-color:color-mix(in srgb,var(--acc) 70%,t
 .gd li span{color:var(--mut);font-size:14px}
 
 /* monetização */
-.ad{margin:16px 0;border-radius:16px;padding:10px;background:rgba(255,255,255,.025);border:1px solid var(--ln)}
-.adh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font:600 11px/1 var(--b);color:var(--mut);letter-spacing:.3px}
-.adh button{font:700 12px/1 var(--b);color:var(--gold);padding:4px 2px}
-.adph{min-height:96px;border-radius:12px;border:1.5px dashed rgba(255,255,255,.14);display:grid;place-content:center;text-align:center;color:var(--mut);font:700 15px/1.3 var(--b)}
-.adph small{display:block;font-weight:500;font-size:12px}
-.prochip{display:inline-grid;place-items:center;padding:3px 7px;margin-left:6px;border-radius:7px;background:var(--goldg);color:#1E1608;font:800 11px/1 var(--b);letter-spacing:.5px;vertical-align:middle}
-.pkpro{display:flex;align-items:center;justify-content:center;gap:4px;font:700 14px/1 var(--b);color:var(--gold);padding:8px}
-.pkpro .prochip{margin:0 6px 0 0}
-.pw{max-width:460px}
-.pwh{text-align:center;margin:-6px 0 16px}
-.pwb{display:inline-block;padding:6px 14px;border-radius:10px;background:var(--goldg);color:#1E1608;font:800 18px/1 var(--d);letter-spacing:2px;box-shadow:0 3px 0 #6E5326}
-.pwh b{display:block;font:800 34px/1.05 var(--d);margin-top:12px}
-.pwh p{color:var(--mut);margin-top:6px}
-.pwl{list-style:none;display:grid;gap:12px;margin-bottom:18px}
-.pwl li{display:flex;gap:12px;align-items:flex-start}
-.pwl li>span{width:26px;height:26px;flex:none;border-radius:8px;display:grid;place-items:center;background:rgba(210,176,106,.16);color:var(--gold);font-weight:800}
-.pwl b{display:block;font:700 15px/1.2 var(--b)}
-.pwl small{color:var(--mut);font-size:13px}
-.pwp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.pwo{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 8px 14px;border-radius:16px;text-decoration:none;color:var(--tx);background:linear-gradient(180deg,#1E2638,#151B2A);border:1.5px solid var(--ln);box-shadow:0 4px 0 #0A0E17}
-.pwo small{font:600 13px/1 var(--b);color:var(--mut)}
-.pwo b{font:800 30px/1 var(--d)}
-.pwo span{font-size:12px;color:var(--mut)}
-.pwo.best{border-color:var(--gold);background:linear-gradient(180deg,#2C2617,#1A1810)}
-.pwo em{position:absolute;top:-10px;padding:3px 8px;border-radius:7px;background:var(--goldg);color:#1E1608;font:800 10.5px/1 var(--b)}
-.pwo:active{transform:translateY(3px);box-shadow:0 1px 0 #0A0E17}
 .up-c.pat{width:76px;height:76px;flex:none;border-radius:18px;display:grid;place-items:center;background:#0E1421;border:1.5px dashed rgba(255,255,255,.18);color:var(--mut);overflow:hidden}
 .up-c.pat img{width:100%;height:100%;object-fit:contain;padding:6px}
 .up-c.pat svg{width:28px;height:28px}
@@ -1005,12 +979,6 @@ const CONFIG={
   SUPABASE_ANON_KEY:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVuaW1oenpxcnNzdHd2dHZxdWh2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE5MDE2MTMsImV4cCI6MjEwNzQ3NzYxM30.JBp11L3SO6NkrhivbswRtGMOVRSFUoMemcMcSYirYNo', // chave pública (pode ficar no código)
   APP_URL:'https://quadrafc.com.br/', // endereço final do app
   DEBUG:false,           // true mostra os eventos do Analytics no console
-  // ---- Monetização ----
-  ADSENSE_CLIENT:'',     // AdSense, ex.: 'ca-pub-1234567890123456'
-  ADSENSE_SLOT:'',       // ID do bloco de anúncio responsivo, ex.: '1234567890'
-  CHECKOUT_MENSAL:'',    // link de pagamento do Pro mensal (Mercado Pago, Stripe...)
-  CHECKOUT_ANUAL:'',     // link de pagamento do Pro anual
-  PRECO:{mensal:'R$ 9,90',anual:'R$ 79,90'}
 };
 const IN_CLAUDE=!!window.claude||/claude|anthropic/.test(location.hostname);
 
@@ -1024,7 +992,6 @@ const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 const brl=v=>'R$ '+Math.round(v).toLocaleString('pt-BR');
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const CORES=['#e53935','#1e88e5','#43a047','#fdd835','#8e24aa','#fb8c00','#00acc1','#8d6e63','#ec407a','#7cb342','#5c6bc0','#ff7043','#26a69a','#e0e0e0','#37474f','#ffb300','#ab47bc','#29b6f6','#d4e157','#ef5350'];
-const FICHAS=200;
 let toastT;
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2400)}
 
@@ -1056,53 +1023,37 @@ function avancar(c){let mud=false;
   const ko=c.jogos.filter(j=>j.ko);
   if(ko.length){const ult=Math.max(...ko.map(j=>j.kr));const at=ko.filter(j=>j.kr===ult).sort((a,b)=>a.slot-b.slot);
     if(at.length>1&&at.every(j=>vencedor(j))){criarKO(c,at.map(vencedor),ult+1,true);mud=true}}
-  if(mud){demoApostar();avancar(c)}}
+  if(mud)avancar(c)}
 function campeao(c){const f=c.jogos.filter(j=>j.ko);if(!f.length)return c.formato==='pontos'&&c.jogos.length&&c.jogos.every(j=>j.st==='fim')?tabela(c,c.times.map(t=>t.id))[0].id:null;
   const ult=Math.max(...f.map(j=>j.kr));const at=f.filter(j=>j.kr===ult);return at.length===1?vencedor(at[0]):null}
 function numJogos(n,fmt){if(n<2)return 0;if(fmt==='pontos')return n*(n-1)/2;if(fmt==='mata')return n-1;
   const g=Math.max(1,Math.round(n/4));let t=0;for(let i=0;i<g;i++){const k=Math.floor(n/g)+(i<n%g?1:0);t+=k*(k-1)/2}return t+(2*g-1)}
 
 /* ---------- estado ---------- */
-let pedPend={ok:false,lista:[]},meusPed=[];let s, db=null, me={id:LS.get('rfc_uid',null)||uid(),nome:LS.get('rfc_nome','')}, isOwner=true, remoteBets=[], myBets=LS.get('rfc_mybets',[]);
+let pedPend={ok:false,lista:[]},meusPed=[];let s, db=null, me={id:LS.get('rfc_uid',null)||uid(),nome:LS.get('rfc_nome','')}, isOwner=true;
 LS.set('rfc_uid',me.id);
 const ui={view:'dono',td:'jogos',tg:'pelada',to:'pelada',sel:null,val:25,confirm:null,slide:0};
 const DEMO=['Zé do Chopp','Marquinhos','Tia Neide','Bigode','Juninho','Paulão'];
 
-function vazio(){s={arena:{nome:'Minha arena',pix:'',link:'',premio:'Balde de chopp 🍺'},
+function vazio(){s={arena:{nome:'Minha arena',pix:'',link:''},
     camp:{nome:'Meu campeonato',formato:'copa',times:[],jogos:[],grupos:[],gerado:false},
     fin:{inscricao:200,arbitragem:60,aluguel:0,trofeus:300,bolas:100,outros:0,premCamp:500,premVice:200,premArt:100},
-    demoBets:[],ver:Date.now(),
+    ver:Date.now(),
     org:{grupo:{nome:'Minha pelada',quando:'Toda semana',pix:''},membros:[],cobr:[],eventos:[],caixa:[],pel:{min:10,porTime:5,regra:'fica',pres:[],times:[],fila:[],jogo:null,hist:[]}}};return s}
 function seed(){
   const nomes=['Tigres do Ipê','Galácticos','Real Matismo','Inter de Limão','Barsemlona','Pinguça FC','Atlético Brasa','Sem Fôlego EC'];
-  s={arena:{nome:'Arena da Resenha',pix:'arena@pix.com.br',link:'',premio:'Balde de chopp 🍺'},
+  s={arena:{nome:'Arena da Resenha',pix:'arena@pix.com.br',link:''},
     camp:{nome:'Copa da Resenha',formato:'copa',times:nomes.map((n,i)=>({id:uid(),nome:n,cor:CORES[i],pago:i<6})),jogos:[],grupos:[],gerado:false},
     fin:{inscricao:350,arbitragem:60,aluguel:0,trofeus:350,bolas:120,outros:0,premCamp:800,premVice:300,premArt:100},
-    demoBets:[],ver:Date.now()};
-  gerar(s);demoApostar();
+    ver:Date.now()};
+  gerar(s);
   s.camp.jogos.slice(0,4).forEach(j=>{j.ga=rnd(0,3);j.gb=rnd(0,3);j.st='fim'});
   const v=s.camp.jogos[4];if(v){v.st='live';v.ga=1;v.gb=0}
   return s}
-function demoApostar(){if(!s)return;s.camp.jogos.filter(j=>j.st==='ag'&&j.a&&j.b&&!s.demoBets.some(b=>b.jogo===j.id)).forEach(j=>{
-  DEMO.forEach((n,i)=>{const sd=Math.floor(ranking().find(p=>p.id==='demo'+i)?.saldo??FICHAS);if(sd>=5&&Math.random()<.65){const op=['a','x','b'][rnd(0,2)];const v=Math.min(sd,[10,20,25,30,50][rnd(0,4)]);
-    s.demoBets.push({id:uid(),uid:'demo'+i,nome:n,jogo:j.id,op,v,odd:+oddsDe(j)[op].toFixed(2),t:Date.now()})}})})}
-
-/* ---------- apostas ---------- */
-function todasApostas(){const m=new Map();(s?.demoBets||[]).forEach(b=>m.set(b.id,b));remoteBets.forEach(b=>m.set(b.id,b));myBets.forEach(b=>m.set(b.id,b));const ids=new Set((s?.camp?.jogos||[]).map(j=>j.id));return[...m.values()].filter(b=>ids.has(b.jogo))}
-function oddsDe(j){const all=todasApostas().filter(b=>b.jogo===j.id);const p={a:30,x:20,b:30};all.forEach(b=>p[b.op]+=b.v);const tot=p.a+p.x+p.b;
-  const o={};for(const k in p)o[k]=Math.max(1.15,Math.min(9,tot*.92/p[k]));return o}
-function resultado(b){const j=s.camp.jogos.find(x=>x.id===b.jogo);if(!j||j.st!=='fim')return null;const r=j.ga>j.gb?'a':j.gb>j.ga?'b':'x';return r===b.op}
-function ranking(){const m={};const add=(id,n)=>m[id]||(m[id]={id,nome:n,saldo:FICHAS,ac:0,tot:0});
-  todasApostas().forEach(b=>{const p=add(b.uid,b.nome);p.saldo-=b.v;const r=resultado(b);if(r===true){p.saldo+=b.v*b.odd;p.ac++}if(r!==null)p.tot++});
-  add(me.id,me.nome||'Você');return Object.values(m).sort((a,b)=>b.saldo-a.saldo)}
-function meuSaldo(){return ranking().find(p=>p.id===me.id)?.saldo??FICHAS}
-
 /* ---------- persistência / sync ---------- */
 let saveT;
 function commit(){s.ver=Date.now();LS.set('rfc_state',s);render();CLOUD.salvar();
   if(db&&isOwner){clearTimeout(saveT);saveT=setTimeout(()=>{db.doc('arena/main').set({s:JSON.stringify(s)}).catch(()=>toast('Não salvou na nuvem — ficou neste aparelho'))},500)}}
-function salvarApostas(){LS.set('rfc_mybets',myBets);CLOUD.salvarPalpites();
-  if(db)db.doc('bets/'+me.id).set({nome:me.nome||'Você',b:JSON.stringify(myBets)}).catch(()=>toast('Palpite salvo só neste aparelho'))}
 const dataOf=sn=>{if(!sn)return null;if(typeof sn.data==='function')return sn.data();if(sn.exists===false)return null;return sn.data??sn};
 const docsOf=sn=>{if(!sn)return[];if(Array.isArray(sn))return sn;if(Array.isArray(sn.docs))return sn.docs.map(d=>typeof d.data==='function'?d.data():(d.data??d));return[]};
 
@@ -1119,8 +1070,6 @@ async function conectar(){
       if(d&&d.s){try{const ns=JSON.parse(d.s);if(!s||ns.ver>=s.ver){s=ns;LS.set('rfc_state',s);render()}}catch(e){}}
       else if(first&&isOwner){db.doc('arena/main').set({s:JSON.stringify(s)}).catch(()=>{})}
       first=false},()=>{});
-    db.collection('bets').onSnapshot(sn=>{const out=[];docsOf(sn).forEach(d=>{try{JSON.parse(d.b||'[]').forEach(b=>out.push(b))}catch(e){}});
-      remoteBets=out.filter(b=>b.uid!==me.id);render()},()=>{});
     render();
   }catch(e){}
 }
@@ -1249,7 +1198,7 @@ function classificacaoHTML(c){
   if(!c.gerado)return'<div class="empty">A classificação aparece aqui assim que o dono montar o campeonato.</div>';
   let h=champHero(c);
   const ord=c.times.map(t=>t.id).sort((a,b)=>stats(b).ovr-stats(a).ovr);
-  h+=`<div class="h2">Cartas dos times</div><div class="deck">${ord.map((id,i)=>futCard(id,i+1,i)).join('')}</div>`+adHTML('Tabela');
+  h+=`<div class="h2">Cartas dos times</div><div class="deck">${ord.map((id,i)=>futCard(id,i+1,i)).join('')}</div>`;
   if(c.formato==='pontos')h+=`<div class="h2">Classificação</div>`+ligaRows(c,c.times.map(t=>t.id));
   if(c.formato==='copa')h+=`<div class="grid">${c.grupos.map(g=>`<div><div class="h2">${esc(g.nome)}</div>${ligaRows(c,g.ids,2)}</div>`).join('')}</div>`+(c.grupos.length?`<p class="note"><i></i>Os 2 primeiros de cada grupo vão para o mata-mata</p>`:'');
   if(c.jogos.some(j=>j.ko))h+=`<div class="h2">Mata-mata</div>${chaveHTML(c)}`;
@@ -1285,12 +1234,11 @@ function donoCamp(){const c=s.camp,a=s.arena;const n=c.times.length;
   <label class="f"><span>Nome do campeonato</span><input type="text" value="${esc(c.nome)}" data-chg="cNome" maxlength="40"></label>
   ${fm.map(([k,t,d,i])=>`<button class="fmt ${c.formato===k?'on':''}" data-act="fmt" data-k="${k}" aria-pressed="${c.formato===k}"><span class="ic">${ic(i)}</span><span><b>${t}</b><span class="mut">${d} ${numJogos(n,k)} jogos com ${n} times.</span></span></button>`).join('')}
   <button class="btn go full" style="margin-top:4px" data-act="gerar">${ui.confirm==='gerar'?'Toque de novo para apagar os resultados':c.gerado?'Gerar tabela de novo':'Gerar tabela'}</button>
-  <button class="btn stop full" style="margin-top:10px" data-act="exCamp">${ui.confirm==='exCamp'?'Toque de novo: apaga times, jogos e palpites':'Excluir este campeonato'}</button>
+  <button class="btn stop full" style="margin-top:10px" data-act="exCamp">${ui.confirm==='exCamp'?'Toque de novo: apaga times e jogos':'Excluir este campeonato'}</button>
   ${c.gerado?`<button class="btn full" style="margin-top:10px" data-act="sim">${ic('zap')}Simular próximos jogos</button><p class="mut" style="margin-top:8px">A simulação lança placares aleatórios, só para ver o app funcionando.</p>`:''}</div>
   <div><div class="h2" style="margin-top:0">Arena</div><div class="panel"><label class="f"><span>Quadra, arena ou bar</span><input type="text" value="${esc(a.nome)}" data-chg="aNome" maxlength="40"></label>
   <div class="g2" style="grid-template-columns:1fr 110px"><label class="f"><span>Cidade</span><input type="text" value="${esc(a.cidade||'')}" data-chg="aCidade" maxlength="40"></label><label class="f"><span>Estado</span>${ufSel('data-chg="aUF"',a.uf||'')}</label></div>
   <label class="f"><span>Chave Pix das inscrições</span><input type="text" value="${esc(a.pix)}" data-chg="aPix" maxlength="60"></label>
-  <label class="f"><span>Prêmio do 1º nos palpites</span><input type="text" value="${esc(a.premio)}" data-chg="aPremio" maxlength="40"></label>
   <label class="f" style="margin-bottom:0"><span>Link do app para divulgar</span><input type="text" value="${esc(a.link)}" data-chg="aLink" placeholder="https://"></label></div>
   ${patroHTML()}${zonaReset()}</div></div>`}
 function finCalc(n){const f=s.fin,c=s.camp;const jg=numJogos(n,c.formato);const custos=jg*(+f.arbitragem+ +f.aluguel)+ +f.trofeus+ +f.bolas+ +f.outros;const prem=+f.premCamp+ +f.premVice+ +f.premArt;
@@ -1318,83 +1266,44 @@ function mensagem(){const c=s.camp;const fim=c.jogos.filter(j=>j.st==='fim'&&!j.
   if(c.formato==='pontos'&&c.gerado)m+=`\n📊 *Classificação*\n`+tabela(c,c.times.map(t=>t.id)).slice(0,4).map((r,i)=>`${i+1}º ${T(r.id).nome}, ${r.P} pts`).join('\n')+'\n';
   if(c.formato==='copa'&&c.gerado&&!c.jogos.some(j=>j.ko))m+=c.grupos.map(g=>`\n📊 *${g.nome}*\n`+tabela(c,g.ids).slice(0,2).map((r,i)=>`${i+1}º ${T(r.id).nome}, ${r.P} pts`).join('\n')).join('')+'\n';
   if(prox.length)m+=`\n📅 *Próximos jogos*\n`+prox.map(j=>`${T(j.a).nome} x ${T(j.b).nome}${j.st==='live'?' 🔴 AO VIVO':''}`).join('\n')+'\n';
-  const rk=ranking().filter(p=>p.tot>0).slice(0,3);if(rk.length)m+=`\n🎯 *Ranking de palpites*\n`+rk.map((p,i)=>`${['🥇','🥈','🥉'][i]} ${p.nome}, ${Math.round(p.saldo)} fichas`).join('\n')+'\n';
-  m+=`\n🍺 Quem liderar os palpites ganha: ${s.arena.premio}\n👉 Dê seu palpite: ${linkApp()}\n\nDepois do jogo tem resenha no bar! 🔥`;return m}
-function donoDiv(){const m=mensagem();return`<div class="h1">Divulgar</div><p class="lead">A mensagem se atualiza sozinha com resultados, tabela, próximos jogos e ranking.</p>
+  m+=`\n👉 Acompanhe: ${linkApp()}\n\nDepois do jogo tem resenha no bar! 🔥`;return m}
+function donoDiv(){const m=mensagem();return`<div class="h1">Divulgar</div><p class="lead">A mensagem se atualiza sozinha com resultados, tabela e próximos jogos.</p>
   <div class="panel"><textarea id="msg" readonly aria-label="Mensagem para os grupos">${esc(m)}</textarea>
   <div class="g2" style="margin-top:12px"><button class="btn go" data-act="copiar">${ic('copy')}Copiar</button><a class="btn" href="https://wa.me/?text=${encodeURIComponent(m)}" target="_blank" rel="noopener">${ic('wa')}WhatsApp</a></div></div>
   <div class="h2">Mural do QuadraFC</div><div class="panel"><p class="mut" style="margin-bottom:12px">Apareça para os boleiros da região: anuncie as inscrições ou publique o campeão quando acabar.</p>
   <div class="g2"><button class="btn turq" data-act="mural" data-k="campeonato">${ic('torneio')}Anunciar inscrições</button><button class="btn ${campeao(s.camp)?'gold':''}" data-act="mural" data-k="campeao">${ic('ranking')}Publicar campeão</button></div></div>`}
 
 /* ---------- GALERA ---------- */
-const NAV_GAL=[['pelada','Pelada','jogos'],['jogos','Campeonato','torneio'],['tabela','Tabela','tabela'],['apostas','Palpites','palpites'],['ranking','Ranking','ranking']];
-function viewGalera(){return({pelada:galPelada,jogos:galJogos,tabela:()=>`<div class="h1">Tabela</div><p class="lead">${esc(s.camp.nome)}</p>`+classificacaoHTML(s.camp),apostas:galApostas,ranking:galRanking}[ui.tg])()}
+const NAV_GAL=[['pelada','Pelada','jogos'],['jogos','Campeonato','torneio'],['tabela','Tabela','tabela']];
+function viewGalera(){return({pelada:galPelada,jogos:galJogos,tabela:()=>`<div class="h1">Tabela</div><p class="lead">${esc(s.camp.nome)}</p>`+classificacaoHTML(s.camp)}[ui.tg])()}
 function galJogos(){const c=s.camp;const js=c.jogos.filter(j=>!j.bye);
   let h=`<div class="h1">${esc(c.nome)}</div><p class="lead">${esc(s.arena.nome)}</p>`;if(!js.length)return h+'<div class="empty">Os jogos aparecem aqui quando a tabela for montada.</div>';
   h+=champHero(c);const live=js.filter(j=>j.st==='live'),ag=js.filter(j=>j.st==='ag').sort((a,b)=>a.ord-b.ord),fim=js.filter(j=>j.st==='fim').reverse();
   if(live.length)h+=`<div class="h2">Rolando agora</div><div class="grid">${live.map(j=>matchCard(j)).join('')}</div>`;
-  h+=adHTML('Jogos do campeonato');
   if(ag.length)h+=`<div class="h2">Próximos jogos</div><div class="grid">${ag.map(j=>matchCard(j)).join('')}</div>`;
   if(fim.length)h+=`<div class="h2">Resultados</div><div class="grid">${fim.map(j=>matchCard(j)).join('')}</div>`;return h}
-const NIVEIS=[[0,'Novato'],[100,'Boleiro'],[300,'Craque'],[700,'Fenômeno'],[1500,'Lenda']];
-function perfil(){const p=ranking().find(x=>x.id===me.id)||{saldo:FICHAS,ac:0,tot:0};const xp=p.ac*100+myBets.length*15;let n=0;NIVEIS.forEach((l,i)=>{if(xp>=l[0])n=i});
-  const prox=NIVEIS[n+1];const pct=prox?Math.round((xp-NIVEIS[n][0])/(prox[0]-NIVEIS[n][0])*100):100;
-  const hits=myBets.filter(b=>resultado(b)===true);
-  const ach=[['Estreia',myBets.length>0],['Na mosca',hits.length>0],['Zebra',hits.some(b=>b.odd>=3)],['Trinca',hits.length>=3],['Tubarão',p.saldo>=300]];
-  return{p,xp,nivel:NIVEIS[n][1],prox,pct,ach}}
-function galApostas(){
-  if(!me.nome)return`<div class="h1">Palpites</div><p class="lead">Aposte fichas nos jogos e suba no ranking.</p><div class="wallet"><div class="row"><span class="coin">F</span><div><small>Você ganha</small><div class="val">${FICHAS} fichas</div></div></div></div>
-  <div class="panel"><p class="mut" style="margin-bottom:14px">As fichas não valem dinheiro. Quem terminar em 1º no ranking ganha <b style="color:var(--gold)">${esc(s.arena.premio)}</b> do bar.</p>
-  <label class="f"><span>Como a galera te chama?</span><input type="text" id="apelido" placeholder="Seu apelido" maxlength="20"></label><button class="btn go full" data-act="entrar">Entrar no jogo</button></div>`;
-  const pf=perfil();const saldo=pf.p.saldo;const abertos=s.camp.jogos.filter(j=>j.st==='ag'&&j.a&&j.b).sort((a,b)=>a.ord-b.ord);
-  let h=`<div class="h1">Palpites</div><div class="cols"><div><div class="wallet"><div class="row"><span class="coin">F</span><div style="flex:1"><small>Suas fichas</small><div class="val" data-to="${Math.floor(saldo)}">${Math.floor(ui.lastSaldo??saldo)}</div></div><div style="text-align:right"><small>Prêmio do 1º</small><div style="font:800 17px/1.1 var(--d);text-transform:uppercase">${esc(s.arena.premio)}</div></div></div>
-  <div class="lvl"><div class="row"><span>${esc(me.nome)}, nível ${esc(pf.nivel)}</span><span style="color:var(--gold)">${pf.prox?pf.xp+' / '+pf.prox[0]+' XP':'Máximo'}</span></div><div class="meter"><i style="width:${pf.pct}%"></i></div></div>
-  <div class="ach">${pf.ach.map(([n,on])=>`<span class="${on?'on':''}">${on?'★':'☆'} ${n}</span>`).join('')}</div></div>`;
-  h+=`<div class="h2">Jogos abertos</div>`;
-  if(!abertos.length)h+=`<div class="empty">Nenhum jogo aberto agora. Os palpites fecham quando o jogo começa.</div>`;
-  abertos.forEach(j=>{const o=oddsDe(j);const sel=ui.sel&&ui.sel.jogo===j.id?ui.sel.op:null;const A=T(j.a),B=T(j.b);
-    const ob=(op,l)=>`<button class="odd ${sel===op?'on':''}" data-act="sel" data-id="${j.id}" data-op="${op}" aria-pressed="${sel===op}"><small>${esc(l)}</small><b>${o[op].toFixed(2)}</b></button>`;
-    h+=`<div class="match"><div class="match-in" style="--ca:${esc(A.cor)};--cb:${esc(B.cor)}"><div class="mh"><span class="fase">${esc(faseTxt(j))}</span>${chip(j)}</div><div class="vs">${side(j,'a')}<div class="board"><span class="x">VS</span></div>${side(j,'b')}</div>
-    <div class="odds">${ob('a',A.nome)}${ob('x','Empate')}${ob('b',B.nome)}</div>`;
-    if(sel){const v=Math.min(ui.val,Math.floor(saldo));h+=`<div class="chips">${[10,25,50,100].map(x=>`<button data-act="val" data-v="${x}" class="${ui.val===x?'on':''}">${x}</button>`).join('')}<button data-act="val" data-v="${Math.floor(saldo)}" class="${ui.val===Math.floor(saldo)?'on':''}">Tudo</button></div>
-      <button class="btn gold full" data-act="apostar" ${v<1?'disabled':''}>Apostar ${v} e ganhar ${Math.floor(v*o[sel])}</button>`}
-    h+=`</div></div>`});
-  h+=`</div><div>`;
-  const mine=myBets.slice().reverse();
-  h+=`<div class="h2" style="margin-top:0">Seus palpites</div>`+(mine.length?`<div class="panel">`+mine.map(b=>{const j=s.camp.jogos.find(x=>x.id===b.jogo);if(!j)return'';const r=resultado(b);
-    const nome=b.op==='x'?'Empate':T(b.op==='a'?j.a:j.b).nome;
-    return`<div class="bet">${b.op==='x'?'<span class="eq">=</span>':crest(b.op==='a'?j.a:j.b)}<div class="x"><b>${esc(nome)}</b><div class="mut">${esc(T(j.a).nome)} x ${esc(T(j.b).nome)}<br>${b.v} fichas a ${b.odd.toFixed(2)}</div></div>${r===null?(j.st==='ag'?`<button class="btn sm" data-act="betX" data-id="${b.id}">${ui.confirm==='bx'+b.id?'Confirmar':'Cancelar'}</button>`:`<span class="chip live">Rolando</span>`):`<span class="res ${r?'up':'dn'}">${r?'+'+Math.floor(b.v*b.odd):'−'+b.v}</span>`}</div>`}).join('')+`</div>`:'<div class="empty" style="padding:20px">Escolha um resultado num jogo aberto para fazer seu primeiro palpite.</div>');
-  return h+`</div></div>`}
-function galRanking(){const rk=ranking();const top=rk.slice(0,3);const av=p=>`<span class="av">${esc(String(p.nome||'?')[0].toUpperCase())}</span>`;
-  const pod=[top[1],top[0],top[2]].map((p,i)=>p?`<div class="pd p${[2,1,3][i]}" style="animation-delay:${[1,0,2][i]*120}ms">${av(p)}<div class="nm">${esc(p.nome)}</div><div class="pts">${Math.floor(p.saldo)}</div><div class="base">${[2,1,3][i]}</div></div>`:'<div></div>').join('');
-  return`<div class="h1">Ranking</div><p class="lead">Quem terminar em 1º ganha ${esc(s.arena.premio)}</p><div class="podium">${pod}</div>`+
-  rk.map((p,i)=>`<div class="rkr ${p.id===me.id?'me':''}" style="animation-delay:${i*40}ms"><span class="rk">${i+1}</span>${av(p)}<div class="x"><b>${esc(p.nome)}${p.id===me.id?' (você)':''}</b><span class="mut">${p.ac} de ${p.tot} acertos</span></div><span class="v">${Math.floor(p.saldo)}</span></div>`).join('')+adHTML('Ranking')}
-
 /* ---------- TV ---------- */
 let tvTimer,lastGoals={},golT;
 function slidesTV(){const b=slidesBase();const ex=tvExtrasLista();return ex.length?[...b,...ex]:b}
 function slidesBase(){const c=s.camp;const pel=O().pel;if(ui.role==='org'||(ui.role==='galera'&&pel.times.length)){const sl=['pelada'];if(pel.fila.length)sl.push('fila');if(pel.hist.length)sl.push('placar');return sl.length>1?sl.flatMap(x=>x==='pelada'?['pelada']:[x,'pelada']).slice(0,-1):sl}const sl=['jogo'];if(c.gerado){if(c.formato==='pontos')sl.push('tabela');if(c.formato==='copa'&&c.grupos.length&&!c.jogos.some(j=>j.ko))sl.push('grupos');if(c.jogos.some(j=>j.ko))sl.push('chave')}
-  sl.push('ranking','premio');if(c.jogos.some(j=>j.st==='live'))return sl.flatMap(x=>x==='jogo'?['jogo']:[x,'jogo']).slice(0,-1);return sl}
+  sl.push('premio');if(c.jogos.some(j=>j.st==='live'))return sl.flatMap(x=>x==='jogo'?['jogo']:[x,'jogo']).slice(0,-1);return sl}
 function viewTV(){const c=s.camp;const sl=slidesTV();if(ui.slide>=sl.length)ui.slide=0;const k=sl[ui.slide];let b='';
   if(k==='jogo'){const live=c.jogos.find(j=>j.st==='live'),prox=c.jogos.filter(j=>j.st==='ag'&&j.a&&j.b).sort((a,b)=>a.ord-b.ord)[0],ult=c.jogos.filter(j=>j.st==='fim'&&!j.bye).slice(-1)[0];const cp=campeao(c);
     if(cp&&!live&&!prox)b=champHero(c);
-    else{const j=live||prox||ult;if(!j)b=`<div class="tvt"><b>${esc(c.nome)}</b></div>`;else{const o=j.st==='ag'?oddsDe(j):null;
+    else{const j=live||prox||ult;if(!j)b=`<div class="tvt"><b>${esc(c.nome)}</b></div>`;else{
       b=`<div class="tvt ${j.st==='live'?'live':''}"><b>${j.st==='live'?'Ao vivo':j.st==='ag'?'Próximo jogo':'Último resultado'}</b><small>${esc(faseTxt(j))}</small></div>
       <div class="tvsc"><div class="tvteam l">${crest(j.a)}<div class="n">${esc(T(j.a).nome)}</div></div>
       ${j.st==='ag'?'<div class="tvvs">VS</div>':`<div class="tvboard ${j.st==='live'?'live':''}"><b>${j.ga}</b><i>:</i><b>${j.gb}</b></div>`}
       <div class="tvteam r">${crest(j.b)}<div class="n">${esc(T(j.b).nome)}</div></div></div>
-      ${o?`<div class="tvodds"><div><small>${esc(T(j.a).nome)}</small><b>${o.a.toFixed(2)}</b></div><div><small>Empate</small><b>${o.x.toFixed(2)}</b></div><div><small>${esc(T(j.b).nome)}</small><b>${o.b.toFixed(2)}</b></div></div>`:''}`}}}
+      `}}}
   if(k==='pelada'||k==='fila'||k==='placar')b=tvPelada(k);
   if(k==='patro'||k==='promo')b=tvExtra(k);
   if(k==='tabela')b=`<div class="tvt"><b>Classificação</b></div><div style="max-width:80vw;margin:0 auto">${ligaRows(c,c.times.map(t=>t.id),0,8)}</div>`;
   if(k==='grupos')b=`<div class="tvt"><b>Fase de grupos</b></div><div class="tvgrid">${c.grupos.map(g=>`<div class="tvg"><h4>${esc(g.nome)}</h4>${ligaRows(c,g.ids,2)}</div>`).join('')}</div>`;
   if(k==='chave')b=`<div class="tvt"><b>Mata-mata</b></div>${chaveHTML(c)}`;
-  if(k==='ranking'){const rk=ranking().filter(p=>p.tot>0||p.saldo!==FICHAS);const t3=rk.slice(0,3);const av=p=>`<span class="av">${esc(String(p.nome||'?')[0].toUpperCase())}</span>`;
-    b=`<div class="tvt"><b>Ranking de palpites</b><small>1º lugar ganha ${esc(s.arena.premio)}</small></div>`+(t3.length?`<div class="podium">${[t3[1],t3[0],t3[2]].map((p,i)=>p?`<div class="pd p${[2,1,3][i]}" style="animation-delay:${[1,0,2][i]*150}ms">${av(p)}<div class="nm">${esc(p.nome)}</div><div class="pts">${Math.floor(p.saldo)}</div><div class="base">${[2,1,3][i]}</div></div>`:'<div></div>').join('')}</div>
-    <div class="rkline">${rk.slice(3,7).map((p,i)=>`<span>${i+4}º <b>${esc(p.nome)}</b> ${Math.floor(p.saldo)}</span>`).join('')}</div>`:'<div class="empty" style="font-size:3.4vh">Ninguém palpitou ainda. Aponte a câmera para o QR code e seja o primeiro.</div>')}
   if(k==='premio'){const f=s.fin;b=`<div class="tvprem"><div><div class="tvt" style="text-align:left"><b style="padding-left:0">Premiação</b></div>
-    <div class="it" style="animation-delay:.05s"><span>Campeão</span><b>${brl(f.premCamp)}</b></div><div class="it" style="animation-delay:.15s"><span>Vice</span><b>${brl(f.premVice)}</b></div><div class="it" style="animation-delay:.25s"><span>Artilheiro</span><b>${brl(f.premArt)}</b></div><div class="it" style="animation-delay:.35s"><span>1º nos palpites</span><b style="font-size:4.4vh">${esc(s.arena.premio)}</b></div></div>
-    <div style="text-align:center"><div class="qr" id="qr"></div><div class="qrt">Aponte a câmera<br><em>e dê seu palpite</em></div></div></div>`}
+    <div class="it" style="animation-delay:.05s"><span>Campeão</span><b>${brl(f.premCamp)}</b></div><div class="it" style="animation-delay:.15s"><span>Vice</span><b>${brl(f.premVice)}</b></div><div class="it" style="animation-delay:.25s"><span>Artilheiro</span><b>${brl(f.premArt)}</b></div></div>
+    <div style="text-align:center"><div class="qr" id="qr"></div><div class="qrt">Aponte a câmera<br><em>e acompanhe o jogo</em></div></div></div>`}
   const fim=c.jogos.filter(j=>j.st==='fim'&&!j.bye).slice(-6).reverse();
   const pm=['pelada','fila','placar'].includes(k);const ph=O().pel.hist.slice(-6).reverse();
   const tick=pm?(ph.length?ph.map(h=>`${esc(PT(h.a).nome)} <b>${h.ga} : ${h.gb}</b> ${esc(PT(h.b).nome)}`).join('&emsp;&emsp;&emsp;'):esc(O().grupo.nome)):fim.length?fim.map(j=>`${esc(T(j.a).nome)} <b>${j.ga} : ${j.gb}</b> ${esc(T(j.b).nome)}`).join('&emsp;&emsp;&emsp;'):esc(s.arena.nome);
@@ -1486,7 +1395,7 @@ function orgPelada(){const o=O(),p=o.pel;let h=`<div class="h1">${esc(o.grupo.no
   <button class="fmt ${p.regra==='rodizio'?'on':''}" data-act="pset" data-k="regra" data-v="rodizio"><span class="ic">${ic('jogos')}</span><span><b>Rodízio por tempo</b><span class="mut">Acabou o tempo, saem os dois e entram os próximos.</span></span></button>
   <p class="mut">${pres.length} presentes dão ${Math.max(2,Math.round(pres.length/p.porTime))} times de cerca de ${p.porTime}.</p></div>
   <button class="btn go full" data-act="sortear">${ic('zap')}Sortear times</button></div></div>`;return h}
-function zonaReset(){return`<div class="h2">Começar de novo</div><div class="panel"><p class="mut" style="margin-bottom:12px">Apaga times, jogadores, jogos, rateios, eventos, caixinha e palpites. Use para tirar os dados de exemplo ou recomeçar a temporada.</p>
+function zonaReset(){return`<div class="h2">Começar de novo</div><div class="panel"><p class="mut" style="margin-bottom:12px">Apaga times, jogadores, jogos, rateios, eventos e caixinha. Use para tirar os dados de exemplo ou recomeçar a temporada.</p>
   <button class="btn stop full" data-act="zerar">${ui.confirm==='zerar'?'Toque de novo para apagar TUDO':'Apagar tudo e começar do zero'}</button>
   <button class="btn sm full" style="margin-top:8px" data-act="reset">${ui.confirm==='reset'?'Toque de novo: troca tudo pelo exemplo':'Carregar dados de exemplo'}</button></div>`}
 function pedidosHTML(){const l=pedPend.lista;if(!l.length)return'';
@@ -1582,7 +1491,7 @@ function orgEventos(){const o=O();const e=ui.ev&&o.eventos.find(x=>x.id===ui.ev)
     const st=c?(pg>=c.part.length?['ok','Todos pagaram']:['pend',`${pg}/${c.part.length} pagaram`]):e.caixa>=t&&t>0?['ok','Pago pela caixinha']:['','Sem rateio'];
     return`<button class="evc" data-act="evOpen" data-id="${e.id}"><span class="ci ${e.tipo}">${ic(evIc(e.tipo))}</span><span class="x"><b>${esc(e.nome)}</b><span>${brl(t)} em despesas, ${e.quem.length} pessoas${e.quem.length&&t>e.caixa?', '+brl2((t-e.caixa)/e.quem.length)+' cada':''}</span></span><span class="st ${st[0]}">${st[1]}</span></button>`}).join('')}</div>`
     :`<div class="panel"><p class="mut">Nenhum evento ainda. Crie um churrasco, a lavagem do uniforme ou qualquer despesa que a galera divide.</p></div>`;
-  return h+`</div></div>`+adHTML('Eventos')}
+  return h+`</div></div>`}
 function evDetalhe(e){const o=O();const t=evTot(e),n=e.quem.length,comp=Math.round(e.desp.filter(i=>i.ok).reduce((s,i)=>s+i.qtd*i.preco,0)*100)/100;
   const disp=Math.max(0,caixaSaldo()+(+e.caixa||0));const cx=Math.min(+e.caixa||0,t);const resto=Math.max(0,Math.round((t-cx)*100)/100);
   const c=e.cobrId&&o.cobr.find(c=>c.id===e.cobrId);const churras=e.tipo==='churras';
@@ -1651,11 +1560,11 @@ function galPelada(){const o=O(),p=o.pel;if(CLOUD.ativo()&&!CLOUD.arena)return`<
     ${deve.length?`<div style="margin-top:10px">${deve.map(c=>`<div class="line"><span>${esc(c.nome)}</span><b>${brl2(c.total/c.part.length)}</b></div>`).join('')}<p class="mut" style="margin-top:6px">Pix do organizador: <b style="color:var(--tx)">${esc(o.grupo.pix)}</b></p></div>`:''}</div>`}
   if(!p.times.length)return h+`<div class="empty">Os times de hoje ainda não foram sorteados.</div>`;
   h+=`<div class="cols"><div><div class="h2">Em quadra</div>${p.jogo?jogoPelada(0):'<div class="empty">Nenhum jogo agora.</div>'}${p.fila.length?`<div class="h2">Esperando</div>${p.fila.map((id,i)=>timeCardP(PT(id),i===0?'Próximo a entrar':`${i+1}º da fila`)).join('')}`:''}</div>
-  <div><div class="h2">Times de hoje</div>${p.times.map(t=>timeCardP(t)).join('')}</div></div>`+adHTML('Pelada da galera');return h}
+  <div><div class="h2">Times de hoje</div>${p.times.map(t=>timeCardP(t)).join('')}</div></div>`;return h}
 
 /* ---------- escolha de perfil ---------- */
-const PERFIS=[['org','Organizo a pelada','Times, rateio da quadra, caixinha e eventos','times','#D2B06A'],['galera','Sou da galera','Jogos, times, palpites e quanto eu devo','palpites','#8FB4E3'],['camp','Organizo campeonato','Tabela, mata-mata, inscrições e premiação','torneio','#C9CED8'],['bar','Tenho bar ou quadra','Campeonato na TV do bar, palpites valendo prêmio e caixa','tv','#D98C6A']];
-function viewPick(){return`<div class="pick"><div class="pk-hero">${logoHTML('pklg')}<h1>Bora pro jogo!</h1><p>Como você vai usar o app?</p></div><div class="pk-acc">${contaHTML()}${instalarHTML()}${PRO.ativo()?'':`<button class="pkpro" data-act="pro" data-k="inicio"><span class="prochip">PRO</span>Use sem nenhuma propaganda</button>`}</div>
+const PERFIS=[['org','Organizo a pelada','Times, rateio da quadra, caixinha e eventos','times','#D2B06A'],['galera','Sou da galera','Jogos, times, tabela e quanto eu devo','palpites','#8FB4E3'],['camp','Organizo campeonato','Tabela, mata-mata, inscrições e premiação','torneio','#C9CED8'],['bar','Tenho bar ou quadra','Campeonato na TV do bar, patrocinador e caixa','tv','#D98C6A']];
+function viewPick(){return`<div class="pick"><div class="pk-hero">${logoHTML('pklg')}<h1>Bora pro jogo!</h1><p>Como você vai usar o app?</p></div><div class="pk-acc">${contaHTML()}${instalarHTML()}</div>
   <div class="pk-grid">${PERFIS.map(([k,t,d,i,c],n)=>`<button class="pk" data-act="perfil" data-k="${k}" style="--pc:${c};animation-delay:${n*80}ms"><span class="pi">${ic(i,2.2)}</span><span class="pt2"><b>${t}</b><span>${d}</span></span><span class="go">›</span></button>`).join('')}</div>
   <button class="btn full turq" style="margin-top:16px" data-act="mural"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4a1 1 0 0 0 1 1h2l5 4V5L7 9H5a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>Mural: campeonatos, jogadores e campeões</button>
   <p class="mut" style="text-align:center;margin-top:16px">Dá para trocar depois, no botão do topo.</p><button class="btn full" style="margin-top:14px" data-act="manual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6v.6M12 17h.01"/></svg>Como usar o app</button></div>`}
@@ -1740,7 +1649,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
     if(!m)return toast('Cole o link inteiro que o organizador mandou');if(!CLOUD.ativo())return toast('Sem internet agora. Tente de novo em instantes');
     history.replaceState(null,'',location.pathname+'?arena='+m[0]+location.hash);toast('Procurando o grupo…');
     CLOUD.abrir().then(()=>{if(CLOUD.arena){SFX.play('ok');toast('Pronto! Você entrou no grupo');AN.ev('entrou_grupo',{via:'colou_link'})}else toast('Grupo não encontrado. Confira o link com o organizador');render()});break}
-  case'grpSair':confirmar('grpSair',()=>{LS.set('rfc_arena',null);LS.set('rfc_eu',null);if(CLOUD.ch&&CLOUD.sb)CLOUD.sb.removeChannel(CLOUD.ch);CLOUD.ch=null;CLOUD.arena=null;remoteBets=[];history.replaceState(null,'',location.pathname+location.hash);vazio();LS.set('rfc_state',s);render();toast('Você saiu do grupo')});break;
+  case'grpSair':confirmar('grpSair',()=>{LS.set('rfc_arena',null);LS.set('rfc_eu',null);if(CLOUD.ch&&CLOUD.sb)CLOUD.sb.removeChannel(CLOUD.ch);CLOUD.ch=null;CLOUD.arena=null;history.replaceState(null,'',location.pathname+location.hash);vazio();LS.set('rfc_state',s);render();toast('Você saiu do grupo')});break;
   case'avCopy':copiar($('#av'+el.dataset.i).value);break;
   case'lkCopy':copiar($('#lkArena').value);AN.ev('copiou_link_arena',{});break;
   case'souEu':LS.set('rfc_eu',id||null);if(id)CLOUD.vincular(id);render();break;
@@ -1797,7 +1706,6 @@ const EVMAP={
   pfim:()=>['encerrou_jogo',{modo:'pelada'}],fim:()=>['encerrou_jogo',{modo:'campeonato'}],
   g:el=>el.dataset.d==='1'&&['gol',{modo:'campeonato'}],pg:el=>el.dataset.d==='1'&&['gol',{modo:'pelada'}],
   gerar:()=>['gerou_tabela',{formato:s.camp.formato,times:s.camp.times.length}],fmt:el=>['escolheu_formato',{formato:el.dataset.k}],sim:()=>['simulou_jogos',{}],
-  entrar:()=>['entrou_palpites',{}],apostar:()=>['fez_palpite',{fichas:ui.val}],
   ncSave:()=>['criou_rateio',{tipo:ui.novaCobr&&ui.novaCobr.tipo}],evRateio:()=>['criou_rateio',{tipo:'evento'}],evSave:()=>['criou_evento',{tipo:ui.novoEv&&ui.novoEv.tipo}],cxArrSave:()=>['criou_arrecadacao',{}],cxMovSave:()=>['lancou_caixinha',{}],cbPago:()=>['marcou_pagamento',{}],cbForn:()=>['pagou_fornecedor',{}],
   cbCopy:()=>['copiou_cobranca',{origem:'pelada'}],cobrar:()=>['copiou_cobranca',{origem:'campeonato'}],
   copiar:()=>['copiou_mensagem',{origem:'campeonato'}],avCopy:()=>['copiou_mensagem',{origem:'pelada'}],
@@ -1815,7 +1723,7 @@ const CLOUD={sb:null,user:null,arena:null,ch:null,saveT:null,
       this.sb=supabase.createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_ANON_KEY);
       const {data}=await this.sb.auth.getSession();this.user=data.session?data.session.user:null;
       this.sb.auth.onAuthStateChange((ev,ses)=>{const antes=this.user;this.user=ses?ses.user:null;
-        if(ev==='SIGNED_IN'&&!antes){AN.ev('login',{method:'google'});this.abrir()}if(ev==='SIGNED_OUT'){this.arena=null;this.dono=false;remoteBets=[];meusPed=[];pedPend={ok:false,lista:[]}}render()});
+        if(ev==='SIGNED_IN'&&!antes){AN.ev('login',{method:'google'});this.abrir()}if(ev==='SIGNED_OUT'){this.arena=null;this.dono=false;meusPed=[];pedPend={ok:false,lista:[]}}render()});
       await this.abrir();if(!this.arena&&LS.get('rfc_role',null)==='galera'){await this.meusPedidos();const t=LS.get('rfc_bs_termo','');if(t&&ui.bs==null){ui.bs={termo:t,load:true};render();const res=await this.buscar(t);ui.bs={termo:t,res:res||[]};ui.pedForm=LS.get('rfc_ped_form',null)}}render()}catch(e){console.warn('Supabase indisponível',e)}},
   entrar(){if(!this.sb){toast(IN_CLAUDE?'O login com Google funciona quando o app estiver no domínio próprio':'Login ainda não configurado');return}
     this.sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname+location.search}})},
@@ -1834,7 +1742,7 @@ const CLOUD={sb:null,user:null,arena:null,ch:null,saveT:null,
     if(this.user){me.id=uid;if(!me.nome){me.nome=this.nome().split(' ')[0].slice(0,20);LS.set('rfc_nome',me.nome)}
       if(!isOwner&&s.org){const m=(s.org.membros||[]).find(m=>m.uid===uid);if(m)LS.set('rfc_eu',m.id)}}
     if(isOwner)this.sb.from('qfc_arenas').update({updated_at:new Date().toISOString()}).eq('id',this.arena).then(()=>{});
-    this.ouvir();this.palpites();if(isOwner)this.pedidosOrg();route();PRO.checar()},
+    this.ouvir();if(isOwner)this.pedidosOrg();route()},
   async pedidosOrg(){if(!this.sb||!this.arena||!isOwner)return;const r=await this.sb.from('qfc_pedidos').select('id,nome,msg,status,user_id,created_at').eq('arena_id',this.arena).eq('status','pendente').order('created_at');
     const n=r.data||[];if(pedPend.ok&&n.length>pedPend.lista.length){toast('Novo pedido para entrar no grupo');SFX.play('ok')}pedPend={ok:true,lista:n};render()},
   async responder(id,aceitar){const p=pedPend.lista.find(x=>x.id===id);if(!p)return;const r=await this.sb.from('qfc_pedidos').update({status:aceitar?'aceito':'recusado'}).eq('id',id);
@@ -1854,19 +1762,14 @@ const CLOUD={sb:null,user:null,arena:null,ch:null,saveT:null,
   ouvir(){if(this.ch)this.sb.removeChannel(this.ch);
     this.ch=this.sb.channel('qfc-arena-'+this.arena)
       .on('postgres_changes',{event:'UPDATE',schema:'public',table:'qfc_arenas',filter:'id=eq.'+this.arena},p=>{const d=p.new&&p.new.dados;if(d&&d.camp&&d.ver>(s.ver||0)){s=d;LS.set('rfc_state',s);render()}})
-      .on('postgres_changes',{event:'*',schema:'public',table:'qfc_palpites',filter:'arena_id=eq.'+this.arena},()=>this.palpites())
       .on('postgres_changes',{event:'*',schema:'public',table:'qfc_pedidos',filter:'arena_id=eq.'+this.arena},()=>this.pedidosOrg())
       .subscribe()},
   salvar(){if(!this.sb||!this.arena||!isOwner)return;clearTimeout(this.saveT);
     this.saveT=setTimeout(async()=>{const g=(s.org&&s.org.grupo)||{};const r=await this.sb.from('qfc_arenas').update({dados:s,nome:(s.org&&g.nome)||s.arena.nome,updated_at:new Date().toISOString(),publico:!!g.publico,quadra:g.quadra||null,bairro:g.bairro||null,cidade:g.cidade||null,uf:g.uf||null,quando:g.quando||null}).eq('id',this.arena);if(r.error)toast('Não salvou na nuvem, ficou neste aparelho')},600)},
-  async palpites(){if(!this.sb||!this.arena)return;const r=await this.sb.from('qfc_palpites').select('user_id,dados').eq('arena_id',this.arena);
-    remoteBets=(r.data||[]).filter(x=>x.user_id!==me.id).flatMap(x=>Array.isArray(x.dados)?x.dados:[]);render()},
-  async salvarPalpites(){if(!this.sb||!this.arena)return;if(!this.user){toast('Entre com Google para seu palpite valer no ranking');return}
-    const r=await this.sb.from('qfc_palpites').upsert({arena_id:this.arena,user_id:this.user.id,nome:me.nome,dados:myBets},{onConflict:'arena_id,user_id'});if(r.error)toast('Palpite salvo só neste aparelho')},
   async apagarTudo(){if(!this.sb||!this.user)return;try{
       await this.sb.from('qfc_palpites').delete().eq('user_id',this.user.id);
       const r=await this.sb.from('qfc_arenas').delete().eq('owner',this.user.id);if(r.error)throw r.error;
-      AN.ev('apagou_dados',{});this.arena=null;remoteBets=[];myBets=[];LS.set('rfc_mybets',[]);LS.set('rfc_eu',null);vazio();LS.set('rfc_state',s);
+      AN.ev('apagou_dados',{});this.arena=null;LS.set('rfc_eu',null);vazio();LS.set('rfc_state',s);
       await this.sb.auth.signOut();toast('Seus dados foram apagados');location.hash='inicio';render()}catch(e){toast('Não deu para apagar agora. Tente de novo.')}},
   link(){return this.arena?(CONFIG.APP_URL||location.origin+location.pathname)+'?arena='+this.arena:''}};
 
@@ -1898,9 +1801,9 @@ function guiaHTML(){if(!ui.guia)return'';const pl=PWA.plat();
   ${ord.map((k,i)=>{const [t,st]=G[k];return`<details class="gd" ${i===0?'open':''}><summary>${t}${i===0?' <span class="chip">Seu aparelho</span>':''}</summary><ol>${st.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol></details>`}).join('')}
   <button class="btn full" style="margin-top:6px" data-act="instOk">Pronto, já instalei</button></div></div>`}
 function contaHTML(){const u=CLOUD.user;
-  if(u){const f=CLOUD.foto();return`<div class="acc">${f?`<img src="${esc(f)}" alt="" referrerpolicy="no-referrer">`:`<span class="av">${esc((CLOUD.nome()[0]||'?').toUpperCase())}</span>`}<div style="flex:1;min-width:0"><b>${esc(CLOUD.nome())}</b><span class="mut">Conectado com Google, tudo salvo na nuvem</span></div><button class="btn sm" data-act="logout">Sair</button></div><button class="apagarconta" data-act="apagarConta">${ui.confirm==='apagarConta'?'Toque de novo: apaga sua arena e seus palpites da nuvem':'Excluir meus dados da nuvem'}</button>`}
+  if(u){const f=CLOUD.foto();return`<div class="acc">${f?`<img src="${esc(f)}" alt="" referrerpolicy="no-referrer">`:`<span class="av">${esc((CLOUD.nome()[0]||'?').toUpperCase())}</span>`}<div style="flex:1;min-width:0"><b>${esc(CLOUD.nome())}</b><span class="mut">Conectado com Google, tudo salvo na nuvem</span></div><button class="btn sm" data-act="logout">Sair</button></div><button class="apagarconta" data-act="apagarConta">${ui.confirm==='apagarConta'?'Toque de novo: apaga sua arena da nuvem':'Excluir meus dados da nuvem'}</button>`}
   return`<button class="gbtn" data-act="login"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Entrar com Google</button>
-  <p class="mut" style="text-align:center;margin-top:8px">Com a conta, seus times, rateios e palpites ficam salvos e aparecem na TV e no celular da galera.</p>`}
+  <p class="mut" style="text-align:center;margin-top:8px">Com a conta, seus times e rateios ficam salvos e aparecem na TV e no celular da galera.</p>`}
 function instalarHTML(){if(!PWA.mostrarCartao())return'';return`<div class="inst"><span class="ii">${ic('download')}</span><div style="flex:1;min-width:0"><b>Instale o app</b><span class="mut">Abre em tela cheia, direto da tela inicial</span></div><div class="instb"><button class="btn sm go" data-act="instalar">Instalar</button><button class="instok" data-act="instOk">Já instalei</button></div></div>`}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act;
   if(a==='instOk'){LS.set('rfc_inst_ok',true);ui.guia=false;AN.ev('ja_instalei',{});toast('Pronto, não mostramos mais');render()}
@@ -1909,57 +1812,23 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.guia){ui.guia=false;render()}});
 
 
-/* ================= MONETIZAÇÃO: anúncios + plano Pro ================= */
-const PREVIEW=IN_CLAUDE||CONFIG.DEBUG||location.protocol==='file:';
-const PRO={cloud:false,
-  ativo(){return this.cloud||LS.get('rfc_pro',false)===true||!!(s&&s.arena&&s.arena.proAte&&new Date(s.arena.proAte)>new Date())},
-  async checar(){if(!CLOUD.sb||!CLOUD.user)return;try{const r=await CLOUD.sb.from('qfc_assinaturas').select('plano,valido_ate').eq('user_id',CLOUD.user.id).maybeSingle();
-    this.cloud=!!(r.data&&new Date(r.data.valido_ate)>new Date());if(this.cloud&&isOwner&&s.arena.proAte!==r.data.valido_ate){s.arena.proAte=r.data.valido_ate;commit()}AN.ev('status_pro',{pro:this.cloud?'sim':'nao'});render()}catch(e){}},
-  abrir(origem){ui.paywall=origem||'geral';AN.ev('viu_paywall',{origem:ui.paywall});render()},
-  precisa(origem){if(this.ativo())return true;this.abrir(origem);return false}};
-let adsPend=false;
-function adHTML(lugar){if(PRO.ativo())return'';
-  const real=CONFIG.ADSENSE_CLIENT&&CONFIG.ADSENSE_SLOT&&!IN_CLAUDE;
-  if(!real&&!PREVIEW)return'';
-  if(real)adsPend=true;
-  return`<div class="ad" data-lugar="${esc(lugar)}"><div class="adh"><span>Publicidade</span><button data-act="semAds" data-k="${esc(lugar)}">Tirar anúncios</button></div>
-  ${real?`<ins class="adsbygoogle" style="display:block" data-ad-client="${esc(CONFIG.ADSENSE_CLIENT)}" data-ad-slot="${esc(CONFIG.ADSENSE_SLOT)}" data-ad-format="auto" data-full-width-responsive="true"></ins>`
-  :`<div class="adph">Espaço de anúncio<small>${esc(lugar)}, some no plano Pro</small></div>`}</div>`}
-function adsCarregar(){if(!adsPend)return;adsPend=false;
-  if(!window.__adsLib){window.__adsLib=1;const sc=document.createElement('script');sc.async=true;sc.crossOrigin='anonymous';sc.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+encodeURIComponent(CONFIG.ADSENSE_CLIENT);document.head.appendChild(sc)}
-  document.querySelectorAll('ins.adsbygoogle:not([data-adsbygoogle-status])').forEach(()=>{try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}})}
-function proChip(){return PRO.ativo()?'<span class="prochip">PRO</span>':''}
-function paywallHTML(){if(!ui.paywall)return'';const P=CONFIG.PRECO;
-  return`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="pwT"><div class="mbox pw"><div class="row" style="justify-content:flex-end"><button class="ib" data-act="pwX" aria-label="Fechar">${ic('x')}</button></div>
-  <div class="pwh"><span class="pwb">PRO</span><b id="pwT">QuadraFC Pro</b><p>Sem nenhuma propaganda, no app e na TV.</p></div>
-  <ul class="pwl">${[['Zero anúncios','Nenhuma propaganda para você nem para a galera da sua arena'],['TV limpa','A TV do bar mostra só o seu jogo, sem vinheta do app'],['Patrocinador na TV','Coloque a marca de quem apoia o bar ou a pelada e fature com isso'],['Apoia o app','Você ajuda a manter o QuadraFC no ar e melhorando']].map(([a,b])=>`<li><span>✓</span><div><b>${a}</b><small>${b}</small></div></li>`).join('')}</ul>
-  <div class="pwp"><a class="pwo" ${CONFIG.CHECKOUT_MENSAL?`href="${esc(CONFIG.CHECKOUT_MENSAL)}" target="_blank" rel="noopener"`:'href="#" data-act="semCheckout"'} data-plano="mensal"><small>Mensal</small><b>${esc(P.mensal)}</b><span>por mês</span></a>
-  <a class="pwo best" ${CONFIG.CHECKOUT_ANUAL?`href="${esc(CONFIG.CHECKOUT_ANUAL)}" target="_blank" rel="noopener"`:'href="#" data-act="semCheckout"'} data-plano="anual"><em>Mais vantajoso</em><small>Anual</small><b>${esc(P.anual)}</b><span>por ano</span></a></div>
-  <p class="mut" style="text-align:center;margin-top:12px">${CLOUD.user?'A assinatura fica ligada à sua conta Google.':'Entre com Google antes de assinar, para o Pro ficar na sua conta.'}</p>
-  ${PREVIEW?`<button class="btn sm full" style="margin-top:10px" data-act="proTeste">${PRO.ativo()?'Voltar ao plano grátis (teste)':'Ver o app como Pro (teste)'}</button>`:''}</div></div>`}
-function patroHTML(){const a=s.arena,pt=a.patro||{};const on=PRO.ativo();
-  return`<div class="h2">Patrocinador na TV ${on?'':'<span class="prochip">PRO</span>'}</div><div class="panel">
-  ${on?`<div class="row" style="gap:12px;margin-bottom:12px"><button class="up-c pat" data-act="escPatro" aria-label="Enviar logo do patrocinador">${pt.logo&&/^data:image\/(png|webp|jpeg);base64,/.test(pt.logo)?`<img src="${pt.logo}" alt="">`:ic('cam')}</button><span class="mut">Toque para enviar a logo. O fundo é recortado sozinho.</span></div>
+/* ================= PATROCINADOR NA TV (grátis) ================= */
+function patroHTML(){const a=s.arena,pt=a.patro||{};
+  return`<div class="h2">Patrocinador na TV</div><div class="panel">
+  <div class="row" style="gap:12px;margin-bottom:12px"><button class="up-c pat" data-act="escPatro" aria-label="Enviar logo do patrocinador">${pt.logo&&/^data:image\/(png|webp|jpeg);base64,/.test(pt.logo)?`<img src="${pt.logo}" alt="">`:ic('cam')}</button><span class="mut">Toque para enviar a logo. O fundo é recortado sozinho.</span></div>
   <label class="f"><span>Nome do patrocinador</span><input type="text" value="${esc(pt.nome||'')}" data-chg="ptNome" maxlength="40" placeholder="Ex.: Açougue do Zé"></label>
-  <label class="f" style="margin-bottom:0"><span>Frase</span><input type="text" value="${esc(pt.frase||'')}" data-chg="ptFrase" maxlength="70" placeholder="Ex.: Picanha com 10% para quem joga aqui"></label>${pt.nome||pt.logo?`<button class="btn stop sm full" style="margin-top:12px" data-act="ptDel">${ui.confirm==='ptDel'?'Toque de novo para remover':'Remover patrocinador'}</button>`:''}`
-  :`<p class="mut" style="margin-bottom:12px">Mostre a marca de quem apoia o bar ou a pelada entre os slides da TV. Dá para vender esse espaço para o comércio do bairro.</p><button class="btn gold full" data-act="pro" data-k="patrocinador">Liberar com o Pro</button>`}</div>`}
+  <label class="f" style="margin-bottom:0"><span>Frase</span><input type="text" value="${esc(pt.frase||'')}" data-chg="ptFrase" maxlength="70" placeholder="Ex.: Picanha com 10% para quem joga aqui"></label>${pt.nome||pt.logo?`<button class="btn stop sm full" style="margin-top:12px" data-act="ptDel">${ui.confirm==='ptDel'?'Toque de novo para remover':'Remover patrocinador'}</button>`:''}</div>`}
 function tvExtra(k){const pt=s.arena.patro||{};
   if(k==='patro')return`<div class="tvpat">${pt.logo&&/^data:image\/(png|webp|jpeg);base64,/.test(pt.logo)?`<img src="${pt.logo}" alt="">`:''}<small>Oferecimento</small><b>${esc(pt.nome||'')}</b>${pt.frase?`<p>${esc(pt.frase)}</p>`:''}</div>`;
   if(k==='promo')return`<div class="tvprem"><div><div class="tvt" style="text-align:left"><b style="padding-left:0">Organize sua pelada</b><small style="text-align:left">Times, rateio da quadra, churrasco e TV ao vivo, grátis no QuadraFC</small></div>
     <div class="it" style="justify-content:flex-start;gap:2vw"><b style="font-size:4vh">✓</b><span>Sorteio de times equilibrado</span></div><div class="it" style="justify-content:flex-start;gap:2vw"><b style="font-size:4vh">✓</b><span>Quem pagou a quadra e o churrasco</span></div><div class="it" style="justify-content:flex-start;gap:2vw"><b style="font-size:4vh">✓</b><span>Placar e cronômetro na TV</span></div></div>
     <div style="text-align:center"><div class="qr" id="qr"></div><div class="qrt">Aponte a câmera<br><em>e baixe o app</em></div></div></div>`;return''}
-function tvExtrasLista(){const out=[];const pt=s.arena.patro||{};if(PRO.ativo()&&pt.nome)out.push('patro');if(!PRO.ativo())out.push('promo');return out}
+function tvExtrasLista(){const out=[];const pt=s.arena.patro||{};if(pt.nome)out.push('patro');out.push('promo');return out}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act;
-  if(a==='pro'||a==='semAds')PRO.abrir(el.dataset.k||a);
-  if(a==='pwX'){ui.paywall=null;render()}
-  if(a==='semCheckout'){e.preventDefault();toast('Link de pagamento ainda não configurado')}
-  if(a==='proTeste'){LS.set('rfc_pro',!PRO.ativo());ui.paywall=null;toast(PRO.ativo()?'Modo Pro de teste ligado':'Plano grátis de teste');render()}
   if(a==='ptDel'){confirmar('ptDel',()=>{s.arena.patro=null;commit();toast('Patrocinador removido')})}
-  if(a==='escPatro'){escAlvo='__patro';$('#fileEsc').value='';$('#fileEsc').click()}
-  const pl=e.target.closest('a.pwo[data-plano]');if(pl&&!pl.dataset.act)AN.ev('clicou_assinar',{plano:pl.dataset.plano,origem:ui.paywall})});
+  if(a==='escPatro'){escAlvo='__patro';$('#fileEsc').value='';$('#fileEsc').click()}});
 document.addEventListener('change',e=>{const el=e.target,k=el.dataset.chg;if(!s||(k!=='ptNome'&&k!=='ptFrase'))return;s.arena.patro=s.arena.patro||{};
   if(k==='ptNome')s.arena.patro.nome=el.value.trim().slice(0,40);if(k==='ptFrase')s.arena.patro.frase=el.value.trim().slice(0,70);commit();AN.ev('cadastrou_patrocinador',{})});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.paywall){ui.paywall=null;render()}});
 
 
 /* ================= MANUAL ================= */
@@ -1992,19 +1861,17 @@ const MAN=[
    {t:'Ligue o som',img:'tv-05',wide:1,txt:'Na primeira vez, toque em <b>Ligar som</b>, no rodapé da TV. A partir daí, cada gol toca apito e torcida.'},
    {t:'Comande pelo celular',img:'org-05',txt:'No celular, toque em <b>Começar</b> e use <b>+ Gol</b>. A TV mostra o placar, o cronômetro e os nomes dos jogadores, e muda sozinha em 1 ou 2 segundos.'},
    {t:'O GOL aparece na TV',img:'tv-04',wide:1,txt:'A cada gol, a TV mostra <b>GOL!</b> com a cor do time. Depois volta ao placar.'},
-   {t:'O que a TV mostra sozinha',img:'org-12',wide:1,txt:'A TV troca de tela a cada 10 segundos. Na <b>pelada</b>: jogo, quem entra depois e placar do dia. No <b>campeonato</b>: jogo ao vivo, tabela, chave, ranking de palpites e premiação.'},
+   {t:'O que a TV mostra sozinha',img:'org-12',wide:1,txt:'A TV troca de tela a cada 10 segundos. Na <b>pelada</b>: jogo, quem entra depois e placar do dia. No <b>campeonato</b>: jogo ao vivo, tabela, chave e premiação.'},
    {t:'Se algo não funcionar',html:'<div class="tvtrouble"><div><b>A TV não muda quando eu lanço o gol</b><span>Confira se você entrou com Google no celular e se a TV abriu pelo link da arena (o que termina em <code>?arena=</code>). Sem o link, a TV mostra só o que está naquele aparelho.</span></div><div><b>A TV mostra outro jogo ou dados de exemplo</b><span>A TV foi aberta pelo endereço simples. Copie de novo o link em <b>Avisar</b> e abra na TV.</span></div><div><b>Não sai som do gol</b><span>Os navegadores só deixam tocar som depois de um toque. Toque uma vez em <b>Ligar som</b>, no rodapé da TV.</span></div><div><b>A TV apaga a tela ou entra em descanso</b><span>Desligue o descanso de tela ou o modo econômico nas configurações da TV ou do notebook.</span></div><div><b>Caiu a internet</b><span>A TV continua mostrando o último placar. Quando a internet voltar, ela se atualiza sozinha. Se não atualizar, recarregue a página.</span></div></div>',txt:'Quase sempre é o link ou o login. Confira esta lista antes de achar que o app travou.'}]},
  {k:'galera',nome:'Galera',cor:'#8FB4E3',ic:'palpites',
-  intro:'Para quem joga ou torce: ver o jogo, os times, quanto deve e dar palpites.',
+  intro:'Para quem joga ou torce: ver o jogo, os times, a tabela e quanto deve.',
   passos:[
    {t:'Escolha Sou da galera',img:'gal-01',txt:'Abra o link que o organizador mandou no grupo e toque em <b>Sou da galera</b>.'},
    {t:'Entre no grupo da pelada',txt:'Na tela da galera aparece o quadro <b>Entre no grupo da sua pelada</b>. Tem o link do organizador? Cole e toque em <b>Entrar</b>. Não tem? Em <b>ou procure pela quadra</b>, digite a cidade, o bairro ou o nome da quadra, ache seu grupo e toque em <b>Pedir para entrar</b> (pede login com Google). Quando o organizador aceitar, o grupo abre sozinho. O app guarda o grupo: da próxima vez é só abrir o app instalado.',dica:'O organizador acha o link na aba Avisar, em Link da TV e da galera. Para trocar de grupo, toque em Trocar de grupo no topo da tela. Só aparecem na busca os grupos que o organizador deixou visíveis.'},
    {t:'Diga quem você é',img:'gal-02',txt:'Na aba <b>Pelada</b>, toque no seu nome. É assim que o app sabe o que é seu.'},
    {t:'Veja quanto você deve',img:'gal-03',txt:'No topo aparece se você tem algo para pagar (quadra, churrasco) e o <b>Pix do organizador</b>. Abaixo ficam o jogo rolando, o tempo e os times com os nomes.'},
    {t:'Acompanhe o campeonato',img:'gal-04',txt:'Na aba <b>Campeonato</b> estão os jogos ao vivo, os próximos e os resultados.'},
-   {t:'Confira a tabela',img:'gal-05',txt:'Na aba <b>Tabela</b> ficam as <b>cartas de todos os times</b>, com a nota (OVR), os pontos, as vitórias e os gols. Logo abaixo vêm a classificação e o mata-mata.',dica:'Carta dourada é time em grande fase. Prata e bronze vêm logo atrás, e o campeão ganha uma carta especial.',alta:1},
-   {t:'Dê seus palpites',img:'gal-06',txt:'Na aba <b>Palpites</b>, digite seu apelido e ganhe <b>200 fichas</b>. Toque no resultado que você acha, escolha quantas fichas e toque em <b>Apostar</b>.',dica:'As fichas não valem dinheiro. Quem termina em 1º ganha o prêmio do bar.'},
-   {t:'Suba no ranking',img:'gal-07',txt:'Na aba <b>Ranking</b> aparece o pódio com quem mais acertou. Você fica destacado na lista.'}]},
+   {t:'Confira a tabela',img:'gal-05',txt:'Na aba <b>Tabela</b> ficam as <b>cartas de todos os times</b>, com a nota (OVR), os pontos, as vitórias e os gols. Logo abaixo vêm a classificação e o mata-mata.',dica:'Carta dourada é time em grande fase. Prata e bronze vêm logo atrás, e o campeão ganha uma carta especial.',alta:1}]},
  {k:'camp',nome:'Organizador de campeonato',cor:'#C9CED8',ic:'torneio',
   intro:'Para quem monta campeonatos com inscrição, tabela, mata-mata e premiação.',
   passos:[
@@ -2013,20 +1880,19 @@ const MAN=[
    {t:'Escolha o formato',img:'camp-03',txt:'Na aba <b>Torneio</b>, escolha <b>Pontos corridos</b>, <b>Mata-mata</b> ou <b>Copa</b> (grupos e depois mata-mata) e toque em <b>Gerar tabela</b>.'},
    {t:'Lance os jogos',img:'camp-04',txt:'Na aba <b>Jogos</b>, toque em <b>Começar jogo</b>, use <b>+ Gol</b> e depois <b>Encerrar jogo</b>. Quando uma fase acaba, a próxima é montada sozinha.',dica:'Empate no mata-mata? O app pergunta quem venceu nos pênaltis.'},
    {t:'Acompanhe o caixa',img:'camp-05',txt:'Na aba <b>Caixa</b> estão o lucro previsto, quanto já recebeu, quem falta pagar e o <b>mínimo de times</b> para não ter prejuízo. Mude os valores e tudo recalcula.'},
-   {t:'Divulgue nos grupos',img:'camp-06',txt:'Na aba <b>Divulgar</b> a mensagem já vem pronta com resultados, tabela, próximos jogos e ranking. Toque em <b>Copiar</b> ou <b>WhatsApp</b>.'},
-   {t:'Mostre na TV',img:'camp-07',wide:1,txt:'Toque em <b>Abrir na TV do bar</b>. A TV alterna sozinha entre jogo ao vivo, tabela, chave, ranking e premiação.'}]},
+   {t:'Divulgue nos grupos',img:'camp-06',txt:'Na aba <b>Divulgar</b> a mensagem já vem pronta com resultados, tabela e próximos jogos. Toque em <b>Copiar</b> ou <b>WhatsApp</b>.'},
+   {t:'Mostre na TV',img:'camp-07',wide:1,txt:'Toque em <b>Abrir na TV do bar</b>. A TV alterna sozinha entre jogo ao vivo, tabela, chave e premiação.'}]},
  {k:'bar',nome:'Bar ou quadra',cor:'#D98C6A',ic:'tv',
-  intro:'Para o dono do espaço: campeonato na TV, palpites valendo prêmio e patrocinador.',
+  intro:'Para o dono do espaço: campeonato na TV e patrocinador.',
   passos:[
    {t:'Escolha Tenho bar ou quadra',img:'bar-01',txt:'Na primeira tela, toque em <b>Tenho bar ou quadra</b>. Você tem tudo do organizador de campeonato.'},
-   {t:'Configure a arena e o prêmio',img:'bar-02',txt:'Na aba <b>Torneio</b>, coloque o nome do bar, a chave Pix e o <b>prêmio de quem lidera os palpites</b> (um balde, uma porção). Com o <b>Pro</b>, você também coloca a logo e a frase de um <b>patrocinador</b>.',dica:'O espaço do patrocinador na TV pode ser vendido para o comércio do bairro.'},
-   {t:'A TV chama a galera',img:'bar-03',wide:1,txt:'Entre os jogos, a TV mostra o <b>ranking de palpites</b> com o prêmio do bar. Isso segura a galera no bar até o fim.'},
-   {t:'Plano Pro',img:'bar-04',txt:'O <b>Pro</b> tira todas as propagandas, para você e para a galera da sua arena, deixa a TV limpa e libera o patrocinador. Toque em qualquer <b>Tirar anúncios</b> ou no selo <b>PRO</b>.'}]},
+   {t:'Configure a arena e o prêmio',img:'bar-02',txt:'Na aba <b>Torneio</b>, coloque o nome do bar, a chave Pix e o nome da arena. Você também coloca a logo e a frase de um <b>patrocinador</b>.',dica:'O espaço do patrocinador na TV pode ser vendido para o comércio do bairro.'},
+   {t:'A TV chama a galera',img:'bar-03',wide:1,txt:'Entre os jogos, a TV mostra a <b>tabela</b>, a <b>chave</b> e a <b>premiação</b>, com a marca do patrocinador. Isso segura a galera no bar até o fim.'}]},
  {k:'app',nome:'Instalar e conta',cor:'#B8C2D6',ic:'download',
   intro:'Deixe o QuadraFC na tela inicial e salve tudo na sua conta.',
   passos:[
    {t:'Use o Mural',txt:'Toque no ícone do quadro no topo (ou em <b>Mural</b> na tela inicial). Lá aparecem campeonatos com <b>inscrições abertas</b>, peladas que <b>procuram jogador</b> e os <b>campeões</b> da região. Filtre pela sua cidade.<br><br>Para anunciar, toque em <b>+ Anunciar no mural</b>, escolha o tipo e preencha os campos. Não existe texto livre: só os dados do anúncio. Com o WhatsApp preenchido, aparece um botão para falarem com você.',dica:'Palavrões, ofensas, links e e-mails são bloqueados na hora, e o app diz qual palavra não pode. Viu algo errado? Toque em Denunciar: com 3 denúncias o anúncio sai do ar. Cada pessoa publica até 5 anúncios por dia.'},
-   {t:'Entre com Google',img:'app-01',txt:'Na primeira tela, toque em <b>Entrar com Google</b>. Com a conta, seus times, rateios e palpites ficam salvos e aparecem na TV e no celular da galera.'},
+   {t:'Entre com Google',img:'app-01',txt:'Na primeira tela, toque em <b>Entrar com Google</b>. Com a conta, seus times e rateios ficam salvos e aparecem na TV e no celular da galera.'},
    {t:'Instale o app',img:'app-02',txt:'Toque em <b>Instalar</b>. No Android e no computador, o navegador pergunta se quer instalar. No iPhone, abre o passo a passo: <b>Compartilhar</b>, depois <b>Adicionar à Tela de Início</b>.',dica:'Depois de instalado, o cartão de instalação some. No iPhone, toque em Já instalei.'},
    {t:'Botões do topo',img:'app-03',txt:'No topo ficam o <b>som</b>, o <b>manual</b> (este aqui), a <b>TV</b> e o seu <b>perfil</b>, que serve para trocar entre organizador, galera, campeonato e bar.'}]}];
 function viewManual(){const sec=MAN.find(m=>m.k===ui.mk)||MAN[0];
@@ -2055,14 +1921,14 @@ const TELAS={
   'dono/jogos':['verde','jogos','Jogos','Placar e partidas'],'dono/times':['azul','times','Times','Inscritos e escudos'],'dono/camp':['areia','torneio','Torneio','Formato e tabela'],
   'dono/fin':['ambar','caixa','Caixa','Entradas e saídas'],'dono/div':['turquesa','divulgar','Divulgar','WhatsApp e mural'],
   'galera/pelada':['verde','jogos','Pelada','Seu jogo e suas contas'],'galera/jogos':['areia','torneio','Campeonato','Jogos e resultados'],'galera/tabela':['areia','tabela','Tabela','Classificação'],
-  'galera/apostas':['gelo','palpites','Palpites','Fichas virtuais, sem dinheiro'],'galera/ranking':['ouro','ranking','Ranking','Quem mais acerta'],
+  
   'mural':['turquesa','divulgar','Mural','Campeonatos, jogadores e campeões']};
 function telaInfo(){const v=ui.view;if(v==='mural')return TELAS.mural;const k=v+'/'+(v==='dono'?ui.td:v==='org'?ui.to:ui.tg);return TELAS[k]||null}
 function bandHTML(){const t=telaInfo();if(!t)return'';return`<div class="sband"><span class="sbi">${ic(t[1])}</span><span class="sbx"><span class="sbt">${t[2]}</span><span class="sbs">${t[3]}</span></span></div>`}
 function aplicarArea(){const t=telaInfo();const a=AREAS[t?t[0]:'ouro'];document.body.style.setProperty('--acc',a[0]);document.body.style.setProperty('--acc2',a[1])}
 function render(){if(!s)return;
   const v=ui.view;document.body.classList.toggle('tvmode',v==='tv');document.body.classList.toggle('pickmode',v==='inicio');document.body.classList.toggle('manmode',v==='manual');document.body.classList.toggle('murmode',v==='mural');
-  const rb=$('#roleBtn');if(rb){const P={org:'Organizador',galera:'Galera',camp:'Campeonato',bar:'Bar ou quadra'};rb.innerHTML=ic('troca')+(P[ui.role]||'Perfil')+proChip()}
+  const rb=$('#roleBtn');if(rb){const P={org:'Organizador',galera:'Galera',camp:'Campeonato',bar:'Bar ou quadra'};rb.innerHTML=ic('troca')+(P[ui.role]||'Perfil')}
   document.querySelectorAll('#sw a').forEach(a=>{a.classList.toggle('on',a.dataset.v===v);if(a.dataset.v==='dono')a.style.display=isOwner?'':'none'});
   $('#mute').innerHTML=ic(SFX.on?'som':'mudo');$('#mute').setAttribute('aria-label',SFX.on?'Desligar som':'Ligar som');
   const app=$('#app');
@@ -2076,10 +1942,9 @@ function render(){if(!s)return;
   const scr=v+(v==='dono'?ui.td:v==='org'?ui.to:ui.tg);const novo=scr!==ui.lastScr;ui.lastScr=scr;
   const foc=document.activeElement;const fid=foc&&foc.dataset&&foc.dataset.chg?foc.dataset.chg+(foc.dataset.id||foc.dataset.k||''):null;
   aplicarArea();
-  app.innerHTML=`<div class="${novo?'scr':''}">${v!=='manual'&&v!=='inicio'?bandHTML():''}${v==='manual'?viewManual():v==='mural'?viewMural():v==='inicio'?viewPick():v==='org'?viewOrg():v==='dono'?viewDono():viewGalera()}</div>`+guiaHTML()+paywallHTML();if(novo)AN.tela(telaAtual());setTimeout(adsCarregar,0);
+  app.innerHTML=`<div class="${novo?'scr':''}">${v!=='manual'&&v!=='inicio'?bandHTML():''}${v==='manual'?viewManual():v==='mural'?viewMural():v==='inicio'?viewPick():v==='org'?viewOrg():v==='dono'?viewDono():viewGalera()}</div>`+guiaHTML();if(novo)AN.tela(telaAtual());
   if(!novo)app.querySelectorAll('.lg-row,.rkr,.fut,.tc,.pd,.pk').forEach(e=>e.style.animation='none');
   app.querySelectorAll('[data-g]').forEach(e=>{const k=e.dataset.g;if(prevBoard[k]!==undefined&&+e.textContent>prevBoard[k]){e.classList.add('bump')}prevBoard[k]=+e.textContent});
-  const val=app.querySelector('.val[data-to]');if(val){const to=+val.dataset.to,from=ui.lastSaldo??to;ui.lastSaldo=to;if(from!==to){const t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/700);val.textContent=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}else val.textContent=to}
   if(fid){const el=[...app.querySelectorAll('[data-chg]')].find(e=>e.dataset.chg+(e.dataset.id||e.dataset.k||'')===fid);if(el){el.focus();try{const l=el.value.length;el.setSelectionRange(l,l)}catch(e){}}}}
 function route(){const h=location.hash.replace('#','');ui.role=LS.get('rfc_role',null);let v=['dono','galera','tv','org','inicio','manual','mural'].includes(h)?h:(ui.role?(ui.role==='org'?'org':ui.role==='galera'?'galera':'dono'):'inicio');if((v==='dono'||v==='org')&&!isOwner)v='galera';ui.view=v;if(v==='mural'&&!(ui.mu&&ui.mu.novo))MU.carregar();
   clearInterval(tvTimer);if(ui.view==='tv'){AN.tela('tv');ui.slide=0;tvTimer=setInterval(()=>{ui.slide++;render()},10000)}render();window.scrollTo(0,0)}
@@ -2088,7 +1953,7 @@ window.addEventListener('hashchange',route);
 /* ---------- ações extras: escudo, som ---------- */
 let escAlvo=null;
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act;
-  if(a==='td'||a==='tg')SFX.play('nav');else if(a==='g'&&el.dataset.d==='1')SFX.play('plus');else if(!['apostar','fim','mute','tvsom'].includes(a))SFX.play('tap');
+  if(a==='td'||a==='tg')SFX.play('nav');else if(a==='g'&&el.dataset.d==='1')SFX.play('plus');else if(!['fim','mute','tvsom'].includes(a))SFX.play('tap');
   if(a==='esc'){escAlvo=el.dataset.id;$('#fileEsc').value='';$('#fileEsc').click()}
   if(a==='rmEsc'){const t=s.camp.times.find(t=>t.id===el.dataset.id);if(t){delete t.logo;commit();toast('Escudo padrão de volta')}}
   if(a==='mute'){SFX.on=!SFX.on;LS.set('rfc_som',SFX.on);if(SFX.on){SFX.init();SFX.play('ok')}render()}
@@ -2121,31 +1986,24 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
     case'pago':{const t=c.times.find(t=>t.id===id);t.pago=!t.pago;commit();break}
     case'fmt':c.formato=el.dataset.k;commit();break;
     case'gerar':if(c.times.length<2)return toast('Cadastre pelo menos 2 times');
-      if(c.gerado)confirmar('gerar',()=>{gerar(s);s.demoBets=[];demoApostar();commit();toast('Tabela gerada!')});else{gerar(s);demoApostar();commit();toast('Tabela gerada!')}break;
+      if(c.gerado)confirmar('gerar',()=>{gerar(s);commit();toast('Tabela gerada!')});else{gerar(s);commit();toast('Tabela gerada!')}break;
     case'sim':{const p=c.jogos.filter(j=>j.st!=='fim'&&j.a&&j.b).slice(0,4);if(!p.length)return toast('Nada para simular');
       p.forEach(j=>{j.ga=rnd(0,4);j.gb=rnd(0,4);if(j.ko&&j.ga===j.gb)j.pen=Math.random()<.5?'a':'b';j.st='fim'});avancar(c);commit();toast('Jogos simulados');break}
-    case'reset':confirmar('reset',()=>{seed();s.org=orgSeed();myBets=[];LS.set('rfc_mybets',[]);commit();toast('Dados de exemplo carregados')});break;
-    case'exCamp':confirmar('exCamp',()=>{s.camp={nome:'Meu campeonato',formato:s.camp.formato,times:[],jogos:[],grupos:[],gerado:false};s.demoBets=[];myBets=[];LS.set('rfc_mybets',[]);commit();toast('Campeonato excluído');window.scrollTo(0,0)});break;
-    case'betX':{const b=myBets.find(x=>x.id===id);const j=b&&s.camp.jogos.find(x=>x.id===b.jogo);if(!j||j.st!=='ag')return toast('O jogo já começou, não dá para cancelar');confirmar('bx'+id,()=>{myBets=myBets.filter(x=>x.id!==id);salvarApostas();toast('Palpite cancelado, fichas devolvidas')});break}
-    case'zerar':confirmar('zerar',()=>{const ar=s.arena;vazio();if(ar){s.arena.nome=ar.nome&&ar.nome!=='Arena da Resenha'?ar.nome:s.arena.nome;s.arena.pix=ar.pix&&ar.pix!=='arena@pix.com.br'?ar.pix:'';s.arena.proAte=ar.proAte}myBets=[];LS.set('rfc_mybets',[]);LS.set('rfc_eu',null);commit();CLOUD.salvarPalpites&&CLOUD.user&&CLOUD.salvarPalpites();toast('Tudo apagado. Pode começar do zero');window.scrollTo(0,0)});break;
+    case'reset':confirmar('reset',()=>{seed();s.org=orgSeed();commit();toast('Dados de exemplo carregados')});break;
+    case'exCamp':confirmar('exCamp',()=>{s.camp={nome:'Meu campeonato',formato:s.camp.formato,times:[],jogos:[],grupos:[],gerado:false};commit();toast('Campeonato excluído');window.scrollTo(0,0)});break;
+    case'zerar':confirmar('zerar',()=>{const ar=s.arena;vazio();if(ar){s.arena.nome=ar.nome&&ar.nome!=='Arena da Resenha'?ar.nome:s.arena.nome;s.arena.pix=ar.pix&&ar.pix!=='arena@pix.com.br'?ar.pix:''}LS.set('rfc_eu',null);commit();toast('Tudo apagado. Pode começar do zero');window.scrollTo(0,0)});break;
     case'copiar':copiar(mensagem());break;
     case'cobrar':{const t=c.times.find(t=>t.id===id);copiar(`Fala, ${t.nome}! ⚽\nInscrição da *${c.nome}*: ${brl(s.fin.inscricao)}\nPix: ${s.arena.pix}\nManda o comprovante aqui pra confirmar a vaga 👊`);break}
-    case'entrar':{const n=$('#apelido').value.trim();if(!n)return toast('Digite um apelido');me.nome=n.slice(0,20);LS.set('rfc_nome',me.nome);render();break}
-    case'sel':{const cur=ui.sel;ui.sel=cur&&cur.jogo===id&&cur.op===el.dataset.op?null:{jogo:id,op:el.dataset.op};render();break}
-    case'val':ui.val=+el.dataset.v;render();break;
-    case'apostar':{const j=J(ui.sel.jogo);if(!j||j.st!=='ag')return toast('Esse jogo já começou');const saldo=Math.floor(meuSaldo());const v=Math.min(ui.val,saldo);if(v<1)return toast('Sem fichas');
-      const o=oddsDe(j)[ui.sel.op];myBets.push({id:uid(),uid:me.id,nome:me.nome,jogo:j.id,op:ui.sel.op,v,odd:+o.toFixed(2),t:Date.now()});ui.sel=null;salvarApostas();render();toast('Palpite feito');SFX.play('coin');burst(innerWidth/2,innerHeight*.45,28,true);break}
   }});
 document.addEventListener('change',e=>{const el=e.target;const k=el.dataset.chg;if(!k)return;const v=el.value;
   if(k==='nomeTime'){const t=s.camp.times.find(t=>t.id===el.dataset.id);if(v.trim())t.nome=v.trim()}
   if(k==='cNome'&&v.trim())s.camp.nome=v.trim();
   if(k==='aNome'&&v.trim())s.arena.nome=v.trim();if(k==='aCidade')s.arena.cidade=v.trim().slice(0,40);if(k==='aUF')s.arena.uf=v;
   if(k==='aPix')s.arena.pix=v.trim();
-  if(k==='aPremio'&&v.trim())s.arena.premio=v.trim();
   if(k==='aLink')s.arena.link=v.trim();
   if(k==='fin')s.fin[el.dataset.k]=Math.max(0,+v||0);
   commit()});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='novoTime')$('[data-act=addTime]').click();if(e.key==='Enter'&&e.target.id==='apelido')$('[data-act=entrar]').click();
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='novoTime')$('[data-act=addTime]').click();
   if(ui.view==='tv'&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){ui.slide=(ui.slide+(e.key==='ArrowRight'?1:-1)+slidesTV().length)%slidesTV().length;render()}});
 setInterval(()=>{if(ui.view==='tv'){const c=document.querySelector('.clk');if(c)c.textContent=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}},20000);
 
@@ -2196,7 +2054,7 @@ const MU={
       const vi=ult?(ult.a===cp?ult.b:ult.a):(c.formato==='pontos'?tabela(c,c.times.map(t=>t.id))[1]?.id:null);
       const logos={};const lg=id=>{const x=T(id);return typeof x.logo==='string'&&/^data:image\/(png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(x.logo)&&x.logo.length<24000?x.logo:null};if(lg(cp))logos.c=lg(cp);if(vi&&lg(vi))logos.v=lg(vi);
       dados={campeao:tm(cp),vice:vi?tm(vi):null,final:ult&&!ult.bye?`${T(ult.a).nome} ${ult.ga} x ${ult.gb} ${T(ult.b).nome}${ult.pen?' (pênaltis)':''}`:null,formato:c.formato,times:c.times.length,jogos:c.jogos.filter(j=>!j.bye&&j.st==='fim').length,
-        gols:c.jogos.reduce((t,j)=>t+(j.st==='fim'&&!j.bye?(j.ga||0)+(j.gb||0):0),0),premio:(s.arena.premio||'').slice(0,40),tabela:tabela(c,c.times.map(t=>t.id)).slice(0,8).map(r=>({nome:T(r.id).nome,cor:T(r.id).cor,P:r.P,J:r.J,V:r.V,SG:r.GP-r.GC})),logos};expira=new Date(Date.now()+30*864e5).toISOString()}
+        gols:c.jogos.reduce((t,j)=>t+(j.st==='fim'&&!j.bye?(j.ga||0)+(j.gb||0):0),0),premio:'',tabela:tabela(c,c.times.map(t=>t.id)).slice(0,8).map(r=>({nome:T(r.id).nome,cor:T(r.id).cor,P:r.P,J:r.J,V:r.V,SG:r.GP-r.GC})),logos};expira=new Date(Date.now()+30*864e5).toISOString()}
     const row={autor:f.autor.trim().slice(0,30),tipo:t,titulo:f.titulo.trim().slice(0,60),local:(f.local||'').trim().slice(0,60)||null,cidade:f.cidade.trim().slice(0,40),uf:(f.uf||'').trim().toUpperCase().slice(0,2)||null,dados,whatsapp:waNum(f.whatsapp)||null,expira};
     if(row.uf&&!/^[A-Z]{2}$/.test(row.uf))row.uf=null;
     const r=u.edit?await CLOUD.sb.from('qfc_posts').update((({tipo,...x})=>x)(row)).eq('id',u.edit):await CLOUD.sb.from('qfc_posts').insert(row);u.env=false;
@@ -2257,7 +2115,7 @@ function viewMural(){const u=ui.mu=ui.mu||{tipo:'todos',filtro:LS.get('rfc_cidad
   if(u.load&&!u.lista)return h+`<div class="empty">Carregando o mural…</div>`;
   const den=LS.get('rfc_denun',[]);const l=(u.lista||[]).filter(p=>!den.includes(p.id));
   h+=l.length?`<div class="mulist">${l.map(postHTML).join('')}</div>`:`<div class="empty">Nada publicado${(u.filtro||'').trim()?' em '+esc(u.filtro):''} ainda.<br>Seja o primeiro: toque em <b>+ Anunciar no mural</b>.</div>`;
-  return h+adHTML('Mural')}
+  return h}
 document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.mf;if(k&&ui.mu&&ui.mu.f){ui.mu.f[k]=e.target.value;if(ui.mu.erro&&ui.mu.erro.campo===k){ui.mu.erro=null;const lb=e.target.closest('.f');lb&&lb.classList.remove('err');lb&&lb.querySelector('.ferr')?.remove()}}});
 document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.mf;if(k&&ui.mu&&ui.mu.f){ui.mu.f[k]=e.target.value;if(ui.mu.erro&&ui.mu.erro.campo===k){ui.mu.erro=null;const lb=e.target.closest('.f');lb&&lb.classList.remove('err');lb&&lb.querySelector('.ferr')?.remove()}}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='muCid')$('[data-act=muFiltrar]')?.click()});

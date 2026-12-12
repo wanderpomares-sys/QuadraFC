@@ -53,7 +53,6 @@ A instalação no celular só aparece com **HTTPS**.
 | `iniciou_jogo` / `encerrou_jogo` | Começou ou terminou um jogo | modo: pelada ou campeonato |
 | `gol` | Lançou um gol | modo |
 | `gerou_tabela` | Montou um campeonato | formato, times |
-| `fez_palpite` | Fez um palpite | fichas |
 | `criou_rateio` | Criou um rateio | tipo: quadra, churras ou outro |
 | `marcou_pagamento` / `pagou_fornecedor` | Marcou quem pagou / pagou a quadra | |
 | `copiou_cobranca` / `copiou_mensagem` / `abriu_whatsapp` | Divulgou no grupo | origem |
@@ -87,7 +86,6 @@ A instalação no celular só aparece com **HTTPS**.
 ### Como funciona depois
 - O organizador entra com Google, e o app cria a arena dele na nuvem.
 - O link de divulgação já sai como `https://quadrafc.com.br/?arena=...`. Quem abre esse link (a galera ou a TV do bar) vê tudo em tempo real, mesmo sem login.
-- Para o palpite valer no ranking, a pessoa entra com Google.
 
 ## 4. Instalação no celular e no computador
 
@@ -117,46 +115,9 @@ A tela de consentimento do Google também pede o link dessa política.
 
 ## 7. Monetização
 
-### Como funciona
-| | Grátis | Pro |
-|---|---|---|
-| Todas as funções (pelada, contas, churrasco, campeonato, palpites, TV) | Sim | Sim |
-| Anúncios no app | Sim, em poucos lugares | **Nenhum** |
-| Vinheta "Baixe o QuadraFC" entre os slides da TV | Sim | **Não** |
-| Patrocinador do bar ou da pelada na TV (logo e frase) | Não | **Sim** |
-| A galera da arena também fica sem anúncios | Não | **Sim** |
+A versão 1 é **gratuita e sem anúncios** (código de anúncios, plano Pro e tela de pagamento removidos em 12/12/2026). Os anúncios com vídeo para liberar funções ficam para a versão 2. O código anterior continua no histórico do Git (commit `3b5c626`).
 
-### Onde os anúncios aparecem
-Os anúncios ficam só em telas de consulta, nunca nos botões de controle do organizador (gol, cronômetro, sorteio):
-- Galera: Pelada, Jogos do campeonato, Tabela e Ranking
-- Organizador: fim da lista do Churrasco
-
-Cada espaço tem o link **"Tirar anúncios"**, que abre a tela do Pro.
-
-### O que preencher no `CONFIG`
-```js
-ADSENSE_CLIENT:'ca-pub-...',   // AdSense > Conta > Informações da conta
-ADSENSE_SLOT:'1234567890',     // AdSense > Anúncios > Por bloco de anúncio > Display responsivo
-CHECKOUT_MENSAL:'https://...', // link de pagamento do Pro mensal
-CHECKOUT_ANUAL:'https://...',  // link de pagamento do Pro anual
-PRECO:{mensal:'R$ 9,90',anual:'R$ 79,90'}  // os preços que aparecem na tela
-```
-- Sem AdSense configurado, os espaços ficam invisíveis no app publicado. Eles só aparecem tracejados na prévia.
-- O AdSense pede o domínio aprovado e o arquivo `ads.txt` na raiz do site. O próprio AdSense mostra o conteúdo desse arquivo.
-- Os preços são sugestões. Ajuste à vontade.
-
-### Liberar o Pro para quem pagou
-O `supabase.sql` cria a tabela `assinaturas`. Quando alguém paga:
-- **Agora, de forma manual:** confira o pagamento e rode no SQL Editor o comando comentado no fim do `supabase.sql`, trocando o ID do usuário (fica em Authentication > Users).
-- **Depois, de forma automática:** um webhook do Mercado Pago ou do Stripe grava na tabela sozinho.
-
-Quando o dono da arena é Pro, o app grava a validade na arena, e a galera dele também deixa de ver anúncios.
-
-### Teste
-Na prévia, a tela do Pro tem o botão **"Ver o app como Pro (teste)"**, que mostra o app sem anúncios. Esse botão não aparece no app publicado.
-
-### Eventos no Analytics
-`viu_paywall` (com a origem: qual anúncio ou tela levou até ali), `clicou_assinar` (plano), `status_pro` e `cadastrou_patrocinador`. Assim dá para ver qual espaço converte mais.
-
-### Atenção à LGPD
-O AdSense usa cookies de publicidade. Para visitantes do Brasil, a política de privacidade precisa citar isso. Se o app alcançar a Europa, o Google exige um aviso de consentimento de cookies.
+Ao voltar com anúncios, lembrar de:
+- declarar anúncios no Play Console (Conteúdo do app) e atualizar o formulário de Segurança dos dados;
+- atualizar a política de privacidade (anúncios, cookies e consentimento LGPD);
+- anúncios em vídeo para liberar função precisam ser opcionais, escolhidos pelo usuário.
