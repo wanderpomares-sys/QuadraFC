@@ -1722,10 +1722,12 @@ const CLOUD={sb:null,user:null,arena:null,ch:null,saveT:null,
     try{await new Promise((ok,err)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';sc.onload=ok;sc.onerror=err;document.head.appendChild(sc)});
       this.sb=supabase.createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_ANON_KEY);
       const {data}=await this.sb.auth.getSession();this.user=data.session?data.session.user:null;
+      try{if(sessionStorage.getItem('qfc_pos_login')){sessionStorage.removeItem('qfc_pos_login');if(this.user){history.replaceState(null,'',location.pathname+location.search+'#inicio');route()}}}catch(e){}
       this.sb.auth.onAuthStateChange((ev,ses)=>{const antes=this.user;this.user=ses?ses.user:null;
         if(ev==='SIGNED_IN'&&!antes){AN.ev('login',{method:'google'});this.abrir()}if(ev==='SIGNED_OUT'){this.arena=null;this.dono=false;meusPed=[];pedPend={ok:false,lista:[]}}render()});
       await this.abrir();if(!this.arena&&LS.get('rfc_role',null)==='galera'){await this.meusPedidos();const t=LS.get('rfc_bs_termo','');if(t&&ui.bs==null){ui.bs={termo:t,load:true};render();const res=await this.buscar(t);ui.bs={termo:t,res:res||[]};ui.pedForm=LS.get('rfc_ped_form',null)}}render()}catch(e){console.warn('Supabase indisponível',e)}},
   entrar(){if(!this.sb){toast(IN_CLAUDE?'O login com Google funciona quando o app estiver no domínio próprio':'Login ainda não configurado');return}
+    try{sessionStorage.setItem('qfc_pos_login','1')}catch(e){}
     this.sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname+location.search}})},
   async sair(){if(this.sb)await this.sb.auth.signOut();toast('Você saiu da conta')},
   nome(){const m=(this.user&&this.user.user_metadata)||{};return m.full_name||m.name||(this.user&&this.user.email)||''},
