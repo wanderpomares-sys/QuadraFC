@@ -3,6 +3,9 @@
   "target": {
     "namespace": "android_app",
     "package_name": "br.com.quadrafc.app",
-    "sha256_cert_fingerprints": ["F9:F8:47:8E:0C:41:6A:8B:90:CB:EE:9C:73:EE:D1:ED:29:D7:A7:CE:A9:FD:2A:D2:7D:20:D9:8D:ED:EC:BD:B9"]
+    "sha256_cert_fingerprints": [
+      "7A:EF:64:47:BF:8B:97:80:BD:16:AA:4A:A8:8B:FB:7D:34:D9:AC:F8:BC:63:08:CC:DE:5D:8F:4A:9E:30:90:D9",
+      "F9:F8:47:8E:0C:41:6A:8B:90:CB:EE:9C:73:EE:D1:ED:29:D7:A7:CE:A9:FD:2A:D2:7D:20:D9:8D:ED:EC:BD:B9"
+    ]
   }
 }]
