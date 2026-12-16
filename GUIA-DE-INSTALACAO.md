@@ -49,8 +49,8 @@ A instalação no celular só aparece com **HTTPS**.
 | `escolheu_perfil` | Escolheu o perfil na tela inicial | perfil: org, galera, camp ou bar |
 | `login` | Entrou com Google | method: google |
 | `clicou_instalar` / `app_instalado` | Pediu para instalar / instalou | resultado |
-| `sorteou_times` | Sorteou os times da pelada | presentes, por_time, regra |
-| `iniciou_jogo` / `encerrou_jogo` | Começou ou terminou um jogo | modo: pelada ou campeonato |
+| `sorteou_times` | Sorteou os times do fut | presentes, por_time, regra |
+| `iniciou_jogo` / `encerrou_jogo` | Começou ou terminou um jogo | modo: `pelada` (fut de quadra) ou `campeonato` |
 | `gol` | Lançou um gol | modo |
 | `gerou_tabela` | Montou um campeonato | formato, times |
 | `criou_rateio` | Criou um rateio | tipo: quadra, churras ou outro |

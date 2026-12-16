@@ -1,9 +1,9 @@
 # QuadraFC
 
-Pelada, campeonato, rateio da quadra, churrasco e TV do bar num app só.
+Fut de quadra e society, campeonato, rateio da quadra, churrasco e TV do bar num app só.
 
 - **App:** https://quadrafc.com.br
-- **Perfis:** organizador da pelada, galera, organizador de campeonato, bar ou quadra
+- **Perfis:** organizador do fut, galera, organizador de campeonato, bar ou quadra
 - **Tecnologia:** um único `index.html` (PWA), Supabase para login com Google e sincronização, Google Analytics 4. Versão 1 gratuita e sem anúncios
 
 ## Arquivos

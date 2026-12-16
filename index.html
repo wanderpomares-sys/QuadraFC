@@ -4,24 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#090D16">
-<title>QuadraFC — sua pelada no telão</title>
+<title>QuadraFC — seu fut de quadra no telão</title>
 <meta name="description" content="Sorteio de times, placar ao vivo na TV, quem ganha fica, rateio da quadra e do churrasco, campeonatos e TV do bar. Grátis, direto no celular.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="QuadraFC">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://quadrafc.com.br/">
-<meta property="og:title" content="QuadraFC — sua pelada no telão ⚽📺">
+<meta property="og:title" content="QuadraFC — seu fut de quadra no telão ⚽📺">
 <meta property="og:description" content="Sorteio de times, placar ao vivo na TV, rateio da quadra e do churrasco. Tudo num app só, grátis.">
-<meta property="og:image" content="https://quadrafc.com.br/og-impacto.jpg">
-<meta property="og:image:secure_url" content="https://quadrafc.com.br/og-impacto.jpg">
+<meta property="og:image" content="https://quadrafc.com.br/og-fut.jpg">
+<meta property="og:image:secure_url" content="https://quadrafc.com.br/og-fut.jpg">
 <meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1080">
-<meta property="og:image:height" content="1080">
-<meta property="og:image:alt" content="QuadraFC: placar da pelada no celular espelhado na TV">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="QuadraFC: placar do fut de quadra no celular espelhado na TV">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="QuadraFC — sua pelada no telão">
+<meta name="twitter:title" content="QuadraFC — seu fut de quadra no telão">
 <meta name="twitter:description" content="Sorteio de times, placar ao vivo na TV, rateio da quadra e do churrasco. Tudo num app só.">
-<meta name="twitter:image" content="https://quadrafc.com.br/og-capa2.jpg">
+<meta name="twitter:image" content="https://quadrafc.com.br/og-fut.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600;700&family=Saira+Condensed:wght@600;700;800;900&family=Big+Shoulders+Display:wght@700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -1039,7 +1039,7 @@ function vazio(){s={arena:{nome:'Minha arena',pix:'',link:''},
     camp:{nome:'Meu campeonato',formato:'copa',times:[],jogos:[],grupos:[],gerado:false},
     fin:{inscricao:200,arbitragem:60,aluguel:0,trofeus:300,bolas:100,outros:0,premCamp:500,premVice:200,premArt:100},
     ver:Date.now(),
-    org:{grupo:{nome:'Minha pelada',quando:'Toda semana',pix:''},membros:[],cobr:[],eventos:[],caixa:[],pel:{min:10,porTime:5,regra:'fica',pres:[],times:[],fila:[],jogo:null,hist:[]}}};return s}
+    org:{grupo:{nome:'Meu fut',quando:'Toda semana',pix:''},membros:[],cobr:[],eventos:[],caixa:[],pel:{min:10,porTime:5,regra:'fica',pres:[],times:[],fila:[],jogo:null,hist:[]}}};return s}
 function seed(){
   const nomes=['Tigres do Ipê','Galácticos','Real Matismo','Inter de Limão','Barsemlona','Pinguça FC','Atlético Brasa','Sem Fôlego EC'];
   s={arena:{nome:'Arena da Resenha',pix:'arena@pix.com.br',link:''},
@@ -1274,7 +1274,7 @@ function donoDiv(){const m=mensagem();return`<div class="h1">Divulgar</div><p cl
   <div class="g2"><button class="btn turq" data-act="mural" data-k="campeonato">${ic('torneio')}Anunciar inscrições</button><button class="btn ${campeao(s.camp)?'gold':''}" data-act="mural" data-k="campeao">${ic('ranking')}Publicar campeão</button></div></div>`}
 
 /* ---------- GALERA ---------- */
-const NAV_GAL=[['pelada','Pelada','jogos'],['jogos','Campeonato','torneio'],['tabela','Tabela','tabela']];
+const NAV_GAL=[['pelada','Fut','jogos'],['jogos','Campeonato','torneio'],['tabela','Tabela','tabela']];
 function viewGalera(){return({pelada:galPelada,jogos:galJogos,tabela:()=>`<div class="h1">Tabela</div><p class="lead">${esc(s.camp.nome)}</p>`+classificacaoHTML(s.camp)}[ui.tg])()}
 function galJogos(){const c=s.camp;const js=c.jogos.filter(j=>!j.bye);
   let h=`<div class="h1">${esc(c.nome)}</div><p class="lead">${esc(s.arena.nome)}</p>`;if(!js.length)return h+'<div class="empty">Os jogos aparecem aqui quando a tabela for montada.</div>';
@@ -1323,7 +1323,7 @@ function checarGol(){const live=s.camp.jogos.filter(j=>j.st==='live');let g=null
 const COLETES=[['Laranja','#FF8A1F'],['Azul','#2F7BFF'],['Verde','#22C55E'],['Amarelo','#FFD23F'],['Vermelho','#EF3B3B'],['Preto','#3A4566'],['Branco','#E8ECF5'],['Roxo','#9B4DFF']];
 function orgSeed(){const nm=[['Wanderson',4,0],['Paulão',3,1],['Bigode',4,0],['Juninho',5,0],['Marquinhos',3,0],['Zé do Chopp',2,0],['Tiago',4,0],['Rafa',3,0],['Careca',2,1],['Neguinho',5,0],['Alemão',3,0],['Fabinho',4,0],['Dudu',2,0],['Léo',3,0],['Baixinho',4,0]];
   const membros=nm.map(([n,l,g],i)=>({id:uid(),nome:n,nivel:l,gol:!!g,tipo:i<12?'mensal':'avulso'}));const mens=membros.filter(m=>m.tipo==='mensal').map(m=>m.id);
-  return{grupo:{nome:'Pelada de Quinta',quando:'Quinta, 20h',pix:'organizador@pix.com.br'},membros,
+  return{grupo:{nome:'Fut de Quinta',quando:'Quinta, 20h',pix:'organizador@pix.com.br'},membros,
     cobr:[{id:uid(),nome:'Quadra de dezembro',tipo:'quadra',total:960,part:mens,pagos:mens.slice(0,8),forn:'Dono da quadra',fornPago:false,aberta:false},
           {id:'cbChurras',nome:'Churrasco do fim de ano',tipo:'churras',total:671.8,part:membros.slice(0,10).map(m=>m.id),pagos:membros.slice(0,4).map(m=>m.id),forn:'Açougue e mercado',fornPago:true,aberta:false,ev:'evChurras'},
           {id:uid(),nome:'Caixinha de dezembro',tipo:'caixa',total:120,part:mens,pagos:mens.slice(0,7),forn:'Caixinha',fornPago:true,aberta:false}],
@@ -1361,8 +1361,8 @@ function encerrarP(){const p=O().pel,j=p.jogo;if(!j)return;p.hist.push({a:j.a,b:
 function vitorias(id){return O().pel.hist.filter(h=>(h.a===id&&h.ga>h.gb)||(h.b===id&&h.gb>h.ga)).length}
 
 /* ---------- telas do organizador ---------- */
-const NAV_ORG=[['pelada','Pelada','jogos'],['membros','Galera','times'],['contas','Contas','caixa'],['eventos','Eventos','evento'],['avisos','Avisar','divulgar']];
-function viewOrg(){if(!isOwner)return`<div class="empty">Esta área é do organizador.<br><a class="btn go" href="#galera">Ver a pelada</a></div>`;O();
+const NAV_ORG=[['pelada','Fut','jogos'],['membros','Galera','times'],['contas','Contas','caixa'],['eventos','Eventos','evento'],['avisos','Avisar','divulgar']];
+function viewOrg(){if(!isOwner)return`<div class="empty">Esta área é do organizador.<br><a class="btn go" href="#galera">Ver o fut</a></div>`;O();
   return({pelada:orgPelada,membros:orgMembros,contas:orgContas,eventos:orgEventos,churras:orgEventos,avisos:orgAvisos}[ui.to])()}
 function timeCardP(t,tag){return`<div class="pt" style="--tc:${esc(t.cor)}"><div class="pth">${crest({id:t.id,nome:t.nome.replace('Time ',''),cor:t.cor})}<div style="flex:1;min-width:0"><b>${esc(t.nome)}</b><span class="mut">${tag||('Força '+forca(t))}</span></div>${vitorias(t.id)?`<span class="chip" style="color:var(--lime)">${vitorias(t.id)} vit.</span>`:''}</div>
   <div class="pls">${t.jog.map(id=>`<span class="pl ${M(id).gol?'gk':''}">${M(id).gol?'🧤 ':''}${esc(M(id).nome)}</span>`).join('')}</div></div>`}
@@ -1382,7 +1382,7 @@ function orgPelada(){const o=O(),p=o.pel;let h=`<div class="h1">${esc(o.grupo.no
       <div class="g2" style="margin-top:6px"><button class="btn" data-act="sortear">${ic('zap')}Sortear de novo</button><button class="btn stop" data-act="pnovo">${ui.confirm==='pnovo'?'Toque de novo':'Novo dia'}</button></div>
       ${p.hist.length?`<div class="h2">Placar do dia</div><div class="panel">${p.hist.slice().reverse().map((x,i)=>{const ix=p.hist.length-1-i;return`<div class="line" style="align-items:center"><span>Jogo ${ix+1}: ${esc(PT(x.a).nome)} x ${esc(PT(x.b).nome)}</span><span class="row" style="gap:6px"><b>${x.ga} : ${x.gb}</b><button class="ib ${ui.confirm==='h'+ix?'cf':''}" data-act="hDel" data-i="${ix}" aria-label="Apagar este jogo">${ui.confirm==='h'+ix?ic('trash'):ic('trash')}</button></span></div>`}).join('')}</div>`:''}</div></div>`;
     return h}
-  if(!o.membros.length)return h+`<div class="empty">Primeiro cadastre quem joga na sua pelada.<br><button class="btn go" data-act="to" data-k="membros">Cadastrar a galera</button></div>`;
+  if(!o.membros.length)return h+`<div class="empty">Primeiro cadastre quem joga no seu fut.<br><button class="btn go" data-act="to" data-k="membros">Cadastrar a galera</button></div>`;
   const pres=o.membros.filter(m=>p.pres.includes(m.id));
   h+=`<div class="cols"><div><div class="h2" style="margin-top:6px">Quem veio hoje? <span class="cnt">${pres.length}</span></div>
   <div class="tog">${o.membros.map(m=>`<button class="${p.pres.includes(m.id)?'on':''}" data-act="pres" data-id="${m.id}" aria-pressed="${p.pres.includes(m.id)}">${m.gol?'🧤 ':''}${esc(m.nome)}</button>`).join('')}</div>
@@ -1409,7 +1409,7 @@ function orgMembros(){const o=O();const mens=o.membros.filter(m=>m.tipo==='mensa
     <div class="row" style="gap:6px;margin-top:6px"><span class="stars">${[1,2,3,4,5].map(n=>`<button data-act="mNiv" data-id="${m.id}" data-v="${n}" class="${n<=m.nivel?'on':''}" aria-label="Nível ${n}">★</button>`).join('')}</span>
     <button class="mini ${m.gol?'on':''}" data-act="mGol" data-id="${m.id}">🧤 Goleiro</button><button class="mini ${m.tipo==='mensal'?'on':''}" data-act="mTipo" data-id="${m.id}">${m.tipo==='mensal'?'Mensalista':'Avulso'}</button>${CLOUD.dono?`<button class="mini ${m.uid&&adms.includes(m.uid)?'on':''}" data-act="mAdm" data-id="${m.id}">${m.uid&&adms.includes(m.uid)?'★ Admin':'Tornar admin'}</button>`:m.uid&&adms.includes(m.uid)?'<span class="mini on">★ Admin</span>':''}</div></div>
     <button class="ib ${ui.confirm==='rmM'+m.id?'cf':''}" data-act="rmM" data-id="${m.id}" aria-label="Excluir ${esc(m.nome)}">${ui.confirm==='rmM'+m.id?ic('trash'):ic('trash')}</button></div>`).join('')}</div>${o.membros.length?'':'<div class="empty">Ninguém cadastrado ainda. Digite o nome do primeiro jogador acima.</div>'}
-  <div class="h2">Sua pelada</div><div class="panel"><label class="f"><span>Nome da pelada</span><input type="text" value="${esc(o.grupo.nome)}" data-chg="gNome" maxlength="40"></label>
+  <div class="h2">Seu fut</div><div class="panel"><label class="f"><span>Nome do fut</span><input type="text" value="${esc(o.grupo.nome)}" data-chg="gNome" maxlength="40"></label>
   <label class="f"><span>Dia e horário</span><input type="text" value="${esc(o.grupo.quando)}" data-chg="gQuando" maxlength="40" placeholder="Ex.: Quinta, 20h"></label>
   <label class="f" style="margin-bottom:0"><span>Sua chave Pix (para a galera pagar)</span><input type="text" value="${esc(o.grupo.pix)}" data-chg="gPix" maxlength="60"></label></div>
   <div class="h2">Aparecer na busca</div><div class="panel">
@@ -1532,7 +1532,7 @@ function loginBtnHTML(){return`<button class="gbtn" data-act="login"><svg viewBo
 function grupoHTML(){
   if(CLOUD.arena&&!isOwner)return`<div class="row" style="gap:8px;margin:-4px 0 12px;flex-wrap:wrap"><span class="mut">✓ Conectado ao grupo. Atualiza sozinho.</span><button class="btn sm" data-act="grpSair">${ui.confirm==='grpSair'?'Toque de novo: sair do grupo':'Trocar de grupo'}</button></div>`;
   if(CLOUD.arena)return'';
-  const bs=ui.bs||{};let h=`<div class="panel grpc"><b style="font:800 20px/1.15 var(--d)">Entre no grupo da sua pelada</b>
+  const bs=ui.bs||{};let h=`<div class="panel grpc"><b style="font:800 20px/1.15 var(--d)">Entre no grupo do seu fut</b>
   <p class="mut" style="margin:6px 0 12px">Recebeu o link do organizador no WhatsApp? Toque nele ou cole aqui:</p>
   <div class="addt"><input type="text" id="grpLink" placeholder="Cole o link do grupo" autocomplete="off" inputmode="url"><button class="btn go" data-act="grpEntrar">Entrar</button></div>
   <div class="ou"><span>ou procure pela quadra</span></div>
@@ -1552,7 +1552,7 @@ function grupoHTML(){
       :`<p class="mut" style="margin-top:12px">Nenhum grupo encontrado para "${esc(bs.termo)}". Só aparecem grupos que o organizador deixou visíveis na busca. Tente só o nome da cidade.</p>`}
   if(meusPed.length)h+=`<div class="h2" style="margin-top:16px">Seus pedidos</div>${meusPed.map(p=>`<div class="gr"><div class="x"><b>${esc(p.grupo)}</b><span>${esc([p.quadra,p.cidade].filter(Boolean).join(', '))}</span></div>${p.status==='aceito'?`<button class="btn sm go" data-act="pedAbrir" data-id="${p.id}">Abrir</button>`:p.status==='pendente'?`<span class="st pend">Aguardando</span><button class="ib ${ui.confirm==='pc'+p.id?'cf':''}" data-act="pedCancel" data-id="${p.id}" aria-label="Cancelar pedido">${ic('x')}</button>`:`<span class="st">Não aceito</span>`}</div>`).join('')}`;
   return h+`<p class="mut" style="margin-top:12px">Seu grupo não aparece? Peça o link ao organizador. Se ele ainda não usa o QuadraFC, mande o app pra ele: <b>quadrafc.com.br</b></p></div>`}
-function galPelada(){const o=O(),p=o.pel;if(CLOUD.ativo()&&!CLOUD.arena)return`<div class="h1">Sua pelada</div><p class="lead">Entre no grupo para ver os times, o jogo ao vivo e o que você deve.</p>`+grupoHTML()+instalarHTML();let h=`<div class="h1">${esc(o.grupo.nome)}</div><p class="lead">${esc(o.grupo.quando)}</p>`+grupoHTML()+instalarHTML();
+function galPelada(){const o=O(),p=o.pel;if(CLOUD.ativo()&&!CLOUD.arena)return`<div class="h1">Seu fut</div><p class="lead">Entre no grupo para ver os times, o jogo ao vivo e o que você deve.</p>`+grupoHTML()+instalarHTML();let h=`<div class="h1">${esc(o.grupo.nome)}</div><p class="lead">${esc(o.grupo.quando)}</p>`+grupoHTML()+instalarHTML();
   const euId=LS.get('rfc_eu',null);const eu=o.membros.find(m=>m.id===euId);
   if(!eu)h+=!o.membros.length?'':`<div class="panel"><b style="font:800 18px/1.1 var(--d);text-transform:uppercase">Quem é você?</b><p class="mut" style="margin:4px 0 10px">Escolha seu nome para ver o que você deve.</p><div class="tog">${o.membros.map(m=>`<button data-act="souEu" data-id="${m.id}">${esc(m.nome)}</button>`).join('')}</div></div>`;
   else{const deve=o.cobr.filter(c=>c.part.includes(eu.id)&&!c.pagos.includes(eu.id));const tot=deve.reduce((s,c)=>s+c.total/c.part.length,0);
@@ -1563,7 +1563,7 @@ function galPelada(){const o=O(),p=o.pel;if(CLOUD.ativo()&&!CLOUD.arena)return`<
   <div><div class="h2">Times de hoje</div>${p.times.map(t=>timeCardP(t)).join('')}</div></div>`;return h}
 
 /* ---------- escolha de perfil ---------- */
-const PERFIS=[['org','Organizo a pelada','Times, rateio da quadra, caixinha e eventos','times','#D2B06A'],['galera','Sou da galera','Jogos, times, tabela e quanto eu devo','palpites','#8FB4E3'],['camp','Organizo campeonato','Tabela, mata-mata, inscrições e premiação','torneio','#C9CED8'],['bar','Tenho bar ou quadra','Campeonato na TV do bar, patrocinador e caixa','tv','#D98C6A']];
+const PERFIS=[['org','Organizo o fut','Times, rateio da quadra, caixinha e eventos','times','#D2B06A'],['galera','Sou da galera','Jogos, times, tabela e quanto eu devo','palpites','#8FB4E3'],['camp','Organizo campeonato','Tabela, mata-mata, inscrições e premiação','torneio','#C9CED8'],['bar','Tenho bar ou quadra','Campeonato na TV do bar, patrocinador e caixa','tv','#D98C6A']];
 function viewPick(){return`<div class="pick"><div class="pk-hero">${logoHTML('pklg')}<h1>Bora pro jogo!</h1><p>Como você vai usar o app?</p></div><div class="pk-acc">${contaHTML()}${instalarHTML()}</div>
   <div class="pk-grid">${PERFIS.map(([k,t,d,i,c],n)=>`<button class="pk" data-act="perfil" data-k="${k}" style="--pc:${c};animation-delay:${n*80}ms"><span class="pi">${ic(i,2.2)}</span><span class="pt2"><b>${t}</b><span>${d}</span></span><span class="go">›</span></button>`).join('')}</div>
   <button class="btn full turq" style="margin-top:16px" data-act="mural"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4a1 1 0 0 0 1 1h2l5 4V5L7 9H5a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>Mural: campeonatos, jogadores e campeões</button>
@@ -1822,7 +1822,7 @@ function patroHTML(){const a=s.arena,pt=a.patro||{};
   <label class="f" style="margin-bottom:0"><span>Frase</span><input type="text" value="${esc(pt.frase||'')}" data-chg="ptFrase" maxlength="70" placeholder="Ex.: Picanha com 10% para quem joga aqui"></label>${pt.nome||pt.logo?`<button class="btn stop sm full" style="margin-top:12px" data-act="ptDel">${ui.confirm==='ptDel'?'Toque de novo para remover':'Remover patrocinador'}</button>`:''}</div>`}
 function tvExtra(k){const pt=s.arena.patro||{};
   if(k==='patro')return`<div class="tvpat">${pt.logo&&/^data:image\/(png|webp|jpeg);base64,/.test(pt.logo)?`<img src="${pt.logo}" alt="">`:''}<small>Oferecimento</small><b>${esc(pt.nome||'')}</b>${pt.frase?`<p>${esc(pt.frase)}</p>`:''}</div>`;
-  if(k==='promo')return`<div class="tvprem"><div><div class="tvt" style="text-align:left"><b style="padding-left:0">Organize sua pelada</b><small style="text-align:left">Times, rateio da quadra, churrasco e TV ao vivo, grátis no QuadraFC</small></div>
+  if(k==='promo')return`<div class="tvprem"><div><div class="tvt" style="text-align:left"><b style="padding-left:0">Organize seu fut</b><small style="text-align:left">Times, rateio da quadra, churrasco e TV ao vivo, grátis no QuadraFC</small></div>
     <div class="it" style="justify-content:flex-start;gap:2vw"><b style="font-size:4vh">✓</b><span>Sorteio de times equilibrado</span></div><div class="it" style="justify-content:flex-start;gap:2vw"><b style="font-size:4vh">✓</b><span>Quem pagou a quadra e o churrasco</span></div><div class="it" style="justify-content:flex-start;gap:2vw"><b style="font-size:4vh">✓</b><span>Placar e cronômetro na TV</span></div></div>
     <div style="text-align:center"><div class="qr" id="qr"></div><div class="qrt">Aponte a câmera<br><em>e baixe o app</em></div></div></div>`;return''}
 function tvExtrasLista(){const out=[];const pt=s.arena.patro||{};if(pt.nome)out.push('patro');out.push('promo');return out}
@@ -1835,19 +1835,19 @@ document.addEventListener('change',e=>{const el=e.target,k=el.dataset.chg;if(!s|
 
 /* ================= MANUAL ================= */
 const MAN=[
- {k:'org',nome:'Organizador da pelada',cor:'#D2B06A',ic:'times',
+ {k:'org',nome:'Organizador do fut',cor:'#D2B06A',ic:'times',
   intro:'Para quem junta a galera, aluga a quadra, recolhe o dinheiro, cuida da caixinha e organiza o churrasco e outros eventos.',
   passos:[
-   {t:'Escolha o seu perfil',img:'org-01',txt:'Na primeira tela, toque em <b>Organizo a pelada</b>. Dá para trocar depois pelo botão do topo, ao lado do seu perfil.'},
+   {t:'Escolha o seu perfil',img:'org-01',txt:'Na primeira tela, toque em <b>Organizo o fut</b>. Dá para trocar depois pelo botão do topo, ao lado do seu perfil.'},
    {t:'Cadastre a galera',img:'org-02',txt:'Na aba <b>Galera</b>, digite o nome ou apelido e toque em <b>Adicionar</b>. Em cada jogador você marca as <b>estrelas</b> (nível), se é <b>goleiro</b> e se é <b>mensalista</b> ou <b>avulso</b>.',dica:'O nível em estrelas serve para o sorteio deixar os times equilibrados.'},
-   {t:'Marque quem veio hoje',img:'org-03',txt:'Na aba <b>Pelada</b>, toque no nome de quem está na quadra. Os nomes marcados ficam dourados e o contador mostra quantos vieram.'},
+   {t:'Marque quem veio hoje',img:'org-03',txt:'Na aba <b>Fut</b>, toque no nome de quem está na quadra. Os nomes marcados ficam dourados e o contador mostra quantos vieram.'},
    {t:'Escolha as regras e sorteie',img:'org-04',txt:'Defina <b>jogadores por time</b>, o <b>tempo de cada jogo</b> e a regra: <b>Quem ganha fica</b> ou <b>Rodízio por tempo</b>. Depois toque em <b>Sortear times</b>.',dica:'Goleiros são espalhados um por time e os craques são divididos entre os times.'},
    {t:'Comande o jogo',img:'org-05',txt:'Toque em <b>Começar</b> para o cronômetro andar. Use <b>+ Gol</b> embaixo de cada time e <b>−</b> para corrigir. Quando o tempo acaba, o celular apita e vibra. Toque em <b>Fim de jogo</b>.',dica:'O app troca os times sozinho: quem perde vai para o fim da fila e o próximo entra.'},
    {t:'Veja quem está esperando',img:'org-06',txt:'Logo abaixo aparecem os times da <b>fila</b>, com os nomes de cada jogador e quem entra no próximo jogo.'},
    {t:'Controle o dinheiro',img:'org-07',txt:'Na aba <b>Contas</b> ficam os rateios da quadra, da caixinha e dos eventos. Toque num rateio para abrir e toque no nome de <b>quem já pagou</b>. O botão <b>Cobrar</b> copia a mensagem com o Pix para o grupo, e <b>Paguei</b> marca que você já pagou o dono da quadra.'},
    {t:'Crie um rateio',img:'org-08',txt:'Toque em <b>+ Novo rateio</b>, escolha o tipo (quadra do mês, do ano, caixinha ou outro), digite o <b>valor total</b> e marque quem entra. O app divide sozinho e mostra quanto dá por pessoa.'},
    {t:'Deixe o grupo ser encontrado',txt:'Na aba <b>Galera</b>, em <b>Aparecer na busca</b>, preencha a quadra, o bairro e a cidade e toque em <b>Deixar o grupo visível na busca</b>. Quem procurar pela cidade ou quadra pede para entrar e o pedido aparece no topo da aba Galera: <b>Aceitar</b> ou <b>Recusar</b>. Ninguém vê jogadores nem contas antes de ser aceito.',dica:'Precisa estar com login Google. Grupo sem atividade por 30 dias é apagado da nuvem; abrir o app como organizador já conta.'},
-   {t:'Chame mais administradores',txt:'Quer dividir o trabalho? No jogador, toque em <b>Tornar admin</b>. Ele passa a lançar gols, sortear times, mexer nas contas e aceitar pedidos, escolhendo <b>Organizo a pelada</b> no celular dele.',dica:'O jogador precisa ter entrado no grupo pelo app com a conta Google (pelo link ou pela busca) e tocado no próprio nome em Quem é você.'},
+   {t:'Chame mais administradores',txt:'Quer dividir o trabalho? No jogador, toque em <b>Tornar admin</b>. Ele passa a lançar gols, sortear times, mexer nas contas e aceitar pedidos, escolhendo <b>Organizo o fut</b> no celular dele.',dica:'O jogador precisa ter entrado no grupo pelo app com a conta Google (pelo link ou pela busca) e tocado no próprio nome em Quem é você.'},
    {t:'Crie um evento',img:'org-09',txt:'Na aba <b>Eventos</b> toque em <b>+ Novo evento</b>, escolha o tipo (churrasco, lavagem do uniforme, campeonato interno, confraternização ou outro) e dê um nome. Cada evento tem as <b>despesas</b>, com quantidade, preço e quem paga. Marque o quadradinho quando a despesa for paga ou comprada.',dica:'No churrasco, toque em Sugerir lista e o app calcula carne, bebida e carvão pela quantidade de pessoas.'},
    {t:'Use a caixinha',img:'org-10',txt:'No topo da aba Eventos fica a <b>caixinha</b>. Toque em <b>Arrecadar</b> para cobrar um valor de cada um (o que for pago entra no saldo), ou lance uma <b>entrada</b> ou <b>saída</b> avulsa. Dentro de um evento, em <b>Usar a caixinha</b>, escolha quanto sai do saldo: o rateio diminui na hora.',dica:'Coleta que se repete toda semana ou todo mês, como a lavagem do uniforme? Na cobrança, toque em Repetir para criar a próxima com todos pendentes.'},
    {t:'Transforme em rateio',img:'org-11b',txt:'Marque <b>quem participa</b> e toque em <b>Criar rateio</b>. O que falta pagar (total menos a caixinha) vira uma cobrança na aba Contas. Mudou alguma despesa? Toque em <b>Atualizar rateio</b>: quem já pagou continua marcado.'},
@@ -1858,19 +1858,19 @@ const MAN=[
   passos:[
    {t:'Como a TV funciona',html:'<div class="tvflow"><div><span>📱</span><b>Celular</b><small>o organizador lança o gol</small></div><i>→</i><div><span>☁️</span><b>Nuvem</b><small>salva na hora, na conta Google</small></div><i>→</i><div><span>📺</span><b>TV</b><small>atualiza sozinha em 1 a 2 segundos</small></div></div>',txt:'O celular do organizador é o <b>controle</b> e a TV é a <b>tela</b>. Os dois ficam ligados pela internet, através da sua conta Google. Por isso a TV pode estar em qualquer aparelho: na Smart TV do bar, num notebook ou no Chromecast.',dica:'O celular e a TV não precisam estar no mesmo Wi-Fi. Basta os dois terem internet.'},
    {t:'Entre com Google no celular',img:'app-01',txt:'Na tela inicial, toque em <b>Entrar com Google</b>. <b>Sem esse passo, a TV não recebe nada</b>: os dados ficam só no celular e a TV não tem como ver.'},
-   {t:'Copie o link da sua arena',img:'tv-02',txt:'Na aba <b>Avisar</b> (pelada) ou <b>Divulgar</b> (campeonato), toque em <b>Copiar link</b>. É um endereço que termina em <code>?arena=</code> seguido de um código. Ele é o endereço da <b>sua</b> TV.',dica:'Use sempre esse link na TV. Se abrir só quadrafc.com.br, a TV não sabe qual é a sua arena.'},
+   {t:'Copie o link da sua arena',img:'tv-02',txt:'Na aba <b>Avisar</b> (fut) ou <b>Divulgar</b> (campeonato), toque em <b>Copiar link</b>. É um endereço que termina em <code>?arena=</code> seguido de um código. Ele é o endereço da <b>sua</b> TV.',dica:'Use sempre esse link na TV. Se abrir só quadrafc.com.br, a TV não sabe qual é a sua arena.'},
    {t:'Abra o link na TV',html:'<div class="tvways"><div><span>📺</span><b>Smart TV</b><small>Abra o navegador da TV e digite o link da arena</small></div><div><span>💻</span><b>Notebook no HDMI</b><small>Ligue o notebook na TV pelo cabo e abra o link em tela cheia</small></div><div><span>📡</span><b>Chromecast ou espelhar</b><small>Transmita a aba do navegador ou a tela do celular para a TV</small></div></div>',txt:'Escolha o jeito que você tem no local. Na Smart TV, digite o link no navegador. No notebook, abra o link e clique em <b>Tela cheia</b>. No Chromecast, transmita a aba do navegador.',dica:'Mande o link para o seu próprio WhatsApp e abra pelo notebook ou pela TV, assim você não precisa digitar.'},
    {t:'Ligue o som',img:'tv-05',wide:1,txt:'Na primeira vez, toque em <b>Ligar som</b>, no rodapé da TV. A partir daí, cada gol toca apito e torcida.'},
    {t:'Comande pelo celular',img:'org-05',txt:'No celular, toque em <b>Começar</b> e use <b>+ Gol</b>. A TV mostra o placar, o cronômetro e os nomes dos jogadores, e muda sozinha em 1 ou 2 segundos.'},
    {t:'O GOL aparece na TV',img:'tv-04',wide:1,txt:'A cada gol, a TV mostra <b>GOL!</b> com a cor do time. Depois volta ao placar.'},
-   {t:'O que a TV mostra sozinha',img:'org-12',wide:1,txt:'A TV troca de tela a cada 10 segundos. Na <b>pelada</b>: jogo, quem entra depois e placar do dia. No <b>campeonato</b>: jogo ao vivo, tabela, chave e premiação.'},
+   {t:'O que a TV mostra sozinha',img:'org-12',wide:1,txt:'A TV troca de tela a cada 10 segundos. No <b>fut</b>: jogo, quem entra depois e placar do dia. No <b>campeonato</b>: jogo ao vivo, tabela, chave e premiação.'},
    {t:'Se algo não funcionar',html:'<div class="tvtrouble"><div><b>A TV não muda quando eu lanço o gol</b><span>Confira se você entrou com Google no celular e se a TV abriu pelo link da arena (o que termina em <code>?arena=</code>). Sem o link, a TV mostra só o que está naquele aparelho.</span></div><div><b>A TV mostra outro jogo ou dados de exemplo</b><span>A TV foi aberta pelo endereço simples. Copie de novo o link em <b>Avisar</b> e abra na TV.</span></div><div><b>Não sai som do gol</b><span>Os navegadores só deixam tocar som depois de um toque. Toque uma vez em <b>Ligar som</b>, no rodapé da TV.</span></div><div><b>A TV apaga a tela ou entra em descanso</b><span>Desligue o descanso de tela ou o modo econômico nas configurações da TV ou do notebook.</span></div><div><b>Caiu a internet</b><span>A TV continua mostrando o último placar. Quando a internet voltar, ela se atualiza sozinha. Se não atualizar, recarregue a página.</span></div></div>',txt:'Quase sempre é o link ou o login. Confira esta lista antes de achar que o app travou.'}]},
  {k:'galera',nome:'Galera',cor:'#8FB4E3',ic:'palpites',
   intro:'Para quem joga ou torce: ver o jogo, os times, a tabela e quanto deve.',
   passos:[
    {t:'Escolha Sou da galera',img:'gal-01',txt:'Abra o link que o organizador mandou no grupo e toque em <b>Sou da galera</b>.'},
-   {t:'Entre no grupo da pelada',txt:'Na tela da galera aparece o quadro <b>Entre no grupo da sua pelada</b>. Tem o link do organizador? Cole e toque em <b>Entrar</b>. Não tem? Em <b>ou procure pela quadra</b>, digite a cidade, o bairro ou o nome da quadra, ache seu grupo e toque em <b>Pedir para entrar</b> (pede login com Google). Quando o organizador aceitar, o grupo abre sozinho. O app guarda o grupo: da próxima vez é só abrir o app instalado.',dica:'O organizador acha o link na aba Avisar, em Link da TV e da galera. Para trocar de grupo, toque em Trocar de grupo no topo da tela. Só aparecem na busca os grupos que o organizador deixou visíveis.'},
-   {t:'Diga quem você é',img:'gal-02',txt:'Na aba <b>Pelada</b>, toque no seu nome. É assim que o app sabe o que é seu.'},
+   {t:'Entre no grupo do fut',txt:'Na tela da galera aparece o quadro <b>Entre no grupo do seu fut</b>. Tem o link do organizador? Cole e toque em <b>Entrar</b>. Não tem? Em <b>ou procure pela quadra</b>, digite a cidade, o bairro ou o nome da quadra, ache seu grupo e toque em <b>Pedir para entrar</b> (pede login com Google). Quando o organizador aceitar, o grupo abre sozinho. O app guarda o grupo: da próxima vez é só abrir o app instalado.',dica:'O organizador acha o link na aba Avisar, em Link da TV e da galera. Para trocar de grupo, toque em Trocar de grupo no topo da tela. Só aparecem na busca os grupos que o organizador deixou visíveis.'},
+   {t:'Diga quem você é',img:'gal-02',txt:'Na aba <b>Fut</b>, toque no seu nome. É assim que o app sabe o que é seu.'},
    {t:'Veja quanto você deve',img:'gal-03',txt:'No topo aparece se você tem algo para pagar (quadra, churrasco) e o <b>Pix do organizador</b>. Abaixo ficam o jogo rolando, o tempo e os times com os nomes.'},
    {t:'Acompanhe o campeonato',img:'gal-04',txt:'Na aba <b>Campeonato</b> estão os jogos ao vivo, os próximos e os resultados.'},
    {t:'Confira a tabela',img:'gal-05',txt:'Na aba <b>Tabela</b> ficam as <b>cartas de todos os times</b>, com a nota (OVR), os pontos, as vitórias e os gols. Logo abaixo vêm a classificação e o mata-mata.',dica:'Carta dourada é time em grande fase. Prata e bronze vêm logo atrás, e o campeão ganha uma carta especial.',alta:1}]},
@@ -1893,7 +1893,7 @@ const MAN=[
  {k:'app',nome:'Instalar e conta',cor:'#B8C2D6',ic:'download',
   intro:'Deixe o QuadraFC na tela inicial e salve tudo na sua conta.',
   passos:[
-   {t:'Use o Mural',txt:'Toque no ícone do quadro no topo (ou em <b>Mural</b> na tela inicial). Lá aparecem campeonatos com <b>inscrições abertas</b>, peladas que <b>procuram jogador</b> e os <b>campeões</b> da região. Filtre pela sua cidade.<br><br>Para anunciar, toque em <b>+ Anunciar no mural</b>, escolha o tipo e preencha os campos. Não existe texto livre: só os dados do anúncio. Com o WhatsApp preenchido, aparece um botão para falarem com você.',dica:'Palavrões, ofensas, links e e-mails são bloqueados na hora, e o app diz qual palavra não pode. Viu algo errado? Toque em Denunciar: com 3 denúncias o anúncio sai do ar. Cada pessoa publica até 5 anúncios por dia.'},
+   {t:'Use o Mural',txt:'Toque no ícone do quadro no topo (ou em <b>Mural</b> na tela inicial). Lá aparecem campeonatos com <b>inscrições abertas</b>, grupos de fut que <b>procuram jogador</b> e os <b>campeões</b> da região. Filtre pela sua cidade.<br><br>Para anunciar, toque em <b>+ Anunciar no mural</b>, escolha o tipo e preencha os campos. Não existe texto livre: só os dados do anúncio. Com o WhatsApp preenchido, aparece um botão para falarem com você.',dica:'Palavrões, ofensas, links e e-mails são bloqueados na hora, e o app diz qual palavra não pode. Viu algo errado? Toque em Denunciar: com 3 denúncias o anúncio sai do ar. Cada pessoa publica até 5 anúncios por dia.'},
    {t:'Entre com Google',img:'app-01',txt:'Na primeira tela, toque em <b>Entrar com Google</b>. Com a conta, seus times e rateios ficam salvos e aparecem na TV e no celular da galera.'},
    {t:'Instale o app',img:'app-02',txt:'Toque em <b>Instalar</b>. No Android e no computador, o navegador pergunta se quer instalar. No iPhone, abre o passo a passo: <b>Compartilhar</b>, depois <b>Adicionar à Tela de Início</b>.',dica:'Depois de instalado, o cartão de instalação some. No iPhone, toque em Já instalei.'},
    {t:'Botões do topo',img:'app-03',txt:'No topo ficam o <b>som</b>, o <b>manual</b> (este aqui), a <b>TV</b> e o seu <b>perfil</b>, que serve para trocar entre organizador, galera, campeonato e bar.'}]}];
@@ -1918,11 +1918,11 @@ let prevBoard={};
 const AREAS={verde:['#A8D8B0','rgba(168,216,176,.24)'],azul:['#A9C8F5','rgba(169,200,245,.24)'],ambar:['#F2DC9B','rgba(242,220,155,.22)'],pessego:['#F5BFA3','rgba(245,191,163,.24)'],
   turquesa:['#9ED9D1','rgba(158,217,209,.24)'],areia:['#E0CFB0','rgba(224,207,176,.22)'],gelo:['#C6D3E8','rgba(198,211,232,.22)'],ouro:['#EFD9A0','rgba(239,217,160,.22)']};
 const TELAS={
-  'org/pelada':['verde','jogos','Pelada','Presença, times e jogo ao vivo'],'org/membros':['azul','times','Galera','Jogadores, pedidos e admins'],
+  'org/pelada':['verde','jogos','Fut','Presença, times e jogo ao vivo'],'org/membros':['azul','times','Galera','Jogadores, pedidos e admins'],
   'org/contas':['ambar','caixa','Contas','Quem pagou e quem falta'],'org/eventos':['pessego','evento','Eventos','Despesas, caixinha e rateio'],'org/avisos':['turquesa','divulgar','Avisar','Mensagens para o WhatsApp'],
   'dono/jogos':['verde','jogos','Jogos','Placar e partidas'],'dono/times':['azul','times','Times','Inscritos e escudos'],'dono/camp':['areia','torneio','Torneio','Formato e tabela'],
   'dono/fin':['ambar','caixa','Caixa','Entradas e saídas'],'dono/div':['turquesa','divulgar','Divulgar','WhatsApp e mural'],
-  'galera/pelada':['verde','jogos','Pelada','Seu jogo e suas contas'],'galera/jogos':['areia','torneio','Campeonato','Jogos e resultados'],'galera/tabela':['areia','tabela','Tabela','Classificação'],
+  'galera/pelada':['verde','jogos','Fut','Seu jogo e suas contas'],'galera/jogos':['areia','torneio','Campeonato','Jogos e resultados'],'galera/tabela':['areia','tabela','Tabela','Classificação'],
   
   'mural':['turquesa','divulgar','Mural','Campeonatos, jogadores e campeões']};
 function telaInfo(){const v=ui.view;if(v==='mural')return TELAS.mural;const k=v+'/'+(v==='dono'?ui.td:v==='org'?ui.to:ui.tg);return TELAS[k]||null}
@@ -2018,7 +2018,7 @@ conectar();
 const UFS=['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'];
 const ufSel=(attr,val)=>`<select ${attr}><option value="">Escolha</option>${UFS.map(u=>`<option ${u===val?'selected':''}>${u}</option>`).join('')}</select>`;
 const MU_T={campeonato:['Campeonato com inscrições abertas','torneio','Anuncie um campeonato e receba times interessados.'],
-  jogador:['Pelada procura jogador','times','Falta goleiro ou gente para fechar o time? Anuncie aqui.'],
+  jogador:['Fut procura jogador','times','Falta goleiro ou gente para fechar o time? Anuncie aqui.'],
   campeao:['Campeão de campeonato','ranking','Publique o resultado de um campeonato que você organizou no app.']};
 const FMT={copa:'Copa (grupos e mata-mata)',pontos:'Pontos corridos',mata:'Mata-mata'};
 const BUSCA={goleiro:['goleiro','goleiros'],linha:['jogador de linha','jogadores de linha'],time:['time para jogar contra','times para jogar contra']};
@@ -2033,13 +2033,13 @@ const MU={
     const r=await q;u.load=false;u.lista=r.error?[]:(r.data||[]);if(r.error)toast('Não deu para carregar o mural');render()},
   form(t){const g=(s.org&&s.org.grupo)||{},c=s.camp,a=s.arena,cid=(t==='jogador'?g.cidade:a.cidade)||g.cidade||a.cidade||LS.get('rfc_cidade',''),uf=(t==='jogador'?g.uf:a.uf)||g.uf||a.uf||LS.get('rfc_uf','');const autor=me.nome||(CLOUD.user?CLOUD.nome().split(' ')[0]:'');
     if(t==='campeonato')return{titulo:c.nome&&c.nome!=='Meu campeonato'?c.nome:'',local:a.nome&&a.nome!=='Minha arena'?a.nome:'',cidade:cid,uf,inicio:'',formato:c.formato||'copa',vagas:String(c.times.length>1?c.times.length:8),inscricao:'',premio:'',autor,whatsapp:''};
-    if(t==='jogador')return{titulo:g.nome&&g.nome!=='Minha pelada'?g.nome:'',busca:'goleiro',qtd:'1',quando:g.quando&&g.quando!=='Toda semana'?g.quando:'',local:g.quadra||'',cidade:cid,uf,nivel:'medio',valor:'',autor,whatsapp:''};
+    if(t==='jogador')return{titulo:g.nome&&g.nome!=='Meu fut'&&g.nome!=='Minha pelada'?g.nome:'',busca:'goleiro',qtd:'1',quando:g.quando&&g.quando!=='Toda semana'?g.quando:'',local:g.quadra||'',cidade:cid,uf,nivel:'medio',valor:'',autor,whatsapp:''};
     return{titulo:c.nome,local:a.nome&&a.nome!=='Minha arena'?a.nome:'',cidade:cid,uf,autor,whatsapp:''}},
   campos(t){return t==='campeonato'?['titulo','local','cidade','premio','autor']:t==='jogador'?['titulo','quando','local','cidade','autor']:['titulo','local','cidade','autor']},
   async publicar(){const u=ui.mu,t=u.novo,f=u.f;u.erro=null;
     if(!CLOUD.sb)return toast(IN_CLAUDE?'O mural funciona no app em quadrafc.com.br':'Sem internet agora. Tente de novo');
     if(!CLOUD.user)return toast('Entre com Google para publicar');
-    const obrig={titulo:t==='jogador'?'o nome da pelada':'o nome do campeonato',cidade:'a cidade',uf:'o estado',autor:'seu nome',local:'a quadra ou local',quando:'o dia e horário',inicio:'a data de início'};
+    const obrig={titulo:t==='jogador'?'o nome do fut':'o nome do campeonato',cidade:'a cidade',uf:'o estado',autor:'seu nome',local:'a quadra ou local',quando:'o dia e horário',inicio:'a data de início'};
     const req=t==='campeonato'?['titulo','local','cidade','uf','inicio','autor']:t==='jogador'?['titulo','quando','local','cidade','uf','autor']:['titulo','local','cidade','uf','autor'];
     if(t==='campeonato'&&f.inicio&&f.inicio<new Date().toISOString().slice(0,10)){u.erro={campo:'inicio',msg:'A data de início já passou'};render();return}
     for(const k of req)if(!(f[k]||'').trim()){u.erro={campo:k,msg:'Preencha '+obrig[k]};render();setTimeout(()=>document.querySelector('.f.err')?.scrollIntoView({block:'center',behavior:'smooth'}),30);return}
@@ -2099,7 +2099,7 @@ function muComposer(){const u=ui.mu,t=u.novo;
   if(t==='campeonato')h+=muCampo('titulo','Nome do campeonato',{max:60,ph:'Ex.: Copa de Verão 2027',req:1})+muCampo('local','Quadra, arena ou bar',{max:60,req:1})+`<div class="g2 cuf">${muCampo('cidade','Cidade',{req:1})}${muCampo('uf','Estado',{type:'uf',req:1})}</div>`
     +muCampo('inicio','Data de início',{type:'date',req:1})+`<label class="f"><span>Formato</span></label>`+muChips('formato',[['copa','Copa'],['pontos','Pontos corridos'],['mata','Mata-mata']])
     +`<div class="g2">${muCampo('vagas','Quantos times',{type:'number',im:'numeric',max:3})}${muCampo('inscricao','Inscrição por time (R$)',{type:'number',im:'decimal',max:6,ph:'Opcional'})}</div>`+muCampo('premio','Prêmio',{opc:1,ph:'Ex.: troféu e medalhas'});
-  else if(t==='jogador')h+=muCampo('titulo','Nome da pelada ou do time',{max:60,req:1})+`<label class="f"><span>O que vocês procuram</span></label>`+muChips('busca',[['goleiro','Goleiro'],['linha','Jogador de linha'],['time','Time adversário']])
+  else if(t==='jogador')h+=muCampo('titulo','Nome do fut ou do time',{max:60,req:1})+`<label class="f"><span>O que vocês procuram</span></label>`+muChips('busca',[['goleiro','Goleiro'],['linha','Jogador de linha'],['time','Time adversário']])
     +`<div class="g2">${muCampo('qtd','Quantos',{type:'number',im:'numeric',max:2})}${muCampo('valor','Valor por jogo (R$)',{type:'number',im:'decimal',max:6,ph:'Opcional'})}</div>`+muCampo('quando','Dia e horário',{ph:'Ex.: Quinta, 20h',req:1})+muCampo('local','Quadra ou local',{max:60,req:1})+`<div class="g2 cuf">${muCampo('cidade','Cidade',{req:1})}${muCampo('uf','Estado',{type:'uf',req:1})}</div>`
     +`<label class="f"><span>Nível do jogo</span></label>`+muChips('nivel',[['inic','Iniciante'],['medio','Médio'],['bom','Bom de bola']]);
   else{const cn=u.edit?((u.editDados||{}).campeao||{}):null,cp=u.edit?null:campeao(s.camp);h+=`<div class="camh" style="margin-top:0">${u.edit?crest({id:'m'+cn.nome,nome:cn.nome||'?',cor:cn.cor,logo:((u.editDados||{}).logos||{}).c}):crest(cp)}<div><small>Campeão</small><b>${esc(u.edit?cn.nome:T(cp).nome)}</b></div></div><p class="mut" style="margin-bottom:12px">Vamos publicar o campeão, o vice, a final e a classificação.</p>`+muCampo('titulo','Nome do campeonato',{max:60,req:1})+muCampo('local','Quadra, arena ou bar',{max:60,req:1})+`<div class="g2 cuf">${muCampo('cidade','Cidade',{req:1})}${muCampo('uf','Estado',{type:'uf',req:1})}</div>`}
@@ -2108,7 +2108,7 @@ function muComposer(){const u=ui.mu,t=u.novo;
   h+=CLOUD.user?`<button class="btn gold full" style="margin-top:14px" data-act="muPub" ${u.env?'disabled':''}>${u.env?'Conferindo e salvando…':u.edit?'Salvar alterações':'Publicar no mural'}</button>`:`<div class="panel" style="margin-top:14px"><p class="mut" style="margin-bottom:10px">Para publicar, entre com sua conta Google. Assim dá para apagar o anúncio depois.</p>${loginBtnHTML()}</div>`;
   return h+`<button class="btn full" style="margin-top:10px" data-act="muCancel">Cancelar</button>${u.edit?`<button class="btn stop full" style="margin-top:10px" data-act="muDel" data-id="${u.edit}">${ui.confirm==='mud'+u.edit?'Toque de novo: apaga o anúncio':'Excluir este anúncio'}</button>`:''}<div class="mu-ok">Palavrões, ofensas, links e e-mails são bloqueados. O anúncio some sozinho: inscrições na data de início, procura de jogador em 14 dias e campeão em 30 dias.</div>`}
 function viewMural(){const u=ui.mu=ui.mu||{tipo:'todos',filtro:LS.get('rfc_cidade','')};
-  let h=`<div class="mu-top"><button class="btn sm" data-act="muVoltar">${ic('voltar')}Voltar</button></div><div class="h1">Mural</div><p class="lead">Campeonatos com inscrições abertas, peladas procurando jogador e os campeões da região.</p>`;
+  let h=`<div class="mu-top"><button class="btn sm" data-act="muVoltar">${ic('voltar')}Voltar</button></div><div class="h1">Mural</div><p class="lead">Campeonatos com inscrições abertas, grupos de fut procurando jogador e os campeões da região.</p>`;
   if(u.novo)return h+muComposer();
   h+=`<button class="btn turq full" data-act="muNovo" data-k="escolher">+ Anunciar no mural</button>
   <div class="addt" style="margin-top:14px"><input type="text" id="muCid" value="${esc(u.filtro||'')}" placeholder="Filtrar por cidade" enterkeyhint="search" autocomplete="off"><button class="btn" data-act="muFiltrar">Filtrar</button></div>
@@ -2142,10 +2142,10 @@ const NOVID={k:'rfc_novid_2026_12',max:2,
   checar(){if(ui.view==='tv'||ui.view==='manual'||document.querySelector('.nov'))return;const n=LS.get(this.k,0);if(n>=this.max)return;LS.set(this.k,n+1);setTimeout(()=>this.mostrar(),900)},
   mostrar(){if(ui.view==='tv'||ui.view==='manual')return;const d=document.createElement('div');d.className='nov';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','novT');
     d.innerHTML=`<div class="bx"><span class="tag">Novidades no QuadraFC</span><h3 id="novT">O app ganhou coisa nova</h3><p class="mut">Veja no manual como usar:</p>
-    <ul><li><i>🔎</i><span><b>Ache sua pelada pela quadra</b>Busque pela cidade ou quadra e peça para entrar no grupo.</span></li>
+    <ul><li><i>🔎</i><span><b>Ache seu fut pela quadra</b>Busque pela cidade ou quadra e peça para entrar no grupo.</span></li>
     <li><i>💰</i><span><b>Eventos e caixinha</b>Churrasco, lavagem do uniforme e outras despesas, com caixinha da galera.</span></li>
-    <li><i>⭐</i><span><b>Mais de um administrador</b>Divida o trabalho da pelada com quem você confia.</span></li>
-    <li><i>📣</i><span><b>Mural</b>Campeonatos com inscrições abertas, peladas procurando jogador e os campeões. Toque no ícone do quadro no topo.</span></li></ul>
+    <li><i>⭐</i><span><b>Mais de um administrador</b>Divida o trabalho do fut com quem você confia.</span></li>
+    <li><i>📣</i><span><b>Mural</b>Campeonatos com inscrições abertas, grupos de fut procurando jogador e os campeões. Toque no ícone do quadro no topo.</span></li></ul>
     <div class="g2"><button class="btn" data-nov="x">Agora não</button><button class="btn gold" data-nov="man">Ver o manual</button></div></div>`;
     document.body.appendChild(d);AN.ev('viu_novidades',{vez:LS.get(this.k,0)});
     const fechar=()=>{d.remove();document.removeEventListener('keydown',esc)};const esc=e=>{if(e.key==='Escape')fechar()};document.addEventListener('keydown',esc);
