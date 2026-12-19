@@ -1,11 +1,16 @@
-[{
-  "relation": ["delegate_permission/common.handle_all_urls"],
-  "target": {
-    "namespace": "android_app",
-    "package_name": "br.com.quadrafc.app",
-    "sha256_cert_fingerprints": [
-      "7A:EF:64:47:BF:8B:97:80:BD:16:AA:4A:A8:8B:FB:7D:34:D9:AC:F8:BC:63:08:CC:DE:5D:8F:4A:9E:30:90:D9",
-      "F9:F8:47:8E:0C:41:6A:8B:90:CB:EE:9C:73:EE:D1:ED:29:D7:A7:CE:A9:FD:2A:D2:7D:20:D9:8D:ED:EC:BD:B9"
-    ]
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "br.com.quadrafc.app",
+      "sha256_cert_fingerprints": [
+        "59:B5:19:77:54:76:DD:35:57:A9:CD:9C:0E:8D:64:6D:58:D7:EE:9B:29:C1:9D:32:3E:E7:DF:4B:2E:8D:FD:DB",
+        "7A:EF:64:47:BF:8B:97:80:BD:16:AA:4A:A8:8B:FB:7D:34:D9:AC:F8:BC:63:08:CC:DE:5D:8F:4A:9E:30:90:D9",
+        "F9:F8:47:8E:0C:41:6A:8B:90:CB:EE:9C:73:EE:D1:ED:29:D7:A7:CE:A9:FD:2A:D2:7D:20:D9:8D:ED:EC:BD:B9"
+      ]
+    }
   }
-}]
+]
