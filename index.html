@@ -952,6 +952,33 @@ figure.noimg img{visibility:hidden}
 .mtxt code,.tvtrouble code{background:rgba(255,255,255,.08);padding:1px 6px;border-radius:6px;font-size:.92em}
 .tvaviso{position:relative;z-index:3;margin:0 3vw;padding:1.6vh 2vw;border-radius:2vh;background:rgba(224,90,95,.14);border:.2vh solid rgba(224,90,95,.45);font:600 2.4vh/1.4 var(--b);display:flex;align-items:center;gap:2vw}.tvaviso .btn{flex:none;background:#fff;color:#0E1320}
 .gooal .crest{width:22vh!important;height:22vh!important}
+
+/* ===== desktop/notebook reorganizado 29/12 ===== */
+@media(min-width:1024px){
+  header{padding:12px 28px}
+  main{margin:0 0 0 232px;max-width:1240px;padding:30px 36px 56px}
+  body.tvmode main,body.manmode main,body.murmode main,body.pickmode main{margin-left:0;max-width:1180px;margin-right:auto}
+  .nav{left:0;top:61px;bottom:0;width:232px;align-items:stretch}
+  .nav>div{height:100%;border-radius:0;border:0;border-right:1px solid var(--ln);padding:18px 14px;gap:6px;background:rgba(10,15,28,.94)}
+  .nav button{padding:14px 16px;font-size:16.5px;border-radius:14px}
+  .nav button svg{width:24px;height:24px}
+  .sband{margin-bottom:6px}
+  .h1{font-size:40px}
+  .lead{font-size:16px;margin-bottom:20px}
+  .empty{max-width:640px;margin:56px auto;padding:44px 36px;text-align:center;border:1px dashed rgba(255,255,255,.18);border-radius:24px;background:linear-gradient(165deg,rgba(255,255,255,.05),rgba(255,255,255,.015));font-size:17px;line-height:1.55;color:var(--mut)}
+  .empty .btn{margin-top:20px;min-width:260px}
+  .grid{gap:16px}
+  .match{margin-bottom:0}
+  .panel{padding:20px}
+  .cols{gap:24px}
+  .mbox{max-width:600px}
+}
+@media(min-width:760px) and (max-width:1023px){
+  main{margin:0 0 0 220px;max-width:none;padding:24px 24px 48px}
+  body.tvmode main,body.manmode main,body.murmode main,body.pickmode main{margin-left:0}
+  .nav{left:0;top:61px;bottom:0;width:220px;align-items:stretch}
+  .nav>div{height:100%;border-radius:0;border:0;border-right:1px solid var(--ln);padding:16px 12px}
+}
 </style>
 </head>
 <body>
