@@ -1,7 +1,7 @@
 {
-  "name": "QuadraFC",
+  "name": "QuadraFC: sorteio de times, placar e rateio do fut",
   "short_name": "QuadraFC",
-  "description": "Fut de quadra e society, campeonato, rateio da quadra, churrasco e TV do bar num app só.",
+  "description": "Sorteio de times equilibrado, presença por link sem instalar, placar ao vivo no telão, quem ganha fica, rateio da quadra com Pix copia e cola, histórico e artilharia do fut.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
